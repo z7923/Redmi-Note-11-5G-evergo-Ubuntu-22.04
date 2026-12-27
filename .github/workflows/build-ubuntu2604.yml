@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     strategy:
       matrix:
         panel: ["k16a_36_02_0a_vdo,lcm", "k16a_42_02_0b_vdo,lcm"]
@@ -14,7 +14,8 @@ jobs:
       - name: Install build deps
         run: |
           sudo apt-get update
-          sudo apt-get install -y qemu-user-static debootstrap
+          sudo apt-get install -y debootstrap
+          if [ "$(uname -m)" = x86_64 ]; then sudo apt-get install -y qemu-user-static; fi
       - name: Build Ubuntu 26.04 desktop rootfs
         env:
           UBUNTU_VERSION: "26.04"

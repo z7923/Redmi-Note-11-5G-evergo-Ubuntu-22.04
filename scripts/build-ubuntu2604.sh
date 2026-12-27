@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # evergo Ubuntu 26.04 LTS (resolute) + GNOME 50 desktop build.
 # Current target since 2026-12-27; Ubuntu 22.04 is legacy experiment only.
-# Requires: Ubuntu 24.04+ build host or GitHub Actions, qemu-aarch64-static,
-# debootstrap/mmdebstrap, network to cdimage.ubuntu.com + ports.ubuntu.com.
+# Requires: Ubuntu 24.04+ build host or GitHub Actions; native aarch64, or
+# qemu-aarch64-static on x86_64. Needs network to cdimage/ports.ubuntu.com.
 # PANEL is mandatory (no default): Tianma k16a_36_02_0a_vdo,lcm or
 # CSOT k16a_42_02_0b_vdo,lcm. This script never flashes a phone.
 set -euo pipefail
@@ -33,9 +33,15 @@ case "$PANEL" in
   "k16a_42_02_0b_vdo,lcm") PANEL_NAME=csot ;;
   *) echo "error: PANEL must be explicitly k16a_36_02_0a_vdo,lcm (Tianma) or k16a_42_02_0b_vdo,lcm (CSOT)" >&2; exit 2 ;;
 esac
-for tool in curl sha256sum qemu-aarch64-static; do
+for tool in curl sha256sum; do
   command -v "$tool" >/dev/null || { echo "error: missing $tool (install qemu-user-static etc.)" >&2; exit 3; }
 done
+HOST_ARCH="$(uname -m)"
+case "$HOST_ARCH" in
+  aarch64|arm64) NEED_QEMU=0 ;;
+  x86_64) NEED_QEMU=1; command -v qemu-aarch64-static >/dev/null || { echo "error: x86_64 host needs qemu-aarch64-static" >&2; exit 3; } ;;
+  *) echo "error: unsupported build host architecture $HOST_ARCH" >&2; exit 3 ;;
+esac
 
 WORK="${WORK:-$PWD/build-ubuntu2604-$PANEL_NAME}"
 mkdir -p "$WORK" artifacts logs
@@ -53,7 +59,7 @@ BASE_SHA256="$(sha256sum "$BASE_FILE" | cut -d' ' -f1)"
 echo "== unpack rootfs =="
 mkdir -p rootfs
 tar -xzf "$BASE_FILE" -C rootfs
-cp /usr/bin/qemu-aarch64-static rootfs/usr/bin/
+if [ "$NEED_QEMU" = 1 ]; then cp /usr/bin/qemu-aarch64-static rootfs/usr/bin/; fi
 mkdir -p "$BUILD_ROOT/dev" "$BUILD_ROOT/dev/pts" "$BUILD_ROOT/proc" "$BUILD_ROOT/sys" "$BUILD_ROOT/run"
 mount --bind /dev "$BUILD_ROOT/dev"
 mount --bind /dev/pts "$BUILD_ROOT/dev/pts"

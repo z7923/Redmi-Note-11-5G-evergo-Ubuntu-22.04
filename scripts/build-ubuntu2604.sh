@@ -103,6 +103,10 @@ GNOME_VERSION="$(chroot rootfs dpkg-query -W -f='${Version}' gnome-shell 2>/dev/
 BOOT_IMG="boot-ubuntu2604-desktop-${RAM_GIB}gib-${PANEL_NAME}.img"
 ROOTFS_ARCHIVE="rootfs-ubuntu2604-desktop-${RAM_GIB}gib-${PANEL_NAME}.tar.gz"
 rm -f "$BUILD_ROOT/usr/bin/qemu-aarch64-static" "$BUILD_ROOT/etc/resolv.conf"
+# Never package mounted host pseudo-filesystems. Unmount before verification
+# and tar; the EXIT trap remains as a failure-path safety net.
+cleanup
+trap - EXIT
 bash "$SCRIPT_DIR/verify-rootfs.sh" "$BUILD_ROOT"
 echo "== pack rootfs (non-flashable tar.gz) =="
 tar -C rootfs -czf "$ROOTFS_ARCHIVE" .

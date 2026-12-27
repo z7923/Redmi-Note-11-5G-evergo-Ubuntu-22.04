@@ -7,6 +7,7 @@
 # CSOT k16a_42_02_0b_vdo,lcm. This script never flashes a phone.
 set -euo pipefail
 [ "$(id -u)" -eq 0 ] || { echo "error: need root/sudo for chroot mounts" >&2; exit 2; }
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 # 构建脚本待 Linux 实跑验证；产物 rootfs tar 为 non-flashable，boot=NONE 除非 BOOT_SRC 校验通过
 
 UBUNTU_VERSION="${UBUNTU_VERSION:-26.04}"
@@ -79,9 +80,11 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y  \
   ubuntu-desktop gdm3 gnome-shell pipewire wireplumber \
-  language-pack-zh-hans fonts-noto-cjk ibus-libpinyin \
+  locales language-pack-zh-hans fonts-noto-cjk ibus-libpinyin \
   network-manager openssh-server sudo
 systemctl enable gdm NetworkManager ssh || true
+locale-gen zh_CN.UTF-8 >/dev/null
+printf 'LANG=zh_CN.UTF-8\nLC_ALL=zh_CN.UTF-8\n' > /etc/default/locale
 apt-get clean
 CHROOT
 GNOME_VERSION="$(chroot rootfs dpkg-query -W -f='${Version}' gnome-shell 2>/dev/null || echo unknown)"
@@ -89,7 +92,7 @@ GNOME_VERSION="$(chroot rootfs dpkg-query -W -f='${Version}' gnome-shell 2>/dev/
 BOOT_IMG="boot-ubuntu2604-desktop-${RAM_GIB}gib-${PANEL_NAME}.img"
 ROOTFS_ARCHIVE="rootfs-ubuntu2604-desktop-${RAM_GIB}gib-${PANEL_NAME}.tar.gz"
 rm -f "$BUILD_ROOT/usr/bin/qemu-aarch64-static" "$BUILD_ROOT/etc/resolv.conf"
-bash "$(dirname "$0")/verify-rootfs.sh" "$BUILD_ROOT" || bash "$OLDPWD/scripts/verify-rootfs.sh" "$BUILD_ROOT"
+bash "$SCRIPT_DIR/verify-rootfs.sh" "$BUILD_ROOT"
 echo "== pack rootfs (non-flashable tar.gz) =="
 tar -C rootfs -czf "$ROOTFS_ARCHIVE" .
 # boot image comes from the kernel build (decoupled); reuse if provided.

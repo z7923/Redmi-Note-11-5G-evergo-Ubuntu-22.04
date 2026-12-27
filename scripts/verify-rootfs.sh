@@ -13,9 +13,14 @@ grep -q 'resolute' "$R/etc/apt/sources.list.d/ubuntu.sources" 2>/dev/null \
   && ok "apt sources point at resolute" || bad "apt sources point at resolute"
 grep -q 'jammy' "$R/etc/apt/sources.list.d/ubuntu.sources" 2>/dev/null \
   && bad "no jammy in apt sources" || ok "no jammy in apt sources"
-for p in usr/bin/gnome-shell usr/sbin/gdm3 usr/bin/ibus usr/sbin/snapd usr/sbin/sshd; do
+for p in usr/bin/gnome-shell usr/sbin/gdm3 usr/bin/ibus usr/sbin/sshd; do
   [ -e "$R/$p" ] && ok "/$p present" || bad "/$p present"
 done
+if [ -f "$R/usr/lib/snapd/snapd" ] || [ -f "$R/usr/sbin/snapd" ] || [ -f "$R/usr/bin/snapd" ]; then
+  ok "snapd daemon present"
+else
+  bad "snapd daemon present"
+fi
 if [ "$(readlink "$R/etc/systemd/system/snapd.service" 2>/dev/null)" = /dev/null ]; then
   bad "snapd.service not masked"
 else

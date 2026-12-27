@@ -47,7 +47,11 @@ WORK="${WORK:-$PWD/build-ubuntu2604-$PANEL_NAME}"
 mkdir -p "$WORK" artifacts logs
 cd "$WORK"
 BUILD_ROOT="$WORK/rootfs"
-cleanup() { for m in dev/pts dev proc sys run; do mountpoint -q "$BUILD_ROOT/$m" 2>/dev/null && umount -l "$BUILD_ROOT/$m" || true; done; }
+cleanup() {
+  for m in dev/pts dev proc sys run; do
+    if mountpoint -q "$BUILD_ROOT/$m" 2>/dev/null; then umount -l "$BUILD_ROOT/$m" || true; fi
+  done
+}
 trap cleanup EXIT
 
 echo "== download official Ubuntu Base $BASE_POINT arm64 =="
@@ -93,6 +97,7 @@ locale-gen zh_CN.UTF-8 >/dev/null
 printf 'LANG=zh_CN.UTF-8\nLC_ALL=zh_CN.UTF-8\n' > /etc/default/locale
 apt-get clean
 CHROOT
+# shellcheck disable=SC2016 # ${Version} is dpkg-query's format, not shell expansion.
 GNOME_VERSION="$(chroot rootfs dpkg-query -W -f='${Version}' gnome-shell 2>/dev/null || echo unknown)"
 
 BOOT_IMG="boot-ubuntu2604-desktop-${RAM_GIB}gib-${PANEL_NAME}.img"

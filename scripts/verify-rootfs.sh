@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Verify a built evergo Ubuntu 26.04 desktop rootfs directory.
 # Usage: verify-rootfs.sh <rootfs-dir>
+# shellcheck disable=SC2015 # ok/bad update FAIL and cannot mask the opposite branch.
 set -u
 R="${1:?usage: verify-rootfs.sh <rootfs-dir>}"
 FAIL=0

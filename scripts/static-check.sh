@@ -13,8 +13,8 @@ check "PANEL has no default"   "! grep -q 'PANEL:-k16a' $SRC/build.sh"
 check "snapd not masked"       "! grep -q 'snapd.service snapd.socket' $SRC/build.sh"
 check "artifact naming"        "grep -q 'ARTIFACT_PREFIX' $SRC/build.sh"
 # Parameter validation must refuse bad input before doing any work.
-( cd "$SRC" && PANEL= ./build.sh >/dev/null 2>&1 ); [ $? = 2 ] \
-  && echo "OK   empty PANEL refused" || { echo "FAIL empty PANEL refused"; FAIL=1; }
-( cd "$SRC" && PANEL=k16a_36_02_0a_vdo,lcm UBUNTU_VERSION=24.04 ./build.sh >/dev/null 2>&1 ); [ $? = 2 ] \
-  && echo "OK   bad UBUNTU_VERSION refused" || { echo "FAIL bad UBUNTU_VERSION refused"; FAIL=1; }
+if ( cd "$SRC" && PANEL='' ./build.sh >/dev/null 2>&1 ); then rc=0; else rc=$?; fi
+if [ "$rc" = 2 ]; then echo "OK   empty PANEL refused"; else echo "FAIL empty PANEL refused"; FAIL=1; fi
+if ( cd "$SRC" && PANEL=k16a_36_02_0a_vdo,lcm UBUNTU_VERSION=24.04 ./build.sh >/dev/null 2>&1 ); then rc=0; else rc=$?; fi
+if [ "$rc" = 2 ]; then echo "OK   bad UBUNTU_VERSION refused"; else echo "FAIL bad UBUNTU_VERSION refused"; FAIL=1; fi
 exit $FAIL

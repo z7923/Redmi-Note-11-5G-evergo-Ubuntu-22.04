@@ -2,7 +2,7 @@
 # Codex independent re-verification: local safe checks only.
 # Never accesses/modifies a real phone; no flash/erase/format/unlock.
 set -u
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 mkdir -p review/test-results
 python3 - <<'PY'
 import json, os, re, subprocess, sys, hashlib, pathlib

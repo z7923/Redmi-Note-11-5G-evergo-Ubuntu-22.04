@@ -1,0 +1,57 @@
+# Offline CI: everything that can run without the phone.
+# Put this file (plus scripts/ and patches/) in a repo you control;
+# nothing is pushed anywhere by this project automatically.
+name: ci-offline
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checkers
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+      - name: ShellCheck
+        run: shellcheck scripts/*.sh
+      - name: Python compile
+        run: python3 -m py_compile scripts/*.py
+      - name: Synthetic self-tests
+        run: bash scripts/run-selftests.sh
+      - name: Static patch/script checks
+        run: bash scripts/static-check.sh
+  build:
+    needs: checks
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        panel: [k16a_36_02_0a_vdo,lcm, k16a_42_02_0b_vdo,lcm]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android
+      - name: Cache downloads
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/evergo
+          key: evergo-${{ hashFiles('patches/*.patch') }}
+      - name: Build Ubuntu 26.04 desktop (explicit panel)
+        env:
+          PANEL: ${{ matrix.panel }}
+          RAM_GIB: "8"
+          EDITION: desktop
+        run: bash scripts/build-ubuntu2604.sh 2>&1 | tee build.log
+      - name: Verify artifacts + SHA256 manifest
+        if: always()
+        run: |
+          ls -la artifacts/
+          bash scripts/verify-artifacts.sh artifacts/
+          python3 scripts/filter-log.py build.log > build-summary.txt
+      - name: Upload artifacts and failure summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evergo-ubuntu2604-${{ strategy.job-index }}
+          path: |
+            artifacts/
+            build-summary.txt
+          if-no-files-found: warn

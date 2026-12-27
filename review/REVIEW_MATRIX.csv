@@ -1,0 +1,8 @@
+项目,类别,文件路径,基线commit,当前commit,改动类型,目的,证据路径,验证命令,验证结果,是否已实际执行,是否待Codex复审,风险级别,是否待真机验证
+代码级进度,UI/服务端,source/server/src/actions.ts,0017a21e,工作树,新增,code_activities 上报,logs/round6-summary.md,python3 deliverables/scripts/test-progress.py,24/24,是,是,中,否
+十模块+设备桥接,功能,deliverables/scripts/device-bridge.py,-,工作树,新增,只读采集,logs/round7-summary.md,python3 deliverables/scripts/test-device.py,7/7,是,是,高,是
+26.04构建,构建,deliverables/scripts/build-ubuntu2604.sh,0017a21e,工作树,迁移,resolute/GNOME50,deliverables/docs/ubuntu2604-migration.md,python3 deliverables/scripts/test-2604.py,6/6,是,是,高,是
+官方Base,产物,artifacts/README.md,-,26.04.1,下载校验,Base SHA256,logs/round8-summary.md,sha256sum ubuntu-base-26.04.1-base-arm64.tar.gz,一致,是,是,低,否
+rootfs镜像,产物,artifacts/,-,NONE,未构建,完整桌面镜像,review/RISKS_AND_BLOCKERS.md,bash deliverables/scripts/build-ubuntu2604.sh,未在本环境生成,否,是,高,是
+主题跟随,UI,source/client/src/App.tsx,-,工作树,新增,ThemeAdapter,deliverables/docs/theme-adapter.md,?theme-test=dark 渲染,模拟通过,真实待人工,部分,是,中,否
+审查包,交付,CODEX_REVIEW.md,-,工作树,新增,Codex交接,MANIFEST.sha256,bash scripts/run-codex-review.sh,见test-results,是,是,中,否

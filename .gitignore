@@ -1,0 +1,5 @@
+# Credentials must never enter git, CI artifacts, or the review package.
+.env
+.env.*
+!.env.example
+*dingtalk*secret*

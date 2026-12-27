@@ -1,0 +1,33 @@
+name: build-ubuntu2604
+# Current formal build: Ubuntu 26.04 LTS (resolute) + GNOME 50 only.
+# Ubuntu 22.04/jammy workflows are legacy and not in this matrix.
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        panel: ["k16a_36_02_0a_vdo,lcm", "k16a_42_02_0b_vdo,lcm"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-user-static debootstrap
+      - name: Build Ubuntu 26.04 desktop rootfs
+        env:
+          UBUNTU_VERSION: "26.04"
+          CODENAME: resolute
+          EDITION: desktop
+          RAM_GIB: "8"
+          PANEL: ${{ matrix.panel }}
+        run: sudo -E bash scripts/build-ubuntu2604.sh
+      - name: Upload artifacts and manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: evergo-ubuntu2604-${{ matrix.panel }}
+          path: |
+            build-ubuntu2604-*/rootfs-ubuntu2604-desktop-*.tar.gz
+            build-ubuntu2604-*/manifest-ubuntu2604-*.txt
+          if-no-files-found: error

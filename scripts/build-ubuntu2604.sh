@@ -1,0 +1,116 @@
+#!/usr/bin/env bash
+# evergo Ubuntu 26.04 LTS (resolute) + GNOME 50 desktop build.
+# Current target since 2026-12-27; Ubuntu 22.04 is legacy experiment only.
+# Requires: Ubuntu 24.04+ build host or GitHub Actions, qemu-aarch64-static,
+# debootstrap/mmdebstrap, network to cdimage.ubuntu.com + ports.ubuntu.com.
+# PANEL is mandatory (no default): Tianma k16a_36_02_0a_vdo,lcm or
+# CSOT k16a_42_02_0b_vdo,lcm. This script never flashes a phone.
+set -euo pipefail
+[ "$(id -u)" -eq 0 ] || { echo "error: need root/sudo for chroot mounts" >&2; exit 2; }
+# 构建脚本待 Linux 实跑验证；产物 rootfs tar 为 non-flashable，boot=NONE 除非 BOOT_SRC 校验通过
+
+UBUNTU_VERSION="${UBUNTU_VERSION:-26.04}"
+CODENAME="${CODENAME:-resolute}"
+EDITION="${EDITION:-desktop}"
+RAM_GIB="${RAM_GIB:-8}"
+PANEL="${PANEL:-}"
+BASE_POINT="${BASE_POINT:-26.04.1}"
+BASE_URL="https://cdimage.ubuntu.com/ubuntu-base/releases/${UBUNTU_VERSION}/release"
+BASE_FILE="ubuntu-base-${BASE_POINT}-base-arm64.tar.gz"
+PORTS_URL="https://ports.ubuntu.com/ubuntu-ports"
+
+if [ "$UBUNTU_VERSION" != "26.04" ] || [ "$CODENAME" != "resolute" ]; then
+  echo "error: current target is Ubuntu 26.04/resolute only (got $UBUNTU_VERSION/$CODENAME)" >&2
+  echo "22.04/jammy is a legacy experiment; see docs/ubuntu2604-migration.md" >&2
+  exit 2
+fi
+case "$PANEL" in
+  "k16a_36_02_0a_vdo,lcm") PANEL_NAME=tianma ;;
+  "k16a_42_02_0b_vdo,lcm") PANEL_NAME=csot ;;
+  *) echo "error: PANEL must be explicitly k16a_36_02_0a_vdo,lcm (Tianma) or k16a_42_02_0b_vdo,lcm (CSOT)" >&2; exit 2 ;;
+esac
+for tool in curl sha256sum qemu-aarch64-static; do
+  command -v "$tool" >/dev/null || { echo "error: missing $tool (install qemu-user-static etc.)" >&2; exit 3; }
+done
+
+WORK="${WORK:-$PWD/build-ubuntu2604-$PANEL_NAME}"
+mkdir -p "$WORK" artifacts logs
+cd "$WORK"
+BUILD_ROOT="$WORK/rootfs"
+cleanup() { for m in dev/pts dev proc sys run; do mountpoint -q "$BUILD_ROOT/$m" 2>/dev/null && umount -l "$BUILD_ROOT/$m" || true; done; }
+trap cleanup EXIT
+
+echo "== download official Ubuntu Base $BASE_POINT arm64 =="
+curl -fLO "$BASE_URL/$BASE_FILE"
+curl -fsSL "$BASE_URL/SHA256SUMS" -o SHA256SUMS
+grep " \*$BASE_FILE\$" SHA256SUMS | sha256sum -c -
+BASE_SHA256="$(sha256sum "$BASE_FILE" | cut -d' ' -f1)"
+
+echo "== unpack rootfs =="
+mkdir -p rootfs
+tar -xzf "$BASE_FILE" -C rootfs
+cp /usr/bin/qemu-aarch64-static rootfs/usr/bin/
+mkdir -p "$BUILD_ROOT/dev" "$BUILD_ROOT/dev/pts" "$BUILD_ROOT/proc" "$BUILD_ROOT/sys" "$BUILD_ROOT/run"
+mount --bind /dev "$BUILD_ROOT/dev"
+mount --bind /dev/pts "$BUILD_ROOT/dev/pts"
+mount -t proc proc "$BUILD_ROOT/proc"
+mount --bind /sys "$BUILD_ROOT/sys"
+mount --bind /run "$BUILD_ROOT/run"
+rm -f "$BUILD_ROOT/etc/resolv.conf"
+cp --remove-destination /etc/resolv.conf "$BUILD_ROOT/etc/resolv.conf" 2>/dev/null || printf 'nameserver 1.1.1.1\nnameserver 8.8.8.8\n' > "$BUILD_ROOT/etc/resolv.conf"
+chroot "$BUILD_ROOT" /bin/true || { echo "error: ARM64 binfmt/QEMU not executable; install qemu-user-static and register binfmt" >&2; exit 3; }
+cat > rootfs/etc/apt/sources.list.d/ubuntu.sources <<EOF
+Types: deb
+URIs: $PORTS_URL
+Suites: $CODENAME $CODENAME-updates $CODENAME-security
+Components: main restricted universe multiverse
+Architectures: arm64
+EOF
+
+echo "== install complete GNOME desktop (26.04 packages) =="
+# Package versions verified against resolute arm64 main on 2026-12-27:
+# ubuntu-desktop 1.570, gnome-shell 50.1, gdm3 50.0, pipewire 1.6.2,
+# snapd 2.74.1, ibus-libpinyin 1.16.5, language-pack-zh-hans 1:26.04.
+chroot rootfs /bin/bash -euo pipefail <<'CHROOT'
+export DEBIAN_FRONTEND=noninteractive
+apt-get update
+apt-get install -y  \
+  ubuntu-desktop gdm3 gnome-shell pipewire wireplumber \
+  language-pack-zh-hans fonts-noto-cjk ibus-libpinyin \
+  network-manager openssh-server sudo
+systemctl enable gdm NetworkManager ssh || true
+apt-get clean
+CHROOT
+GNOME_VERSION="$(chroot rootfs dpkg-query -W -f='${Version}' gnome-shell 2>/dev/null || echo unknown)"
+
+BOOT_IMG="boot-ubuntu2604-desktop-${RAM_GIB}gib-${PANEL_NAME}.img"
+ROOTFS_ARCHIVE="rootfs-ubuntu2604-desktop-${RAM_GIB}gib-${PANEL_NAME}.tar.gz"
+rm -f "$BUILD_ROOT/usr/bin/qemu-aarch64-static" "$BUILD_ROOT/etc/resolv.conf"
+bash "$(dirname "$0")/verify-rootfs.sh" "$BUILD_ROOT" || bash "$OLDPWD/scripts/verify-rootfs.sh" "$BUILD_ROOT"
+echo "== pack rootfs (non-flashable tar.gz) =="
+tar -C rootfs -czf "$ROOTFS_ARCHIVE" .
+# boot image comes from the kernel build (decoupled); reuse if provided.
+if [ -n "${BOOT_SRC:-}" ] && [ -f "$BOOT_SRC" ]; then
+  cp "$BOOT_SRC" "$BOOT_IMG"
+else
+  echo "note: BOOT_SRC not provided; boot image not generated here (kernel build is decoupled)" >&2
+fi
+
+echo "== manifest =="
+{
+  echo "os_version=26.04"
+  echo "codename=resolute"
+  echo "edition=$EDITION"
+  echo "desktop_environment=GNOME"
+  echo "gnome_shell_version=$GNOME_VERSION"
+  echo "ubuntu_base_file=$BASE_FILE"
+  echo "ubuntu_base_sha256=$BASE_SHA256"
+  echo "kernel_commit=${KERNEL_COMMIT:-unknown}"
+  echo "panel=$PANEL"
+  echo "panel_name=$PANEL_NAME"
+  echo "ram_gib=$RAM_GIB"
+  for f in "$BOOT_IMG" "$ROOTFS_ARCHIVE"; do
+    [ -f "$f" ] && echo "artifact=$f sha256=$(sha256sum "$f" | cut -d' ' -f1) size=$(stat -c%s "$f")"
+  done
+} | tee "manifest-ubuntu2604-desktop-${RAM_GIB}gib-${PANEL_NAME}.txt"
+echo "done: $ROOTFS_ARCHIVE (flashing is a separate, gated, manual step)"

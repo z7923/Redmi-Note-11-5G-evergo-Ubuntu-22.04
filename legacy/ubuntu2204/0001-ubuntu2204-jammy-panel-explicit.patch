@@ -1,0 +1,110 @@
+diff --git a/build.sh b/build.sh
+index 4589ecf..4679f86 100755
+--- a/build.sh
++++ b/build.sh
+@@ -61,7 +61,25 @@ KERNEL_BRANCH="${KERNEL_BRANCH:-master}"
+ KERNEL_COMMIT="${KERNEL_COMMIT:-9b8da3d23e5b5a2f718b48b58085b71e3a54d325}"
+ KERNEL_SRC="${KERNEL_SRC:-}"             # reuse an existing checkout if set
+ RAM_GIB="${RAM_GIB:-6}"                  # label only: one image serves 4/6/8 GiB now
+-PANEL="${PANEL:-k16a_36_02_0a_vdo,lcm}"  # Tianma; CSOT is k16a_42_02_0b_vdo,lcm
++case "$RAM_GIB" in 4|6|8) ;; *) echo "RAM_GIB must be 4, 6 or 8 (got $RAM_GIB)" >&2; exit 2 ;; esac
++# PANEL has NO default on purpose: evergo shipped with two panels and the
++# wrong choice gives broken display/touch geometry.  The builder must say
++# which panel the target handset has; guessing Tianma is how CSOT units get
++# a silently wrong image.
++PANEL="${PANEL:-}"
++case "$PANEL" in
++    k16a_36_02_0a_vdo,lcm) PANEL_NAME=tianma ;;
++    k16a_42_02_0b_vdo,lcm) PANEL_NAME=csot ;;
++    "") echo "PANEL is required: PANEL=k16a_36_02_0a_vdo,lcm (Tianma) or PANEL=k16a_42_02_0b_vdo,lcm (CSOT)" >&2; exit 2 ;;
++    *) echo "unknown PANEL=$PANEL (want k16a_36_02_0a_vdo,lcm or k16a_42_02_0b_vdo,lcm)" >&2; exit 2 ;;
++esac
++UBUNTU_VERSION="${UBUNTU_VERSION:-26.04}"
++case "$UBUNTU_VERSION" in
++    22.04|22.04.*) UBUNTU_SUITE=jammy ;;
++    26.04|26.04.*) UBUNTU_SUITE=resolute ;;
++    *) echo "unsupported UBUNTU_VERSION=$UBUNTU_VERSION (want 22.04 or 26.04)" >&2; exit 2 ;;
++esac
++export UBUNTU_VERSION UBUNTU_SUITE PANEL_NAME
+ EDITION="${EDITION:-minimal}"             # minimal | xfce | desktop (ubuntu only)
+ # a desktop rootfs needs much more room than the minimal one
+ if [ -z "${ROOTFS_MB:-}" ]; then
+@@ -510,11 +528,15 @@ fi
+ 
+ say "rootfs: distro post-processing"
+ 
++# NOTE: snapd.service/snapd.socket are deliberately NOT masked here.
++# distro-common.sh preinstalls and enables snapd so `snap install` works on
++# first boot; an earlier version of this list masked it again, which made the
++# shipped image contradict its own documentation.
+ # Services that try to reach the internet (or the cloud) during the first boot and can
+ # hold up the boot for minutes on a phone whose only uplink is an RNDIS cable.  Masking
+ # them is cheap and they are useless here.
+ for u in ubuntu-advantage.service ua-reboot-cmds.service ua-timer.timer \
+-         apport.service whoopsie.service snapd.service snapd.socket \
++         apport.service whoopsie.service \
+          unattended-upgrades.service apt-daily.service apt-daily-upgrade.service \
+          cloud-init.service cloud-init-local.service cloud-config.service cloud-final.service \
+          systemd-networkd-wait-online.service; do
+@@ -1047,10 +1069,20 @@ python3 "$HERE/scripts/avb.py" --image "$WORK/boot-nofooter.img" \
+ fi  # BOOT_IMG unset
+ 
+ say "artifacts"
++# Named copies carry the full build identity so a boot.img for the wrong
++# panel/release can never be mistaken for the right one in a downloads dir.
++ARTIFACT_PREFIX="evergo-ubuntu${UBUNTU_VERSION}-${EDITION}-${RAM_GIB}gib-${PANEL_NAME}"
++for pair in "boot.img ${ARTIFACT_PREFIX}-boot.img" \
++            "userdata.simg ${ARTIFACT_PREFIX}-userdata.simg" \
++            "userdata.img.gz ${ARTIFACT_PREFIX}-userdata.img.gz"; do
++    set -- $pair
++    [ -f "$OUT/$1" ] && cp -f "$OUT/$1" "$OUT/$2"
++done
+ ls -l "$OUT"/*.img "$OUT"/*.img.gz "$OUT"/*.simg 2>/dev/null | awk '{printf "  %-28s %s bytes\n", $9, $5}' || true
+-cat > "$OUT/SHA256SUMS" <<'EOF'
+-EOF
+-( cd "$OUT" && sha256sum boot.img userdata.img.gz userdata.simg 2>/dev/null >> SHA256SUMS || true )
++: > "$OUT/SHA256SUMS"
++( cd "$OUT" && sha256sum boot.img userdata.img.gz userdata.simg \
++    "${ARTIFACT_PREFIX}-boot.img" "${ARTIFACT_PREFIX}-userdata.simg" \
++    "${ARTIFACT_PREFIX}-userdata.img.gz" 2>/dev/null >> SHA256SUMS || true )
+ cat "$OUT/SHA256SUMS"
+ 
+ say "flash"
+diff --git a/scripts/distro-common.sh b/scripts/distro-common.sh
+index 4da0052..20d7e18 100755
+--- a/scripts/distro-common.sh
++++ b/scripts/distro-common.sh
+@@ -77,7 +77,15 @@ debian|ubuntu)
+         SEC="$TUNA_DEB/debian-security"
+         EXTRA="main contrib non-free non-free-firmware"
+     else
+-        SUITE=resolute
++        # UBUNTU_VERSION and the apt suite MUST move together.  Before this
++        # mapping existed, UBUNTU_VERSION=22.04 downloaded the jammy base
++        # tarball and then pointed apt at resolute, silently mixing two
++        # releases.  Unknown versions are a hard error, never a guess.
++        case "${UBUNTU_VERSION:-26.04}" in
++            22.04|22.04.*) SUITE=jammy ;;
++            26.04|26.04.*) SUITE=resolute ;;
++            *) echo "    !! unsupported UBUNTU_VERSION=${UBUNTU_VERSION} (want 22.04 or 26.04)"; exit 1 ;;
++        esac
+         MIRROR="$TUNA_DEB/ubuntu-ports"
+         SEC="$TUNA_DEB/ubuntu-ports"
+         EXTRA="main restricted universe multiverse"
+@@ -196,8 +204,14 @@ AC
+                   ibus ibus-libpinyin fonts-noto-cjk fonts-noto-color-emoji"
+             DESKTOP_APT_FLAGS=""
+             mkdir -p "$R/etc/apt/preferences.d"
+-            cat > "$R/etc/apt/preferences.d/99-evergo-no-snap" <<'PREF'
+-Package: firefox thunderbird
++            # firefox is a snap transitional package on both jammy and
++            # resolute.  thunderbird is a real .deb on jammy (22.04) and only
++            # became snap-transitional later, so pin it only off jammy;
++            # pinning it on jammy would silently drop the mail client from
++            # the full ubuntu-desktop set.
++            if [ "$SUITE" = jammy ]; then NO_SNAP_PKGS="firefox"; else NO_SNAP_PKGS="firefox thunderbird"; fi
++            cat > "$R/etc/apt/preferences.d/99-evergo-no-snap" <<PREF
++Package: $NO_SNAP_PKGS
+ Pin: release *
+ Pin-Priority: -1
+ PREF

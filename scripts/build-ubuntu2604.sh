@@ -17,7 +17,10 @@ PANEL="${PANEL:-}"
 BASE_POINT="${BASE_POINT:-26.04.1}"
 BASE_URL="https://cdimage.ubuntu.com/ubuntu-base/releases/${UBUNTU_VERSION}/release"
 BASE_FILE="ubuntu-base-${BASE_POINT}-base-arm64.tar.gz"
-PORTS_URL="https://ports.ubuntu.com/ubuntu-ports"
+# The minimal base rootfs does not yet contain a CA bundle. Bootstrap over
+# official HTTP; APT still verifies signed repository metadata, then installs
+# ca-certificates as part of the desktop dependency set.
+PORTS_URL="http://ports.ubuntu.com/ubuntu-ports"
 
 if [ "$UBUNTU_VERSION" != "26.04" ] || [ "$CODENAME" != "resolute" ]; then
   echo "error: current target is Ubuntu 26.04/resolute only (got $UBUNTU_VERSION/$CODENAME)" >&2

@@ -9,6 +9,7 @@ def parse(data):
         namesize=int(h[94:102],16); filesize=int(h[54:62],16)
         name=data[i+110:i+110+namesize-1].decode()
         start=i+110+namesize; start=(start+3)&~3
+        name=name.lstrip("/");
         if name in out: raise ValueError("duplicate "+name)
         out[name]=data[start:start+filesize]
         i=start+filesize; i=(i+3)&~3
@@ -23,7 +24,7 @@ def main():
     ok=ok and h.get("init.android")==s.get("init") and h.get("init")==initsh.read_bytes()
     ok=ok and all(k in h for k in ["evergo-tools/bin/busybox","evergo-tools/bin/mount","evergo-tools/bin/switch_root","evergo-tools/bin/blkid","usr/sbin/e2fsck","usr/sbin/resize2fs"])
     data=hybrid.read_bytes()
-    ok=ok and m.get("size")==len(data) and m.get("sha256")==hashlib.sha256(data).hexdigest()
+    ok=ok and m.get("output_size")==len(data) and m.get("output_sha256")==hashlib.sha256(data).hexdigest()
     print("OK hybrid verified" if ok else "FAIL hybrid mismatch")
     return 0 if ok else 1
 if __name__=="__main__": raise SystemExit(main())

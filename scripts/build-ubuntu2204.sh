@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # evergo Ubuntu 22.04 LTS (jammy) + GNOME 42 desktop build.
-# Current target: Ubuntu 22.04 LTS. Ubuntu 22.04 is archived under legacy/ubuntu2204.
+# Current target: Ubuntu 22.04 LTS. Ubuntu 26.04 is archived under legacy/ubuntu2604.
 # Requires: Ubuntu 24.04+ build host or GitHub Actions; native aarch64, or
 # qemu-aarch64-static on x86_64. Needs network to cdimage/ports.ubuntu.com.
 # PANEL is mandatory (no default): Tianma k16a_36_02_0a_vdo,lcm or
@@ -104,6 +104,7 @@ apt-get clean
 CHROOT
 # shellcheck disable=SC2016 # ${Version} is dpkg-query's format, not shell expansion.
 GNOME_VERSION="$(chroot rootfs dpkg-query -W -f='${Version}' gnome-shell 2>/dev/null || echo unknown)"
+SYSTEMD_VERSION="$(chroot rootfs dpkg-query -W -f='${Version}' systemd 2>/dev/null || echo unknown)"
 
 BOOT_IMG="boot-ubuntu2204-desktop-${RAM_GIB}gib-${PANEL_NAME}-unsigned.img"
 USERDATA_IMG="userdata-ubuntu2204-desktop-${RAM_GIB}gib-${PANEL_NAME}.simg"
@@ -159,6 +160,7 @@ echo "== manifest =="
   echo "edition=$EDITION"
   echo "desktop_environment=GNOME"
   echo "gnome_shell_version=$GNOME_VERSION"
+  echo "systemd_version=$SYSTEMD_VERSION"
   echo "ubuntu_base_file=$BASE_FILE"
   echo "ubuntu_base_sha256=$BASE_SHA256"
   echo "kernel_commit=${KERNEL_COMMIT:-unknown}"

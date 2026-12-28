@@ -43,5 +43,13 @@ for label,mut in [("notartifact",lambda g:g+"notartifact=x\n"),("trailing",lambd
         good2=f"os_version=22.04\ncodename=jammy\nsystemd_version=249.11\ngnome_shell_version=42.9\nubuntu_base_sha256={'a'*64}\nboot_avb_signed=false\nboot_requires_unlocked_device=true\nartifact=rootfs.tar sha256={sha2} size=5\n"
         (dd/"manifest.txt").write_text(mut(good2))
         check(label+"-reject",subprocess.run([sys.executable,"scripts/verify-ubuntu2204-manifest-muse.py",str(dd)],capture_output=True).returncode!=0)
+
+for label,mut in [("systemd-bad",lambda g:g.replace("249.11","259.1")),("gnome-bad",lambda g:g.replace("42.9","50.1")),("missing-field",lambda g:g.replace("codename=jammy\n","")),("bad-sha",lambda g:g.replace("a"*64,"xyz")),("bad-flag",lambda g:g.replace("boot_avb_signed=false","boot_avb_signed=true")),("empty-artifact",lambda g:"\n".join(g.splitlines()[:-1])+"\n"),("path-escape",lambda g:g.replace("artifact=rootfs.tar","artifact=../rootfs.tar"))]:
+    with _tf.TemporaryDirectory() as dd:
+        dd=pathlib.Path(dd); (dd/"rootfs.tar").write_bytes(b"hello")
+        sha2=hashlib.sha256(b"hello").hexdigest()
+        good2=f"os_version=22.04\ncodename=jammy\nsystemd_version=249.11\ngnome_shell_version=42.9\nubuntu_base_sha256={'a'*64}\nboot_avb_signed=false\nboot_requires_unlocked_device=true\nartifact=rootfs.tar sha256={sha2} size=5\n"
+        (dd/"manifest.txt").write_text(mut(good2))
+        check(label+"-reject",subprocess.run([sys.executable,"scripts/verify-ubuntu2204-manifest-muse.py",str(dd)],capture_output=True).returncode!=0)
 print(f"TOTAL {passed+failed} PASS {passed} FAIL {failed}")
 sys.exit(1 if failed else 0)

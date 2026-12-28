@@ -3,14 +3,15 @@
   "status": "running",
   "label": "实时监控中",
   "task": "session-4c67f934-5d61-4c74-8f1b-b50d0b3c40b3 · ✨ 功能｜数值输入为 1 的处理",
-  "current": "工具：memory_search",
-  "updated_at": "2026-12-28T17:47:30+00:00",
+  "current": "DSH：本轮已写入 3 条新记忆，并更新 1 条旧记忆： - **新建项目 `evergo-root` 的 overview**：evergo 手机已获得 root 权限（BL 已解锁、Android 13、当前槽位 `_a`），由 Codex 刷入 `magisk_patched_v31.1_alg0.img`；该轮只采集了哈希、大小和元数据，没有读取敏感分区的原始内容；产物位于 `E:\\demo\\evergo-root-20261229\\`。 - **`evergo-root` 的 ops**：各分区的哈希以及对应的本地官方镜像、采集产物清单（report.txt、redacted 版、summary、collect.sh）。 - **lesson（全局）**：对 `/proc/cmdline` 脱敏时只替换 `…",
+  "updated_at": "2026-12-28T17:48:08+00:00",
   "items": [
-    "工具：grep",
-    "工具：pwsh：生成一份额外的脱敏副本",
-    "DSH：采集完成。root 可以使用（`uid=0(root) context=u:r:magisk:s0`），脚本已经运行完毕，报告也已经取回。 **文件**（目录 `E:\\demo\\evergo-root-20261229\\`） - `report.txt` 49,611 B / 531 行（含 500 行 CCCI、modem dmesg） - `sha256-result.txt` 哈希摘要 - `report.redacted.txt` 额外把 cmdline 里的 un…",
-    "工具：memory_search",
-    "工具：memory_search"
+    "工具：memory_read",
+    "工具：memory_remember",
+    "工具：memory_remember",
+    "工具：memory_remember",
+    "工具：memory_update",
+    "DSH：本轮已写入 3 条新记忆，并更新 1 条旧记忆： - **新建项目 `evergo-root` 的 overview**：evergo 手机已获得 root 权限（BL 已解锁、Android 13、当前槽位 `_a`），由 Codex 刷入 `magisk_patched_v31.1_alg0.img`；该轮只采集了哈希、大小和元数据，没有读取敏感分区的原始内容；产物位于 `E:\\demo\\evergo-root-20261229\\`。 - **`evergo-root`…"
   ],
   "next": "只读监控中；等待 DSH 下一条可见输出",
   "blockers": [],

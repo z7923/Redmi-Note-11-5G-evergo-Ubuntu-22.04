@@ -16,6 +16,13 @@
 > 本包在空间内生成同结构目录与压缩包，等待用户同步到目标目录后
 > Codex 才能从该目录审查。不得把沙箱目录误认为已写入真实 D 盘。
 
+## Muse 审查前硬门禁
+
+每次审查 Muse 分支前先运行 `scripts/check-muse-latest.py`，重新读取 GitHub
+分支 HEAD、执行 `git fetch` 并核对待审 commit 与本地 HEAD。任一不一致或
+工作树不干净立即停止审查；细则见 `docs/muse-review-gate.md`。不得只凭聊天
+中报告的 commit 开始审查。
+
 ## 项目与状态
 
 - 设备：Redmi Note 11 5G / evergo / MT6833 / 8GB+128GB / HyperOS 1 / BL 已解锁。

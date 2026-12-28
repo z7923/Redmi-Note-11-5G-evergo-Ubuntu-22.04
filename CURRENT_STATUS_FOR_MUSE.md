@@ -64,7 +64,7 @@
 
 ## 给 Muse 的硬规则
 
-1. 先公开仓库 `git fetch` 最新 main；记录 `git status --short` 与 `git rev-parse HEAD` 后才允许修改。
+1. 先公开仓库 `git fetch` 最新 main；记录 `git status --short` 与 `git rev-parse HEAD` 后才允许修改。Codex 每次审查 Muse 前必须运行 `scripts/check-muse-latest.py`；GitHub 真实 HEAD、Muse 报告 commit、fetch 结果和本地 HEAD 不一致时禁止开始审查。
 2. 不得恢复、编辑或建议活动 26.04 文件；只可阅读历史并明确标注已撤回。
 3. 不得覆盖 Codex 主线程文件：`scripts/build-ubuntu2204.sh`、`scripts/verify-rootfs.sh`、`scripts/build-initramfs.sh`、`scripts/build-hybrid-ramdisk.py`、`scripts/build-hybrid-boot.sh`、`scripts/apply-avb-unsigned.py`、`scripts/mkbootimg_v2.py`、`config/*.sh`、`recovery/*`、`.github/workflows/build-ubuntu2204.yml`。
 4. 只推 `muse/*` 分支，不推 main。

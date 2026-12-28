@@ -18,5 +18,6 @@
 | TASK-0012 | 电脑在线状态 presence | 高 | 待审查 | Muse | 2026-12-27 | — | MUSE_OUTBOX.md TASK-0012 报告 | 离线检测待真机实测 |
 | TASK-0013 | Windows companion 同步记录 | 高 | 待审查 | Muse | 2026-12-27 | — | MUSE_OUTBOX.md TASK-0013 报告 | companion 待用户运行 |
 | TASK-0014 | 服务器钉钉通知迁移 | 最高 | 待审查 | Muse | 2026-12-27 | — | MUSE_OUTBOX.md TASK-0014 报告 | 令牌待环境变量注入；审查包 pending_sync |
+| TASK-0015 | 撤回 26.04；准备并验证 Ubuntu 22.04 独立清单/混合 ramdisk 审查工具 | 最高 | 待处理 | Muse | 2026-12-28 | — | 待回填 | 等待 Muse 拉最新公开 main |
 
 - source/ UI/server 源码未交付，相关 TASK 降级为未交付/未完成，不列为待审查通过材料。

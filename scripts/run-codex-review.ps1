@@ -7,10 +7,12 @@ $checks = @()
 function Check($name, $ok, $detail) {
   $script:checks += @{ name = $name; ok = [bool]$ok; detail = "$detail" }
 }
-$build = Get-Content scripts\build-ubuntu2604.sh -Raw
-Check "target-26.04-resolute" ($build -match 'UBUNTU_VERSION:-26\.04' -and $build -match 'CODENAME:-resolute') ""
+$build = Get-Content scripts\build-ubuntu2204.sh -Raw
+Check "target-22.04-jammy" ($build -match 'UBUNTU_VERSION:-22\.04' -and $build -match 'CODENAME:-jammy') ""
 Check "official-sources" ($build -match 'cdimage\.ubuntu\.com' -and $build -match 'ports\.ubuntu\.com') ""
-foreach ($t in @("test-2604.py","test-device.py","test-presence.py","test-progress.py","test-progress-notify.py","test-report-progress.py")) {
+Check "26.04-active-removed" ((-not (Test-Path scripts\build-ubuntu2604.sh)) -and (-not (Test-Path scripts\test-2604.py)) -and (-not (Test-Path .github\workflows\build-ubuntu2604.yml))) ""
+Check "hybrid-ramdisk-builder" ((Test-Path scripts\build-hybrid-ramdisk.py) -and (Test-Path config\hybrid-init.sh)) ""
+foreach ($t in @("test-2204.py","test-hybrid-tools.py","test-device.py","test-presence.py","test-progress.py","test-progress-notify.py","test-report-progress.py")) {
   python "scripts\$t" | Out-Null
   Check $t ($LASTEXITCODE -eq 0) "exit=$LASTEXITCODE"
 }

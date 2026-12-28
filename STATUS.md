@@ -1,10 +1,11 @@
 # STATUS
 
-## 当前状态快照（2026-12-27）
-- 目标 Ubuntu 26.04 LTS resolute GNOME 50；Codex 独立审查退回修改，验收 0%。
-- 服务器已上传 85 文件，本机已同步确认；D 盘可达，companion 在线（本地运行组件，Muse 不覆盖）。
-- 无可刷写产物；rootfs tar 非 userdata 镜像，boot 未构建。
-- 历史轮次见下文附录。
+## 当前状态快照（2026-12-28）
+- 当前目标：Ubuntu 22.04 LTS jammy + GNOME 42 + OEM 4.14.186。
+- 原因：已实装的 26.04 userdata 含 systemd 259.9，其官方最低内核为 Linux 5.4；4.14 明确不受支持。22.04 的 systemd 249 最低内核为 3.13。
+- 活动 26 构建脚本、测试、workflow 已移出活动树；归档在 `legacy/ubuntu2604`。活动 22 构建、校验、混合 ramdisk 工具和测试已落地。
+- 手机：官方 HyperOS Android，ADB 在线，`_a`，BL 解锁；未改 super/vendor、基带、NVRAM、TEE、LK、preloader。
+- 当前缺：22.04 ARM64 实际构建产物、systemd/GNOME 版本实包复核、混合 boot 真机启动、Halium 与手机功能。真机验收 0%。
 
 ---
 以下仅为历史轮次附录。

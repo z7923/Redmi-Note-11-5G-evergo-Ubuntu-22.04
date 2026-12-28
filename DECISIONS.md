@@ -1,5 +1,14 @@
 # DECISIONS
 
+## D0 当前决策：撤回 Ubuntu 26.04，回到 Ubuntu 22.04（2026-12-28）
+已实际生成的 26.04 userdata 内是 systemd 259.9；OEM 内核是
+4.14.186-perf-g75f5627fcaea。systemd v259.9 README 给出的最低内核为
+Linux 5.4，因此该组合不是“以后调一调”，而是官方明确不支持。Ubuntu
+22.04 使用 systemd 249，官方最低内核 3.13，是现有 OEM 内核最稳妥的
+用户态目标。26.04 文件移入 `legacy/ubuntu2604`；活动默认、CI、测试、
+进度页及 Muse 状态全部切回 22.04。24.04 仅作构建机，不是设备目标。
+本节优先于下方所有历史 26.04 决策。
+
 ## D1 用户态与内核解耦
 Ubuntu 22.04 rootfs 独立构建（官方 base + jammy 源 + ubuntu-desktop），
 内核/boot.img 单独 pin。调 GNOME/软件包不重编内核；换内核不动 rootfs。

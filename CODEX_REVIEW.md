@@ -1,10 +1,10 @@
 # CODEX_REVIEW — evergo-ubuntu2604 审查入口
 
-## 当前状态快照（2026-12-27）
-- 目标 Ubuntu 26.04 LTS resolute GNOME 50；Codex 独立审查退回修改，验收 0%。
-- 服务器已上传 85 文件，本机已同步确认；D 盘可达，companion 在线（本地运行组件，Muse 不覆盖）。
-- 无可刷写产物；rootfs tar 非 userdata 镜像，boot 未构建。
-- 历史轮次见下文附录。
+## 当前状态快照（2026-12-28）
+- 当前目标重新定为 Ubuntu 22.04 LTS jammy + GNOME 42；26.04 因 systemd 259.9 与 OEM 4.14 硬性不兼容而撤回。
+- 活动脚本、workflow、rootfs 校验、测试、进度页和 Muse 状态已切到 22.04；26 活动入口在 GitHub main 删除，本地归档到 `legacy/ubuntu2604`。
+- 新增混合 ramdisk/AVB 工具与离线测试；仍在等待 22.04 ARM64 实际产物和真机验证。
+- 真机验收 0%，不得把静态测试写成可刷机或功能正常。
 
 ---
 # CODEX_REVIEW — evergo-ubuntu2604 审查入口
@@ -18,16 +18,25 @@
 ## 项目与状态
 
 - 设备：Redmi Note 11 5G / evergo / MT6833 / 8GB+128GB / HyperOS 1 / BL 已解锁。
-- 当前目标：Ubuntu 26.04 LTS / resolute / 完整 GNOME 50 desktop，
-  RAM_GIB=8，PANEL 显式 Tianma/CSOT。22.04 Jammy 为 legacy 历史实验。
-- 整体状态：TASK-0001/0005/0006/0007/0008/0009 待审查（执行完成、
-  验收 0）；TASK-0003 阻塞（手机未连接）；真机功能全部待真机验证。
+- 当前目标：Ubuntu 22.04 LTS / jammy / 完整 GNOME 42 desktop，
+  RAM_GIB=8，PANEL 显式 Tianma/CSOT。26.04 因 systemd 259.9 与 OEM
+  4.14 内核硬性不兼容而撤回，归档在 `legacy/ubuntu2604`。
+- 整体状态：22.04 活动构建链已切换，ARM64 实际产物待本轮 Actions；
+  手机已恢复官方 Android 且 ADB 在线；真机功能全部待真机验证，验收 0%。
 - 基线 commit：evergo-distro-builder 0017a21e、linux_evergo cf68f2ab、
   libhybris 7079712a。当前空间源码无 git 仓库，无 git bundle；
   完整工作树在 source/，功能 diff 摘要在 review/diffs/。
   未提交改动=全部工作树（MANIFEST.sha256 逐文件校验）。
 
-## 本轮实际改了什么（TASK-0006–0009）
+## 当前代码切换（2026-12-28）
+
+- 活动脚本改为 `build-ubuntu2204.sh`、`test-2204.py`、
+  `verify-rootfs.sh`（只接受 systemd 249/GNOME 42）与 22 workflow。
+- 新增完整 OEM ramdisk 混合注入器、带标签保护的 `/init`、未签名 AVB
+  模板与离线测试；任何失败回 Android，不扩容原 Android userdata。
+- `CURRENT_STATUS_FOR_MUSE.md` 与实时页已同步到 22.04。
+
+## 历史记录（2026-12-27，26.04 已撤回）
 
 - 代码级进度 code_activities + reportCodeActivity + progress.py v3；
   残留界面文字从注册表数据源删除。
@@ -36,7 +45,7 @@
   产物命名/manifest、旧产物 legacy 归档。
 - 本审查包结构、复验脚本、MANIFEST。
 
-## 已实际执行 vs 仅设计/失败/待验证
+## 2026-12-27 历史执行记录（不得当作当前目标）
 
 - 已实际构建/下载：ubuntu-base-26.04.1-base-arm64.tar.gz
   35,092,106 bytes，SHA256 5a190679...219fd 与官方一致（artifacts/
@@ -59,8 +68,8 @@ Linux/WSL: bash scripts/run-codex-review.sh
 
 ## 最需要 Codex 判断
 
-1. 26.04 构建方案是否真实可复现（Base/源/GNOME 50 包/双面板/8GB）。
-2. 内核/initramfs/DTB/rootfs/userdata 一致性（当前 NONE，是否同意未构建结论）。
+1. 22.04 构建方案是否真实可复现（Base/源/GNOME 42/systemd 249/双面板/8GB）。
+2. OEM 4.14 内核、混合 initramfs、DTB、rootfs/userdata 一致性。
 3. Halium/libhybris 与原厂 HAL 方案技术错误。
 4. 设备采集是否严格只读、命令生成器与安全闸门是否可靠。
 5. 进度百分比/执行验收是否矛盾；主题是否真正跟随 Muse。
@@ -69,7 +78,7 @@ Linux/WSL: bash scripts/run-codex-review.sh
 ## 建议审查顺序
 
 README.md -> STATUS.md -> 本文件 -> review/VALIDATION_REPORT.md ->
-review/REVIEW_MATRIX.csv -> deliverables/scripts/build-ubuntu2604.sh ->
+review/REVIEW_MATRIX.csv -> scripts/build-ubuntu2204.sh ->
 deliverables/scripts/device-bridge.py -> source/client/src/App.tsx ->
 source/server/src/actions.ts -> logs/ -> MANIFEST.sha256 复算。
 

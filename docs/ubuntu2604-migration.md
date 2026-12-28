@@ -1,5 +1,9 @@
 # Ubuntu 26.04 LTS 迁移记录（2026-12-27，TASK-0008）
 
+> **已撤回历史记录（2026-12-28）**：26.04 的 systemd 259.9 与 OEM
+> 4.14.186 内核硬性不兼容。当前目标已恢复 Ubuntu 22.04 LTS，见
+> `docs/ubuntu2204-return.md`。本文件仅保留决策历史，不得据此继续构建或刷写。
+
 ## 当前目标 vs 历史实验
 
 - 当前目标：Ubuntu 26.04 LTS / resolute / 完整 GNOME 50 desktop，

@@ -1,34 +1,29 @@
 {
   "name": "安卓真机线程",
-  "status": "running",
-  "label": "22.04 Runtime Bundle 已就绪",
+  "status": "waiting",
+  "label": "新内核已构建，等待 BootOnly 真机验证",
   "task": "Ubuntu 22.04 桌面启动链 + OEM 内核/基带运行环境侦查",
-  "current": "Tianma artifact/runtime bundle 已就绪；手机构建的公网监控页 https://www.ubuntuservice.site/monitor/ 已在线；等待 BootOnly 受控测试",
-  "updated_at": "2026-12-28T18:38:00Z",
+  "current": "新 4.14.186 内核、hybrid ramdisk 和 AVB NONE boot 已离线生成；10/10 原厂 vendor 模块 ABI 校验 PASS，CRC 0 冲突、未解析符号 0。手机保持正常 HyperOS 未刷动，等用户醒来后执行 BootOnly。",
+  "updated_at": "2026-12-28T20:37:31Z",
   "items": [
-    "手机已恢复官方 HyperOS Android，ADB 在线，槽位 _a，BL 解锁",
-    "OEM 内核 4.14.186-perf-g75f5627fcaea；用户态未发现 /dev/watchdog",
-    "26.04 systemd 259.9 明确高于该内核支持范围，不再作为目标",
-    "22.04 使用 systemd 249，官方最低内核 3.13",
-    "混合 init 只在 blkid 确认 LABEL=evergo-ubuntu 时挂载/扩容，否则回 Android",
-    "Magisk 31.1 + algorithm NONE boot_a 已持久启动，su -c id = uid=0(root)",
-    "boot_b 保持官方；Tianma/CSOT 22.04 产物与离线混合 boot 候选均已生成",
-    "CCCI/modem 实测完成 md_state 2→3→4 ready，RILD/AGPS/音频/日志链路存在",
-    "67/68 分区已验证，cust 2GB 重读后哈希一致",
-    "super 9.1GB 因 0xF7 崩溃点暂停，改用官方 ROM 恢复素材",
-    "新增 prepare-ubuntu2204-runtime.py 与 flash-ubuntu2204.ps1，默认 dry-run"
+    "手机当前为正常 HyperOS，槽位 _a，ADB 在线，Magisk Shell Root=uid=0",
+    "原厂缺 DEVTMPFS/FHANDLE 导致 Ubuntu 循环的根因已确认并保留证据",
+    "新内核 release=4.14.186-perf-g75f5627fcaea，已启用 DEVTMPFS/FHANDLE/AUTOFS4_FS/USER_NS/CGROUP_DEVICE/CGROUP_PIDS",
+    "已移植 HyperOS 对齐的 Mali r32p1、TEEI 400、新版 FPSGO/perf_ioctl、真实 MDDP 实现",
+    "GCC 13 导出 CRC 已按 10 个原厂模块期望值对齐：606 个符号，259 个调整，冲突 0",
+    "__cfi_slowpath 兼容符号已导出；测试 10/10 原厂 vendor 模块 PASS，1133 个导入符号全匹配，0 未解析",
+    "boot SHA256=5cc11fb0842a39b40651d213fd494ab87d033586f969750420074883960535b0，大小 128MiB",
+    "用户休息期间未重启或刷写手机，避免要求物理重插或进入 fastboot"
   ],
   "next": [
-    "Tianma artifact 下载完成，runtime bundle 三件套已提取并通过 SHA256/大小校验",
-    "先做 BootOnly 回退测试，再安排完整 userdata 启动",
-    "基于已备份分区实现 22.04 的 Halium/vendor/RIL 兼容环境",
-    "把混合 boot 候选和 22.04 userdata 作为独立 SHA256 套装审查",
-    "真机测试前再次确认 BootOnly/BootAndUserdata 恢复链可用",
-    "受控验证 boot_a 与 userdata，再进入手机原功能阶段"
+    "用户醒来且手机可操作时，先用 recovery/flash-ubuntu2204.ps1 -BundleDir 新 bundle -BootOnly -Execute",
+    "确认新内核能回 Android 并检查 dmesg/vendor 模块加载；失败立即恢复官方 boot_a",
+    "BootOnly 通过后再做 Ubuntu userdata 桌面启动，并在失败时第一时间读 pstore",
+    "真机通过后再继续处理基带/HAL/显示/触控/相机完整功能"
   ],
   "blockers": [
-    "22.04 混合 boot 尚未刷写，桌面尚未真机启动",
-    "Halium/libhybris、vendor HAL、GPU、基带和相机仍未接入",
+    "用户休息中，按约束禁止进行可能导致卡 Redmi/需要重插 USB 的刷写与重启",
+    "新 boot 尚未真机验证，Ubuntu 桌面尚未启动",
     "真机验收 0%"
   ]
 }

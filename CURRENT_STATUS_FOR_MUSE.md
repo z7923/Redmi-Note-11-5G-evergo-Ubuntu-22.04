@@ -1,37 +1,50 @@
-# Muse 唯一权威状态（2026-12-28）
+# Muse 唯一权威状态（2026-12-29）
 
 本文件优先级最高。旧聊天、旧分支、旧任务中要求继续 Ubuntu 26.04 的内容全部作废。
 
 ## 当前目标
 
-**Ubuntu 22.04 LTS（jammy）+ 完整 GNOME 42 桌面 + 原机 4.14 OEM 内核。**
+**Ubuntu 22.04 LTS（jammy）+ 完整 GNOME 42 桌面 + 与原机兼容的 4.14 OEM 内核。**
 
 撤回 26.04 的确定原因：
 
-- 真机内核：`4.14.186-perf-g75f5627fcaea`。
+- 真机原厂内核：`4.14.186-perf-g75f5627fcaea`。
 - 已构建的 26.04 userdata 含 `systemd 259.9-0ubuntu0.1`；systemd v259.9 官方 README 的最低支持基线是 Linux 5.4，4.14 明确不在支持范围内。
-- 22.04 使用 systemd 249；systemd v249 最低内核 3.13，是现有 OEM 内核最稳妥目标。
-- 24.04/26.04 均不再作为主线；24.04 只用于 GitHub Actions 构建机。
+- 22.04 使用 `systemd 249.11-0ubuntu3.23`；systemd v249 最低内核 3.13，是现有 OEM 内核最稳妥目标。
+- 24.04 只用于 GitHub Actions 构建机；26.04 已归档在 `legacy/ubuntu2604/`，不得恢复为活动目标。
 
-## 当前唯一工作顺序（冻结项）
+## 当前唯一工作顺序
 
-1. **先完成 Ubuntu 22.04 桌面启动全套闭环**：构建产物、混合 boot、严格校验工具、恢复链、受控安装和真机启动。
-2. 在桌面完整启动并稳定前，冻结内核配置分析、内核移植、vendor HAL、基带、RIL/CCCI、NVRAM、相机等后续工作。
-3. 不再读取或扩展 `rom-analysis/vendor-romfs`、`vendor-kernel.config`、`md1img`、modem/基带资料；已有历史结论只保留，不继续推进。
-4. Muse 当前仍只返修 TASK-0015，为 22.04 启动链提供严格验证；不得以手机功能/基带为由跳过本阶段。
+1. **先完成 Ubuntu 22.04 桌面启动闭环**：新 4.14 内核、混合 boot、严格校验、恢复链、受控安装和真机启动。
+2. 桌面完整启动并稳定前，不扩展 vendor HAL、基带、RIL/CCCI、NVRAM、相机等后续工作。
+3. Muse 当前仍返修 TASK-0015，为 22.04 启动链提供严格验证；不得以手机功能/基带为由跳过本阶段。
+4. 每次修改都先读取本文件；不得依据旧聊天状态覆盖本文件中的真实进展。
 
-## 手机当前状态
+## 手机当前真实状态
 
 - Redmi Note 11 5G，代号 `evergo`，MT6833P / 天玑 810，8+128 GiB。
-- HyperOS Android 已恢复并可启动；ADB 最近实测在线。
-- 槽位 `_a`，Bootloader 已解锁，Verified Boot `orange`。
-- `boot_a` 与 `userdata` 已刷回官方文件；敏感分区 `super/vendor`、modem、IMEI/NVRAM/persist、TEE、LK、preloader 未改。
-- 用户态没有发现 `/dev/watchdog`；混合 init 仍保留 `[ -e /dev/watchdog ]` 条件保护。
-- 官方恢复入口：`recovery/restore-stock.ps1`，支持 `BootOnly` 与 `BootAndUserdata`，已在本机验证。
+- 手机正常进入 HyperOS Android，`sys.boot_completed=1`；当前槽位 `_a`，Bootloader 已解锁，Verified Boot `orange`。
+- ADB 已授权在线；普通 shell 为 UID 2000。Magisk 31.1 已运行：
+  - Magisk 31.1 不再弹首次交互式 su 请求，需要在“超级用户 → 授予超级用户权限”中显式勾选 `Shell`。
+  - 已在设备上勾选 `Shell`；`/debug_ramdisk/su -c id` 实测返回 `uid=0(root)`。
+- `boot_a` 当前是已验证可启动的 Magisk v31.1 algorithm-NONE 修补原厂镜像；`boot_b` 仍为官方 boot；`userdata` 为官方 HyperOS 镜像。
+- 最近验收前未再刷写 boot 或 userdata；Ubuntu 目前没有安装在手机里。
+- 敏感分区 `super/vendor`、modem、IMEI/NVRAM/persist、TEE、LK、preloader 未改。
+- 官方恢复入口：`recovery/restore-stock.ps1`，支持 `-Mode BootOnly -Execute` 与 `-Mode BootAndUserdata -Execute`，已在本机验证。
+
+## pstore 与 Root 证据
+
+- 已从 `/sys/fs/pstore` 提取：
+  - `console-ramoops`：262,132 字节，SHA256 `207694DCF80C7C72F223FB712150706EB6AC5FB30001E5F6B9C3F6061859D00C`
+  - `pmsg-ramoops-0`：340 字节，SHA256 `CF52813A5D3896CE3286BB961891BAABC3704F5C1C66A54F75AF23A6E76E3622`
+- 原始文件只在 `private/pstore-20261229/`，不得提交 GitHub、聊天或 DSH 记忆。
+- 当前 pstore 内容已被后续 Magisk 自动重启产生的正常 Android 关机日志覆盖，不含上一次 Ubuntu 启动失败记录。
+- 审查结论见 `review/PSTORE-CAPTURE-20261229.md`。
+- 已新增并实测 `scripts/capture-pstore.py`；以后 Ubuntu 试启动失败回到 Android 后，必须先保存 pstore，再执行会重启 Android 的操作。
 
 ## 已完成的活动切换
 
-- 活动 26.04 构建脚本、测试与 workflow 已从 `scripts/`、`.github/workflows/` 删除；历史归档在 `legacy/ubuntu2604/`。
+- 活动 26.04 构建脚本、测试与 workflow 已删除；历史归档在 `legacy/ubuntu2604/`。
 - 活动 22.04 文件：
   - `scripts/build-ubuntu2204.sh`
   - `scripts/verify-rootfs.sh`（只接受 22.04/jammy/systemd 249/GNOME 42）
@@ -41,33 +54,59 @@
   - `config/hybrid-init.sh`
   - `scripts/build-hybrid-boot.sh`
   - `scripts/apply-avb-unsigned.py`
-- userdata 仅使用 4.14 可接受的保守 ext4 特性；不启用 64bit、metadata_csum、orphan_file。
-- 混合 init 只会在 `blkid` 明确读到 `LABEL="evergo-ubuntu"` 后挂载、fsck、resize、切换；失败自动 `exec /system/bin/init` 回 Android。严禁把原 Android userdata 当作 Ubuntu 根扩容。
-- 混合 ramdisk 保留完整 OEM ramdisk 与 `/system/bin/init`，OEM `/init` 保留为 `/init.android`；只替换 `/init` 并注入 22.04 的静态 busybox、e2fsck、resize2fs 及依赖库。
-- AVB 候选只允许 algorithm NONE，并明确标记 `avb_signed=false`、`unlocked_device_only=true`；不得称为正式签名镜像。
+  - `recovery/flash-ubuntu2204.ps1`（默认 dry-run，只允许 `boot_a` 和 `userdata`）
+- GitHub Actions run `52339966993` 双面板成功：
+  - systemd `249.11-0ubuntu3.23`
+  - GNOME Shell `42.9-0ubuntu2.5`
+- Tianma artifact 已下载并组装为：
+  - `userdata-ubuntu2204-desktop-8gib-tianma.simg`
+    - 3,249,823,732 字节
+    - SHA256 `4ed670c2f83d2a22ad0f56586610583cf4ec31a27dae3a1434d31e30f17f7a65`
+  - 当前 8 GiB 混合 boot 候选 SHA256 `8a99fd9db26e3229a903a4c050e2db3d6e365322aff65d6c0195cb341550cede`
+- 混合 init 只在 `blkid` 确认 `LABEL=evergo-ubuntu` 后挂载、fsck、resize 和 switch_root；无 Ubuntu 标签时约 20 秒后回退 Android。
+- AVB 仅允许算法 NONE，必须标记 `avb_signed=false`、`unlocked_device_only=true`。
 
-## 尚未完成/严禁虚报
+## 已完成的真机试验与根因
 
-- GitHub Actions run `52339966993` 已双面板 success，生成 22.04 rootfs/userdata/initramfs；完整 SHA256 在 `artifacts/README.md`。
-- 两个实包均已复核：`systemd 249.11-0ubuntu3.23`、`GNOME Shell 42.9-0ubuntu2.5`。
-- 本机已生成 22.04 混合 boot 候选并离线通过 OEM 条目保留、e2fsck/resize2fs 动态库闭包、boot 分段哈希与 AVB NONE 摘要；文件在 `artifacts/ubuntu2204-hybrid-local-52339966993/`。
-- 该混合 boot **尚未刷写**，尚未做 4.14 + systemd 249 真机启动。
-- 显示、触摸、GPU、Wi-Fi、蓝牙、音频、传感器、充电均未验证。
+- BootOnly 混合 init 已多次通过，能按预期回退 HyperOS。
+- 完整 Ubuntu userdata 已刷写两次，均卡 Redmi 循环；之后已恢复官方 boot+userdata。
+- 已确认失败原因：
+  - 原厂内核 `CONFIG_DEVTMPFS=n`、`CONFIG_FHANDLE=n`。
+  - systemd v249 官方要求 `DEVTMPFS` 和 `FHANDLE`。
+  - 原厂还缺 `AUTOFS4_FS`、`USER_NS`、`CGROUP_DEVICE`、`CGROUP_PIDS`。
+  - custom init 已用 tmpfs `/dev` 和从 `/sys/class/block/*/dev` 动态 `mknod` 规避部分节点问题，但仍无法替代 systemd 对完整内核能力的依赖。
+- 原厂 `fastboot boot` 在这台 MTK LK 上不可靠，统一使用 `fastboot flash boot_a`。
+
+## 4.14 内核重建与离线兼容结果
+
+- 源码：官方 `evergo-r-oss` commit `e5c8a6a68fa0a90a7f4b748c7e6e6d2abf5ce47e`，加上本地兼容提交 `d830a42e017b32ec42c7ad36f5c1489c017174d5` 与 `825febb85e10cbb42bd602f094c34652b30e3713`。
+- 已移植与 HyperOS 配置一致的 Mali Valhall `r32p1`、TEEI `400`、新版 `fpsgo_v3` / `perf_ioctl`，并让 MDDP 在 `CONFIG_MTK_MDDP_SUPPORT=y` 时编译真实 `mddp_if.c`。
+- 已启用 `DEVTMPFS`、`FHANDLE`、`AUTOFS4_FS`、`USER_NS`、`CGROUP_DEVICE`、`CGROUP_PIDS`。
+- 内核 release 已核对为 `4.14.186-perf-g75f5627fcaea`，与原厂完全一致。
+- GCC 13 与原厂 Clang 11 的部分导出 CRC 不同：已从 10 个原厂 `.ko` 的 `__versions` 提取期望值并完成对齐，606 个 vmlinux 导出符号全部找到、259 个 CRC 调整、347 个原本一致、冲突 0。
+- 已提供导出的 `__cfi_slowpath` 兼容实现；原厂 CFI 插桩模块可完成加载。GCC 候选内核本身不具备原厂 CFI 保护。
+- 离线 vendor ABI 校验：10/10 原厂模块 PASS；1133 个 vmlinux 导入符号 CRC 全匹配；0 未解析符号；0 vermagic 不匹配。
+- 已生成 `Image`、`Image.gz`、新 hybrid ramdisk、algorithm NONE boot 和 runtime bundle；报告见 `review/KERNEL-4.14-REBUILD-20261229.md`。
+- **尚未刷入手机，尚未运行 BootOnly，真机验收 0%。** 用户休息期间禁止任何可能导致卡 Redmi 或需要重新插拔 USB 的刷写/重启操作。
+
+## 尚未完成 / 严禁虚报
+
+- 新 4.14 内核已离线生成并通过 vendor ABI/打包校验，但尚未刷机运行 BootOnly；Ubuntu 22.04 桌面尚未真机启动。
+- 显示、触摸、GPU、Wi-Fi、蓝牙、音频、传感器、充电均未在 Ubuntu 验证。
 - Halium/libhybris、vendor HAL、RILD/CCCI/NVRAM、电话、短信、移动数据、VoLTE/5G、相机均未接入。
 - **真机验收仍为 0%。**
 
 ## VENDOR-MOUNT-002 处理
 
 - 分支 `muse/VENDOR-MOUNT-002-final` 仍未通过 Codex 复审，不得合并 main，不得改称已完成。
-- 当前先暂停该项，优先完成 Ubuntu 22.04 迁移；只有 TASK-0015 完成后才继续处理上一轮失败矩阵。
+- 当前暂停该项，优先完成 Ubuntu 22.04 启动主线。
 
 ## TASK-0015 最新复审
 
-- `muse/TASK-0015-ubuntu2204` @ `b9e339886952d8a6134a3ac0c0c5418116c721b3` **第六轮复审判定代码通过**：19/19 自测、真实 fixture、HASHES 均通过；仅差完整 CPIO 矩阵、双目录与逐用例完整证据。该任务降为辅助优先级，不阻塞 22.04 主线。
-- 复审报告：`review/TASK-0015-CODEX-REVIEW.md`。
-- 已验证：manifest 全套行为、CPIO 已有行为、真实 fixture、16/16 自测和 Git blob 哈希均通过。
-- 仍阻断：新增测试全是 manifest；CPIO 只保留 2 项；缺完整 CPIO 失败矩阵、双目录完整输出和 REPORT 明细。
-- 必须扩充每项失败用例，保存完整命令/退出码/stdout/stderr，并从仓库根与临时第二目录各跑一遍后再推同一 `muse/TASK-0015-ubuntu2204` 分支。
+- `muse/TASK-0015-ubuntu2204` 最新已审 commit：`108fbff9b5822c5c99ee21334d4ef6ba3074e78c`。
+- 独立复验：`23 PASS / 0 FAIL`，真实 fixture `OK hybrid verified`，HASHES 与 Git blob 一致。
+- 仍差：仓库根与带空格临时第二目录完整运行、每例完整命令/退出码/stdout/stderr、完整 CPIO 拒绝矩阵与 REPORT 更新。
+- 该任务为辅助优先级，不阻塞 22.04 主线；复审报告见 `review/TASK-0015-CODEX-REVIEW.md`。
 
 ## 审查前最新提交/真实修改门禁
 
@@ -75,19 +114,13 @@
 - 只有 GitHub HEAD、fetch 结果、本地 HEAD 全部匹配且 `since..HEAD` 有真实文件差异才允许审查。
 - 只有提交号变化但树内容不变、空提交、未 fetch 的旧 clone 或脏工作树一律停止审查。
 
-## 当前主线优先级（2026-12-29）
-
-- **Ubuntu 22.04 运行包与受控启动优先于 TASK-0015 证据补齐。** Muse 审查仍保留门禁，但不能阻止桌面启动主线推进。
-- 正在下载成功 run `52339966993` 的 Tianma artifact，随后用 `prepare-ubuntu2204-runtime.py` 提取并核验 `userdata.simg`。
-- 受控工具：`recovery/flash-ubuntu2204.ps1`，默认 dry-run，只允许 `boot_a` 和 `userdata`，不触碰敏感分区。
-- 当前先做 BootOnly 回退试验，再做包含 Ubuntu userdata 的桌面启动。
-
 ## 给 Muse 的硬规则
 
-1. 先公开仓库 `git fetch` 最新 main；记录 `git status --short` 与 `git rev-parse HEAD` 后才允许修改。Codex 每次审查 Muse 前必须运行 `scripts/check-muse-latest.py --since <上次已审 commit>`；GitHub 真实 HEAD、Muse 报告 commit、fetch 结果、本地 HEAD 不一致，或 `since..HEAD` 没有真实文件差异时，禁止开始审查。
+1. 先公开仓库 `git fetch` 最新 main；记录 `git status --short` 与 `git rev-parse HEAD` 后才允许修改。
 2. 不得恢复、编辑或建议活动 26.04 文件；只可阅读历史并明确标注已撤回。
 3. 不得覆盖 Codex 主线程文件：`scripts/build-ubuntu2204.sh`、`scripts/verify-rootfs.sh`、`scripts/build-initramfs.sh`、`scripts/build-hybrid-ramdisk.py`、`scripts/build-hybrid-boot.sh`、`scripts/apply-avb-unsigned.py`、`scripts/mkbootimg_v2.py`、`config/*.sh`、`recovery/*`、`.github/workflows/build-ubuntu2204.yml`。
 4. 只推 `muse/*` 分支，不推 main。
 5. 所有 PASS 必须是当前 checkout 真实运行所得，动态计数，附命令、退出码、SHA256、日志；任何未运行项写“未运行”。
 6. 不得宣称可刷、Ubuntu 已启动、电话/5G/相机正常或真机验收通过。
 7. 不得读取、输出、提交任何 token、钉钉密签、IMEI、序列号或私有恢复文件。
+

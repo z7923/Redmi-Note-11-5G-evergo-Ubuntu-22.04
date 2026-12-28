@@ -1,0 +1,130 @@
+{
+  "expected_vermagic": "4.14.186-perf-g75f5627fcaea SMP preempt mod_unload modversions aarch64",
+  "modules_total": 10,
+  "modules_failed": [],
+  "imports_checked_against_vmlinux": 1133,
+  "imports_external_to_vendor": 75,
+  "imports_unresolved": 0,
+  "modules": [
+    {
+      "module": "bt_drv_connac1x.ko",
+      "size": 127096,
+      "sha256": "1b18859b60009fbace5ca98a9beb556d2337a66f207db37b451af16075b1cbb4",
+      "vermagic": "4.14.186-perf-g75f5627fcaea SMP preempt mod_unload modversions aarch64",
+      "vermagic_ok": true,
+      "imports_total": 104,
+      "imports_checked_against_vmlinux": 85,
+      "imports_external_to_vendor": 19,
+      "crc_mismatches": [],
+      "unresolved_imports": []
+    },
+    {
+      "module": "connfem.ko",
+      "size": 90400,
+      "sha256": "7769c1091e32c2c78f13c9cfe02b00b170588eeef412a6aadbedfb3d49acda6d",
+      "vermagic": "4.14.186-perf-g75f5627fcaea SMP preempt mod_unload modversions aarch64",
+      "vermagic_ok": true,
+      "imports_total": 51,
+      "imports_checked_against_vmlinux": 51,
+      "imports_external_to_vendor": 0,
+      "crc_mismatches": [],
+      "unresolved_imports": []
+    },
+    {
+      "module": "fmradio_drv_mt6631_6635.ko",
+      "size": 747248,
+      "sha256": "74ba906e8cd491798d34bdffac0d3c0c3e789e6e102e84ae81cda4c0aceb295e",
+      "vermagic": "4.14.186-perf-g75f5627fcaea SMP preempt mod_unload modversions aarch64",
+      "vermagic_ok": true,
+      "imports_total": 95,
+      "imports_checked_against_vmlinux": 87,
+      "imports_external_to_vendor": 8,
+      "crc_mismatches": [],
+      "unresolved_imports": []
+    },
+    {
+      "module": "fpsgo.ko",
+      "size": 69624,
+      "sha256": "ae3c5ac8b80177eb90abafa2a58bfe763ced72c08d58dca4ef154c9832eb5bb3",
+      "vermagic": "4.14.186-perf-g75f5627fcaea SMP preempt mod_unload modversions aarch64",
+      "vermagic_ok": true,
+      "imports_total": 58,
+      "imports_checked_against_vmlinux": 58,
+      "imports_external_to_vendor": 0,
+      "crc_mismatches": [],
+      "unresolved_imports": []
+    },
+    {
+      "module": "gps_drv.ko",
+      "size": 166320,
+      "sha256": "582d7eca5e0552cc80405fefe409ac6b6c0d2936b038f6c8ec559673a23851c2",
+      "vermagic": "4.14.186-perf-g75f5627fcaea SMP preempt mod_unload modversions aarch64",
+      "vermagic_ok": true,
+      "imports_total": 83,
+      "imports_checked_against_vmlinux": 63,
+      "imports_external_to_vendor": 20,
+      "crc_mismatches": [],
+      "unresolved_imports": []
+    },
+    {
+      "module": "met.ko",
+      "size": 1448720,
+      "sha256": "42248472acbafe3a16a07b856023fb0f13a06c8ce383e9d6bca3dedc13e4088b",
+      "vermagic": "4.14.186-perf-g75f5627fcaea SMP preempt mod_unload modversions aarch64",
+      "vermagic_ok": true,
+      "imports_total": 153,
+      "imports_checked_against_vmlinux": 153,
+      "imports_external_to_vendor": 0,
+      "crc_mismatches": [],
+      "unresolved_imports": []
+    },
+    {
+      "module": "sla.ko",
+      "size": 49400,
+      "sha256": "ca1bdbff9ca10f00367504c992fefefd614b87fe3ccce8d02b9788db914f45cd",
+      "vermagic": "4.14.186-perf-g75f5627fcaea SMP preempt mod_unload modversions aarch64",
+      "vermagic_ok": true,
+      "imports_total": 51,
+      "imports_checked_against_vmlinux": 51,
+      "imports_external_to_vendor": 0,
+      "crc_mismatches": [],
+      "unresolved_imports": []
+    },
+    {
+      "module": "wlan_drv_gen4m.ko",
+      "size": 5527632,
+      "sha256": "aefc7ac220f9fe0847ff94766c86c90be5bca70ddd909c0430ad506fd4bca2bb",
+      "vermagic": "4.14.186-perf-g75f5627fcaea SMP preempt mod_unload modversions aarch64",
+      "vermagic_ok": true,
+      "imports_total": 317,
+      "imports_checked_against_vmlinux": 296,
+      "imports_external_to_vendor": 21,
+      "crc_mismatches": [],
+      "unresolved_imports": []
+    },
+    {
+      "module": "wmt_chrdev_wifi.ko",
+      "size": 99088,
+      "sha256": "5cf444aebcdb998d8960074f50835856e0e83e40aaca951f96180f8a8bf98589",
+      "vermagic": "4.14.186-perf-g75f5627fcaea SMP preempt mod_unload modversions aarch64",
+      "vermagic_ok": true,
+      "imports_total": 45,
+      "imports_checked_against_vmlinux": 38,
+      "imports_external_to_vendor": 7,
+      "crc_mismatches": [],
+      "unresolved_imports": []
+    },
+    {
+      "module": "wmt_drv.ko",
+      "size": 2444200,
+      "sha256": "ff0a8c84cdcfcbfcaa09210c39eef10f00cc0e31a4d14c64abcaf518cfa14d7e",
+      "vermagic": "4.14.186-perf-g75f5627fcaea SMP preempt mod_unload modversions aarch64",
+      "vermagic_ok": true,
+      "imports_total": 251,
+      "imports_checked_against_vmlinux": 251,
+      "imports_external_to_vendor": 0,
+      "crc_mismatches": [],
+      "unresolved_imports": []
+    }
+  ]
+}

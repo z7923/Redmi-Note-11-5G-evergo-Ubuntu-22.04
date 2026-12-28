@@ -235,6 +235,7 @@ def main() -> None:
     parser.add_argument("--stock-ramdisk", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--manifest", type=Path)
+    parser.add_argument("--init-script", type=Path, help="override the /init script")
     args = parser.parse_args()
 
     here = Path(__file__).resolve().parent
@@ -254,9 +255,8 @@ def main() -> None:
     entries = [entry for entry in entries if entry.name not in {"init", "init.android"}]
     entries.append(Entry("init.android", old_init.ino, old_init.mode, 0, 0, 1, 0, old_init.data))
     next_ino = max((entry.ino for entry in entries), default=0) + 1
-    entries.append(
-        file_entry("init", (project / "config/hybrid-init.sh").read_bytes(), next_ino)
-    )
+    init_script = args.init_script.resolve() if args.init_script else project / "config/hybrid-init.sh"
+    entries.append(file_entry("init", init_script.read_bytes(), next_ino))
     next_ino += 1
     entries.append(
         file_entry("gadget-setup.sh", (project / "config/gadget-setup.sh").read_bytes(), next_ino, 0o100644)
@@ -305,7 +305,7 @@ def main() -> None:
     add_dir("evergo-tools")
     add_dir("evergo-tools/bin")
     add_file("evergo-tools/bin/busybox", busybox)
-    applets = "blkid cat chmod cp dd df echo find grep head ifconfig kill ln ls mkdir mount mountpoint od printf ps pwd rm rmdir sed sh sleep stat switch_root sync tail touch tr umount usleep".split()
+    applets = "blkid cat chmod chroot cp dd df echo find grep head ifconfig kill ln ls mkdir mount mountpoint od printf ps pwd rm rmdir sed sh sleep stat switch_root sync tail touch tr umount usleep".split()
     for applet in applets:
         name = f"evergo-tools/bin/{applet}"
         if name not in present:
@@ -356,7 +356,8 @@ def main() -> None:
         "output_size": len(output),
         "cpio_sha256": sha256(cpio),
         "output_entries": len(parse_newc(cpio)),
-        "hybrid_init_sha256": sha256((project / "config/hybrid-init.sh").read_bytes()),
+        "hybrid_init_sha256": sha256(init_script.read_bytes()),
+        "init_script": str(init_script.resolve()),
         "gadget_setup_sha256": sha256((project / "config/gadget-setup.sh").read_bytes()),
         "oem_init_preserved_as": "init.android",
         "oem_system_bin_init_sha256": sha256(by_name["system/bin/init"].data),

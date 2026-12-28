@@ -51,5 +51,20 @@ for label,mut in [("systemd-bad",lambda g:g.replace("249.11","259.1")),("gnome-b
         good2=f"os_version=22.04\ncodename=jammy\nsystemd_version=249.11\ngnome_shell_version=42.9\nubuntu_base_sha256={'a'*64}\nboot_avb_signed=false\nboot_requires_unlocked_device=true\nartifact=rootfs.tar sha256={sha2} size=5\n"
         (dd/"manifest.txt").write_text(mut(good2))
         check(label+"-reject",subprocess.run([sys.executable,"scripts/verify-ubuntu2204-manifest-muse.py",str(dd)],capture_output=True).returncode!=0)
+
+# CPIO negative cases
+for label,entries in [("no-trailer",None),("missing-busybox","evergo-tools/bin/busybox"),("missing-e2fsck","usr/sbin/e2fsck")]:
+    with _tf.TemporaryDirectory() as dd:
+        dd=pathlib.Path(dd); initsh=dd/"hybrid-init.sh"; initsh.write_bytes(b"#!/bin/sh\n")
+        stock=cpio([("init",b"OEMINIT"),("system/bin/init",b"INIT"),("system/bin/sh",b"SH")])
+        ents=[("init",b"#!/bin/sh\n"),("init.android",b"OEMINIT"),("system/bin/init",b"INIT"),("system/bin/sh",b"SH"),
+          ("evergo-tools/bin/busybox",b"B"),("evergo-tools/bin/mount",b"M"),("evergo-tools/bin/switch_root",b"S"),("evergo-tools/bin/blkid",b"K"),
+          ("usr/sbin/e2fsck",b"E"),("usr/sbin/resize2fs",b"R")]
+        if entries: ents=[e for e in ents if e[0]!=entries]
+        hybrid=cpio(ents)
+        if label=="no-trailer": hybrid=hybrid[:-50]
+        (dd/"stock.gz").write_bytes(stock); (dd/"hybrid.gz").write_bytes(hybrid)
+        (dd/"m.json").write_text(json.dumps({"output_size":len(hybrid),"output_sha256":hashlib.sha256(hybrid).hexdigest()}))
+        check(label+"-reject EXPECTED_REJECT",subprocess.run([sys.executable,"scripts/verify-hybrid-ramdisk-muse.py",str(dd/"stock.gz"),str(dd/"hybrid.gz"),str(dd/"m.json"),str(initsh)],capture_output=True).returncode!=0)
 print(f"TOTAL {passed+failed} PASS {passed} FAIL {failed}")
 sys.exit(1 if failed else 0)

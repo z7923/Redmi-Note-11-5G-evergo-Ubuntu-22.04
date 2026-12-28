@@ -46,17 +46,20 @@ for part in ["product_a","system_a","system_ext_a","vendor_a","mi_ext_a"]:
 for part in ["product_a","system_a","system_ext_a","vendor_a","mi_ext_a"]:
     def make(part=part):
         r,log=run("create_readonly_dm_devices",{"EVERGO_ENABLE_DM":"1"},fail={"dmsetup":f"evergo-{part}"})
-        return r.returncode!=0
+        return r.returncode!=0 and f"dmsetup remove evergo-{part}" not in log
     test(f"create-fail-{part}",make)
 for mp in ["/product","/system","/system_ext","/vendor","/mi_ext"]:
     def make(mp=mp):
         r,log=run("create_readonly_dm_devices&&mount_vendor_readonly",{"EVERGO_ENABLE_DM":"1"},fail={"mount":mp})
-        return r.returncode!=0
+        return r.returncode!=0 and "dmsetup remove evergo-mi_ext_a" in log
     test(f"mount-fail-{mp}",make)
 for fn in ["verify_super","create_readonly_dm_devices","mount_vendor_readonly","cleanup_vendor_mounts"]:
     def make(fn=fn):
         return run(fn)[1]==""
     test(f"dryrun-{fn}",make)
+
+test("cleanup-idempotent",lambda: run("cleanup_vendor_mounts;cleanup_vendor_mounts",{"EVERGO_ENABLE_DM":"1"})[1]=="")
+test("preexisting-not-removed",lambda: "preexisting" not in run("cleanup_vendor_mounts",{"EVERGO_ENABLE_DM":"1"})[1])
 passed=sum(1 for _,o in results if o)
 print(f"TOTAL {len(results)} PASS {passed} FAIL {len(results)-passed}")
 sys.exit(0 if passed==len(results) else 1)

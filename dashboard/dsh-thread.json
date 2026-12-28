@@ -1,10 +1,10 @@
 {
   "name": "DSH 当前会话",
-  "status": "running",
-  "label": "实时监控中",
+  "status": "idle",
+  "label": "已连接·等待输入",
   "task": "session-4c67f934-5d61-4c74-8f1b-b50d0b3c40b3 · ✨ 功能｜数值输入为 1 的处理",
   "current": "DSH：第 1 步只读探测完成，结论： | 项 | 值 | |---|---| | 设备 | SERIAL_REDACTED，21091116AC（evergo，Redmi Note 11 5G） | | Android | 13，当前槽位 `_a` | | BL 锁 | `ro.boot.flash.locked=0` → **已解锁** | | 当前 shell | `uid=2000(shell)`，**无 su** | | debuggable / secure | 0 / 1 | **所以第 2 步（直接跑采集脚本）不成立：现在没有 root，而且我能用的 adb 路径是 `C:\\platform-tools\\adb.exe`，PATH 里没有。** 下一步只有走第 3 步，有两种做法： - **A. `f…",
-  "updated_at": "2026-12-28T17:29:02+00:00",
+  "updated_at": "2026-12-28T17:29:29+00:00",
   "items": [
     "DSH：这是 evergo 的 root 与分区哈希采集方案。接下来的操作需要先确认这台手机的当前状态，因此我按三步走，现在只给计划，不动手： **目标**：在 evergo（SERIAL_REDACTED）上以 root 权限只采集「哈希 + 大小 + 元数据」，不导出 nvdata/nvram/persist 等敏感分区的原文内容，把 `report.txt` 拉回本地。 **步骤** 1. 只读探测（无副作用）：`adb devices`、`getprop ro.boot.f…",
     "用户：1",
@@ -13,7 +13,7 @@
     "工具：pwsh：用 C:\\platform-tools\\adb 探测设备状态",
     "DSH：第 1 步只读探测完成，结论： | 项 | 值 | |---|---| | 设备 | SERIAL_REDACTED，21091116AC（evergo，Redmi Note 11 5G） | | Android | 13，当前槽位 `_a` | | BL 锁 | `ro.boot.flash.locked=0` → **已解锁** | | 当前 shell | `uid=2000(shell)`，**无 su** | | debuggable / secure | 0 /…"
   ],
-  "next": "",
+  "next": "只读监控中；等待 DSH 下一条可见输出",
   "blockers": [],
   "source_file": "D:\\dsh-next-home\\sessions\\--E-demo--\\session-4c67f934-5d61-4c74-8f1b-b50d0b3c40b3\\session.v4.jsonl.zstd",
   "visible_log": "D:\\AndroidUbuntu26ReBuild\\device-capture\\dsh-monitor\\visible-events.jsonl"

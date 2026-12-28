@@ -56,10 +56,10 @@
                        "name":  "test-report-progress.py"
                    },
                    {
-                       "detail":  "",
-                       "ok":  true,
+                       "detail":  "dashboard\\dsh-thread.json",
+                       "ok":  false,
                        "name":  "manifest-complete"
                    }
                ],
-    "ok":  true
+    "ok":  false
 }

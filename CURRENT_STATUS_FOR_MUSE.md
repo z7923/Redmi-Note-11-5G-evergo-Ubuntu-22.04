@@ -56,15 +56,21 @@
 
 ## TASK-0015 最新复审
 
-- `muse/TASK-0015-ubuntu2204` @ `f18033350edcebf1a9aecc7d3b0d241d8f4f5b00` **第二轮 Codex 复审仍未通过**，不得合并。
+- `muse/TASK-0015-ubuntu2204` @ `72d8d8f22552214d72799a2af7ffa0513f4962b4` **第三轮 Codex 复审仍未通过**，不得合并。
 - 复审报告：`review/TASK-0015-CODEX-REVIEW.md`。
-- 已修复：`output_size/output_sha256`、空/普通畸形 artifact、重复必需字段、版本垃圾、`/init` 与 `init` 重复。
-- 仍阻断：CPIO 无 `TRAILER!!!`、截断、stock 缺必需条目仍错误通过；manifest 仍接受 `notartifact=` 前缀、artifact 尾随垃圾和重复 artifact；测试矩阵仍是 5 项；`HASHES.txt` 自引用哈希不匹配。
+- 已修复：`output_size/output_sha256`、`notartifact=`、无 `TRAILER!!!`、stock 缺必需条目、`./` 重复路径、`HASHES.txt` 自引用。
+- 仍阻断：manifest 仍接受 artifact 尾随垃圾、重复 artifact、未知字段；CPIO 仍接受 `a/../system/bin/init` 与 `system/bin/init`；测试和证据仍只有原 5 项；真实 run fixture 已通过。
 - 必须扩充每项失败用例，保存完整命令/退出码/stdout/stderr，并从仓库根与临时第二目录各跑一遍后再推同一 `muse/TASK-0015-ubuntu2204` 分支。
+
+## 审查前最新提交/真实修改门禁
+
+- Codex 每次审查前运行 `scripts/check-muse-latest.py --since <上次已审commit> --expected <报告commit> --clone <clone> --checkout`。
+- 只有 GitHub HEAD、fetch 结果、本地 HEAD 全部匹配且 `since..HEAD` 有真实文件差异才允许审查。
+- 只有提交号变化但树内容不变、空提交、未 fetch 的旧 clone 或脏工作树一律停止审查。
 
 ## 给 Muse 的硬规则
 
-1. 先公开仓库 `git fetch` 最新 main；记录 `git status --short` 与 `git rev-parse HEAD` 后才允许修改。Codex 每次审查 Muse 前必须运行 `scripts/check-muse-latest.py`；GitHub 真实 HEAD、Muse 报告 commit、fetch 结果和本地 HEAD 不一致时禁止开始审查。
+1. 先公开仓库 `git fetch` 最新 main；记录 `git status --short` 与 `git rev-parse HEAD` 后才允许修改。Codex 每次审查 Muse 前必须运行 `scripts/check-muse-latest.py --since <上次已审 commit>`；GitHub 真实 HEAD、Muse 报告 commit、fetch 结果、本地 HEAD 不一致，或 `since..HEAD` 没有真实文件差异时，禁止开始审查。
 2. 不得恢复、编辑或建议活动 26.04 文件；只可阅读历史并明确标注已撤回。
 3. 不得覆盖 Codex 主线程文件：`scripts/build-ubuntu2204.sh`、`scripts/verify-rootfs.sh`、`scripts/build-initramfs.sh`、`scripts/build-hybrid-ramdisk.py`、`scripts/build-hybrid-boot.sh`、`scripts/apply-avb-unsigned.py`、`scripts/mkbootimg_v2.py`、`config/*.sh`、`recovery/*`、`.github/workflows/build-ubuntu2204.yml`。
 4. 只推 `muse/*` 分支，不推 main。

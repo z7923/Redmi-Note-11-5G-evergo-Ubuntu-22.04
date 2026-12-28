@@ -42,6 +42,11 @@ def main() -> int:
     )
     parser.add_argument("--repo", default=DEFAULT_REPO)
     parser.add_argument("--branch", required=True)
+    parser.add_argument(
+        "--since",
+        required=True,
+        help="last reviewed commit; remote HEAD must contain a real tree diff from it",
+    )
     parser.add_argument("--expected", help="commit reported by Muse/user without trusting it")
     parser.add_argument("--clone", type=Path, help="existing git clone to fetch and inspect")
     parser.add_argument(
@@ -58,8 +63,12 @@ def main() -> int:
         "ok": False,
         "repo": args.repo,
         "branch": args.branch,
+        "since": args.since,
+        "since_head": None,
         "expected": args.expected or None,
         "remote_head": None,
+        "changed_files": [],
+        "has_changes": False,
         "local_head_before": None,
         "local_head_after": None,
         "dirty": None,
@@ -76,6 +85,28 @@ def main() -> int:
     if args.expected and remote_head != args.expected.lower():
         result["comparison"] = "expected_mismatch"
         return fail(result, 2, "GitHub branch HEAD differs from the reported review commit")
+
+    if not args.clone:
+        if args.since.lower() == remote_head:
+            result["comparison"] = "no_changes"
+            return fail(result, 5, "remote HEAD equals the last reviewed commit; no changes to review")
+        endpoint = f"repos/{args.repo}/compare/{args.since}...{remote_head}"
+        compare = run(["gh", "api", endpoint])
+        if compare.returncode != 0 or not compare.stdout.strip():
+            detail = (compare.stderr or compare.stdout or "gh compare failed").strip().splitlines()[-1]
+            return fail(result, 4, f"cannot compare previous and current commits: {detail[:300]}")
+        try:
+            payload = json.loads(compare.stdout)
+        except json.JSONDecodeError:
+            return fail(result, 4, "GitHub compare response was not valid JSON")
+        changed = [item.get("filename", "") for item in payload.get("files", []) if item.get("filename")]
+        base_commit = payload.get("base_commit") or {}
+        result["since_head"] = str(base_commit.get("sha") or "").lower() or None
+        result["changed_files"] = changed
+        result["has_changes"] = bool(changed)
+        if not changed:
+            result["comparison"] = "no_changes"
+            return fail(result, 5, "no real file changes since the last reviewed commit")
 
     if args.clone:
         clone = args.clone.resolve()
@@ -108,6 +139,23 @@ def main() -> int:
         result["fetched_head"] = fetched_head
         if fetched_head != remote_head:
             return fail(result, 4, "fetched commit differs from GitHub branch HEAD")
+
+        since = run(["git", "-C", str(clone), "rev-parse", "--verify", f"{args.since}^{{commit}}"])
+        if since.returncode != 0:
+            return fail(result, 4, "last reviewed commit is not available in the clone")
+        since_head = since.stdout.strip().lower()
+        result["since_head"] = since_head
+        changed_result = run(
+            ["git", "-C", str(clone), "diff", "--name-only", since_head, remote_head]
+        )
+        if changed_result.returncode != 0:
+            return fail(result, 4, "cannot compute diff since the last reviewed commit")
+        changed = [line.strip() for line in changed_result.stdout.splitlines() if line.strip()]
+        result["changed_files"] = changed
+        result["has_changes"] = bool(changed)
+        if not changed:
+            result["comparison"] = "no_changes"
+            return fail(result, 5, "no real file changes since the last reviewed commit")
 
         if args.checkout:
             checkout = run(["git", "-C", str(clone), "checkout", "--quiet", "--detach", remote_head])

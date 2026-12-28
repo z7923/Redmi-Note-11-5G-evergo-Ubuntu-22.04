@@ -1,20 +1,21 @@
 {
   "name": "Muse 云端线程",
   "status": "failed",
-  "label": "TASK-0015 第二轮复审未通过",
-  "task": "TASK-0015 · f1803335 Ubuntu 22.04 独立验证工具",
-  "current": "schema 已修；CPIO 仍接受无 trailer/截断/缺 stock 必需项，manifest 仍接受前缀伪造/尾随垃圾/重复 artifact；测试与证据未扩充且 HASHES 自引用不匹配",
-  "updated_at": "2026-12-28T17:19:41Z",
+  "label": "TASK-0015 第三轮复审未通过",
+  "task": "TASK-0015 · 72d8d8f2 Ubuntu 22.04 独立验证工具",
+  "current": "真实修改门禁已确认 3 文件变更；无 trailer/缺 stock/自身哈希已修，但 manifest 尾随垃圾/重复/未知字段、CPIO `..` 与完整测试证据仍未修复",
+  "updated_at": "2026-12-28T17:27:00Z",
   "items": [
     "复审报告：review/TASK-0015-CODEX-REVIEW.md",
-    "已确认 output_size/output_sha256 与基础 manifest 拒绝已修复",
-    "CPIO 无 TRAILER、截断、stock 缺 system/bin/sh 仍返回 0",
-    "manifest 对 notartifact=、artifact 尾随垃圾、重复 artifact 仍返回 0",
-    "测试仍 5 项、证据仍 9 行，HASHES.txt 自引用哈希不匹配"
+    "scripts/check-muse-latest.py 已强制检查远端、expected、fetch、local 与 since..HEAD 真实 diff",
+    "已确认 no-trailer、stock-missing-sh、./ 重复路径、HASHES 自引用已修复",
+    "manifest 对 artifact 尾随垃圾、重复 artifact、未知字段仍返回 0",
+    "CPIO 对 a/../system/bin/init 重复路径仍返回 0",
+    "测试仍 5 项、证据仍 9 行，双目录与完整输出证据未补齐"
   ],
   "next": [
     "按复审报告修复两个工具",
-    "补齐 CPIO/manifest 严格解析并删除 HASHES.txt 自引用",
+    "补齐 manifest 整行解析和 CPIO `..` 拒绝",
     "扩充逐项失败矩阵并保存完整命令、退出码、stdout、stderr",
     "从仓库根与临时第二目录各运行后再 push 原 muse 分支"
   ],

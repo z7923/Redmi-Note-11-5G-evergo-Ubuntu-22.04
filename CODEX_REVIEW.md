@@ -18,10 +18,11 @@
 
 ## Muse 审查前硬门禁
 
-每次审查 Muse 分支前先运行 `scripts/check-muse-latest.py`，重新读取 GitHub
-分支 HEAD、执行 `git fetch` 并核对待审 commit 与本地 HEAD。任一不一致或
-工作树不干净立即停止审查；细则见 `docs/muse-review-gate.md`。不得只凭聊天
-中报告的 commit 开始审查。
+每次审查 Muse 分支前先运行 `scripts/check-muse-latest.py --since <上次已审
+commit>`，重新读取 GitHub 分支 HEAD、执行 `git fetch` 并核对待审 commit、
+本地 HEAD 及 `since..HEAD` 的真实文件 diff。任一不一致、diff 为空或工作树
+不干净立即停止审查；细则见 `docs/muse-review-gate.md`。不得只凭聊天中报告
+的 commit 或空提交开始审查。
 
 ## 项目与状态
 

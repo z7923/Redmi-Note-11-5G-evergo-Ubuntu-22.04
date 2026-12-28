@@ -158,3 +158,66 @@ Muse 文件。以下修复已经确认：
    最终 `FAIL` 计数。
 4. 删除 `HASHES.txt` 自引用，重新生成并验证全部哈希。
 5. 更新 REPORT，注明实际运行项/未运行项后推原分支等待第三轮复审。
+
+---
+
+# 第三轮复审：72d8d8f22552214d72799a2af7ffa0513f4962b4
+
+## 最新提交门禁
+
+审查前运行 `scripts/check-muse-latest.py --since f1803335 --expected 72d8d8f2`：
+
+- GitHub HEAD、fetch 结果、本地 checkout 均为 `72d8d8f2`；
+- 工作树干净；
+- 相对上次审查点真实修改文件：
+  - `review/TASK-0015/HASHES.txt`
+  - `scripts/verify-hybrid-ramdisk-muse.py`
+  - `scripts/verify-ubuntu2204-manifest-muse.py`
+
+所以本轮确实有新修改，可以审查；不是空提交。
+
+## 已确认修复
+
+- CPIO 无 `TRAILER!!!` 现在非零退出。
+- stock 缺少 `system/bin/sh` 现在非零退出。
+- `./system/bin/init` 与 `system/bin/init` 已能按规范化路径识别重复。
+- `HASHES.txt` 已删除自引用，其余 5 个文件在 Git blob 中逐项匹配。
+- 真实 run `52339966993` 的 hybrid manifest 仍能通过，退出码 0。
+
+## 第三轮仍阻断项
+
+### 1. manifest 仍未做到严格逐行解析
+
+以下输入仍错误返回 0：
+
+- 正常 artifact 行后追加垃圾：`artifact=rootfs.tar ... size=5 EXTRA`；
+- 同一个合法 artifact 行重复两次；
+- 未知字段 `unknown=value`。
+
+`re.findall(r'artifact=...')` 仍未锚定到整行，重复 artifact 路径也没有检查。
+必须逐行全匹配：普通字段全匹配、artifact 行全匹配；未知行、额外尾随内容、
+重复或矛盾的 artifact 记录全部非零退出。
+
+### 2. CPIO 路径规范化没有处理 `..`
+
+当前实现删除空路径段和 `.`，但保留 `..`。独立复验中同时加入
+`a/../system/bin/init` 与 `system/bin/init`，仍返回 0。
+
+安全解析应直接拒绝包含 `..` 的 CPIO 名称，或完整规范化后再判断重复；
+绝不能把可越界路径带入比较或后续提取。
+
+### 3. 测试与证据仍未扩充
+
+`test-synthetic.py`、`REPORT.md`、`TEST-RESULT.txt` 内容仍与第一轮相同，
+仍只有 5 个动态 check 和 9 行结果。没有加入本轮及上轮指出的失败矩阵，
+没有仓库根与临时第二目录的完整运行记录，没有每个用例的命令、退出码、
+stdout、stderr。
+
+## 第四轮复审要求
+
+1. 修复 manifest 整行严格解析、未知字段和重复 artifact。
+2. CPIO 明确拒绝 `..`，补充重复/越界路径测试。
+3. 扩充自助测试，不得继续保留原来的 5 项最小测试。
+4. 保存双目录完整证据并更新 REPORT。
+5. 再次推送原 `muse/TASK-0015-ubuntu2204` 分支；Codex 下次审查前将重新
+   运行 `--since 72d8d8f2` 检查是否确有修改。

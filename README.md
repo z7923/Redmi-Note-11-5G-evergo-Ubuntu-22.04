@@ -107,15 +107,15 @@ Muse 读/改/打补丁/编译/测试时经 reportCodeActivity（空间内）或
 主题由 ThemeAdapter 统一监听宿主信号，见 docs/theme-adapter.md；
 ?theme-test=light|dark 为自动化模拟预览，不等于真实 Muse 切换。
 
-## 当前目标：Ubuntu 26.04 LTS（第 8 轮，2026-12-27）
+## 已撤回历史：Ubuntu 26.04 LTS（第 8 轮，2026-12-27）
 
 项目展示名 evergo-ubuntu2604（平台 slug 保留原标识，入口不变）。
-当前目标 Ubuntu 26.04 LTS / resolute / 完整 GNOME 50 desktop，
+该轮曾改为 Ubuntu 26.04 LTS / resolute / 完整 GNOME 50 desktop，
 RAM_GIB=8、PANEL 显式双面板。构建：
 `UBUNTU_VERSION=26.04 CODENAME=resolute EDITION=desktop RAM_GIB=8
 PANEL=<面板标识> bash scripts/build-ubuntu2604.sh`。
-Ubuntu 22.04 Jammy 为历史实验，旧脚本/补丁/产物已标 legacy
-已废弃，不进入发布矩阵与可刷写列表。官方 Base 校验、包版本、
+后来因 systemd 259.9 与 OEM 4.14 内核硬性不兼容，该路线已撤回；
+当前恢复 Ubuntu 22.04 Jammy。官方 Base 校验、包版本、
 残留检查与未构建原因见 docs/ubuntu2604-migration.md。
 
 ## Codex 审查包（第 9 轮）

@@ -1,85 +1,65 @@
-{
-  "ok": true,
-  "checks": [
-    {
-      "name": "target-26.04-resolute",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "no-jammy-default",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "official-sources",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "panel-explicit",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "test-2604",
-      "ok": true,
-      "detail": "ALL 2604 TESTS PASSED (6)"
-    },
-    {
-      "name": "test-device",
-      "ok": true,
-      "detail": "ALL DEVICE TESTS PASSED (7)"
-    },
-    {
-      "name": "test-progress",
-      "ok": true,
-      "detail": "ALL PROGRESS TESTS PASSED (24)"
-    },
-    {
-      "name": "test-presence",
-      "ok": true,
-      "detail": "ALL PRESENCE TESTS PASSED (8): never-unknown, fresh-online, threshold-edge, stale-offline, clock-skew-future-not-online-forever, online-device-unconnected, offline-lines, unknown-lines"
-    },
-    {
-      "name": "test-progress-notify",
-      "ok": true,
-      "detail": "ALL PROGRESS-NOTIFY TESTS PASSED (11): t0-started, t5-none, t10-heartbeat, t20-result, dedupe, screenshot-missing-explicit, screenshot-no-https-explicit, final-immediate, stopped-after-final, no-task-no-send, https-embed-reuse-labelled"
-    },
-    {
-      "name": "test-report-progress",
-      "ok": true,
-      "detail": "ALL REPORT-PROGRESS TESTS PASSED (22): event-shape, event-id-idempotent, enqueue-once, send-ok, auth-header-env-token, duplicate-terminal, 401-stops-no-token-leak, 401-no-retry, 400-terminal-safe-summary, network-queued-backoff2, queue-survives-restart, not-due-no-send, backoff5, flush-after-recovery-once, queue-file-no-token, queue-file-token-absent, unconfigured-stays-queued, screenshot-ok, screenshot-oversize-rejected, screenshot-mime-rejected, redact, env-only-token"
-    },
-    {
-      "name": "run-selftests",
-      "ok": true,
-      "detail": "ALL SELFTESTS PASSED (10)"
-    },
-    {
-      "name": "bash-syntax",
-      "ok": true,
-      "detail": "0"
-    },
-    {
-      "name": "legacy-residual",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "manifest-complete",
-      "ok": true,
-      "detail": "[]"
-    },
-    {
-      "name": "no-sensitive-secrets",
-      "ok": true,
-      "detail": "[]"
-    },
-    {
-      "name": "artifacts-honest-none",
-      "ok": true,
-      "detail": ""
-    }
-  ]
+﻿{
+    "checks":  [
+                   {
+                       "detail":  "",
+                       "ok":  true,
+                       "name":  "target-22.04-jammy"
+                   },
+                   {
+                       "detail":  "",
+                       "ok":  true,
+                       "name":  "official-sources"
+                   },
+                   {
+                       "detail":  "",
+                       "ok":  true,
+                       "name":  "26.04-active-removed"
+                   },
+                   {
+                       "detail":  "",
+                       "ok":  true,
+                       "name":  "hybrid-ramdisk-builder"
+                   },
+                   {
+                       "detail":  "exit=0",
+                       "ok":  true,
+                       "name":  "test-2204.py"
+                   },
+                   {
+                       "detail":  "exit=0",
+                       "ok":  true,
+                       "name":  "test-hybrid-tools.py"
+                   },
+                   {
+                       "detail":  "exit=0",
+                       "ok":  true,
+                       "name":  "test-device.py"
+                   },
+                   {
+                       "detail":  "exit=0",
+                       "ok":  true,
+                       "name":  "test-presence.py"
+                   },
+                   {
+                       "detail":  "exit=0",
+                       "ok":  true,
+                       "name":  "test-progress.py"
+                   },
+                   {
+                       "detail":  "exit=0",
+                       "ok":  true,
+                       "name":  "test-progress-notify.py"
+                   },
+                   {
+                       "detail":  "exit=0",
+                       "ok":  true,
+                       "name":  "test-report-progress.py"
+                   },
+                   {
+                       "detail":  "",
+                       "ok":  true,
+                       "name":  "manifest-complete"
+                   }
+               ],
+    "ok":  true
 }

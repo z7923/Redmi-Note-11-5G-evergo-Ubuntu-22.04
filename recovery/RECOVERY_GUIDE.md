@@ -1,20 +1,21 @@
 # evergo 实验启动恢复指南
 
-## 当前临时启动测试
+## 当前恢复基线（Ubuntu 22.04 路线）
 
-本轮只使用：
+手机当前已刷回官方 HyperOS Android。`fastboot boot` 在 evergo 的 MTK LK
+上已实测不可靠：官方原厂 boot 与测试 boot 都可能报
+`Booting FAILED usb_read failed (31)`。因此不得把 `fastboot boot` 当作
+22.04 的主验证路径；先保持官方 boot，完成离线审查和恢复预检。
 
-```
-fastboot boot boot-ubuntu2604-desktop-8gib-tianma-*-avb-test.img
-```
+将来获得明确批准的混合 boot 候选时，文件名应为
+`boot-ubuntu2204-desktop-*-unsigned.img`。未获批准前不得执行刷写。
 
-该命令只把镜像加载到 RAM，不写入 `boot_a`、`boot_b` 或 `userdata`。
-
-如果手机停在黑屏或候选 initramfs：
+如果测试候选停在黑屏、Redmi 循环或候选 initramfs：
 
 1. 断开再连接 USB。
 2. 长按电源 15～20 秒强制重启。
-3. 正常应重新进入原 HyperOS。
+3. 混合 init 的预期安全回退是自动执行 `/system/bin/init` 回 HyperOS；
+   若未回退，再进入 fastboot 使用下面官方恢复链。
 
 ## 如果未来已刷写实验 boot
 

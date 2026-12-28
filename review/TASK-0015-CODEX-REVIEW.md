@@ -81,3 +81,80 @@ TASK-0015 的失败矩阵与双目录运行要求。
 7. 只更新 `muse/TASK-0015-ubuntu2204`，再次提交后等待 Codex 复审。
 
 本轮真机验收仍为 0%，未刷写，未改变手机状态。
+
+---
+
+# 第二轮复审：f18033350edcebf1a9aecc7d3b0d241d8f4f5b00
+
+## 结论
+
+**仍未通过，继续退回修改。** merge-base 仍为 `15a4dd93`，改动范围仅 4 个
+Muse 文件。以下修复已经确认：
+
+- 真实 `output_size/output_sha256` schema 已兼容；使用 LF 的权威
+  `config/hybrid-init.sh` 和 run `52339966993` 混合产物运行，返回
+  `OK hybrid verified`，退出码 0。
+- 完全没有 artifact、普通畸形 `artifact=garbage`、重复必需字段、
+  `249.junk` / `42.junk` 已非零拒绝。
+- 同时出现 `system/bin/init` 与 `/system/bin/init` 已非零拒绝。
+
+但仍存在以下阻断项。
+
+## 第二轮阻断项
+
+### 1. CPIO 完整性与 stock 前置条件仍未修复
+
+`scripts/verify-hybrid-ramdisk-muse.py:6-17,23-25` 仍会错误通过：
+
+- 完全没有 `TRAILER!!!` 的归档：退出码 0；
+- 最后条目声明数据大于实际数据（截断归档）：退出码 0；
+- stock 缺少 `system/bin/sh`：`None == None`，退出码 0；
+- 只处理了前导 `/`，`./foo` 与 `foo` 等语义重复仍未规范化。
+
+必须严格检查 trailer、边界、声明长度、完整剩余数据、stock 必需条目；
+规范化应覆盖前导 `./`、重复 `/` 与路径段，不应静默接受。
+
+### 2. manifest 严格解析仍不完整
+
+`scripts/verify-ubuntu2204-manifest-muse.py:13-18` 的正则未锚定且继续忽略
+未知键。独立复验中以下输入均错误返回 0：
+
+- `notartifact=rootfs.tar sha256=... size=...`；
+- 正常 artifact 行后追加 `EXTRA`；
+- 同一合法 artifact 行重复两次。
+
+`text.count("artifact=")` 还会统计其他键名中的子串；`_x` 变量未使用。
+必须逐行全匹配允许的字段/artifact 语法，拒绝未知或尾随内容、重复 artifact
+路径和矛盾记录。
+
+### 3. 测试矩阵与证据没有按复审要求扩充
+
+`test-synthetic.py` 仍只有原来的 5 个 check；`TEST-RESULT.txt` 仍是原来的
+9 行，`REPORT.md` 仍是原来的 5 行。没有加入：
+
+- CPIO 无 trailer、截断、缺失 stock 必需条目、各路径规范化重复；
+- manifest 前缀伪造、尾随垃圾、重复 artifact、未知行；
+- 每个要求的完整负向矩阵、仓库根与临时第二目录双跑证据；
+- 每个用例的命令、退出码、stdout、stderr。
+
+因此报告中的“5 PASS / 0 FAIL”没有证明上一轮复审要求已经满足。
+
+### 4. HASHES.txt 自引用哈希错误
+
+`HASHES.txt` 第 3 行写入 `HASHES.txt` 自身的 SHA256：
+
+- 文件记录：`67229a737284dfdfcbe9e3e31a4d09deac7a6726842940a7c941c48a537e43cd`
+- Git blob 实际：`05642b1753fc05e4d3f23a4b7121f9dcbc9da1cf7091d127d02cde960b64f9d2`
+
+文件不能稳定包含自身内容哈希。`HASHES.txt` 应只列其他文件，自身 SHA256 在
+`REPORT.md` 或单独 manifest 中记录。
+
+## 第三轮复审要求
+
+1. 完成上述 CPIO 与 manifest 严格解析。
+2. 将本轮独立复验列出的每个错误样例改成自动测试，并至少增加
+   成功用例、每项拒绝用例、仓库根与临时第二目录运行。
+3. 每个测试记录真实命令、退出码、stdout、stderr，预期失败不要伪装成
+   最终 `FAIL` 计数。
+4. 删除 `HASHES.txt` 自引用，重新生成并验证全部哈希。
+5. 更新 REPORT，注明实际运行项/未运行项后推原分支等待第三轮复审。

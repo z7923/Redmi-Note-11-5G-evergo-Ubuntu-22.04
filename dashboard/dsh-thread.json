@@ -1,18 +1,17 @@
 {
   "name": "DSH 当前会话",
-  "status": "idle",
-  "label": "已连接·等待输入",
+  "status": "running",
+  "label": "实时监控中",
   "task": "session-4c67f934-5d61-4c74-8f1b-b50d0b3c40b3 · ✨ 功能｜数值输入为 1 的处理",
-  "current": "工具：pwsh：计算候选 boot.img 的 SHA256 并与分区哈希比对",
-  "updated_at": "2026-12-28T17:46:14+00:00",
+  "current": "工具：pwsh：对 md1img_a 前 68MB 计算哈希做前缀比对",
+  "updated_at": "2026-12-28T17:46:52+00:00",
   "items": [
-    "用户：已经root了",
-    "工具：pwsh：确认设备 root 权限与 su 可用性",
-    "工具：write",
-    "工具：pwsh：推送并执行只读采集脚本，拉回报告",
     "工具：read",
     "工具：pwsh：查找本地官方 boot.img/md1img.img 并核对哈希",
-    "工具：pwsh：计算候选 boot.img 的 SHA256 并与分区哈希比对"
+    "工具：pwsh：计算候选 boot.img 的 SHA256 并与分区哈希比对",
+    "工具：pwsh：核对 md1img 与 magisk patched 镜像哈希",
+    "工具：pwsh：检查 md1img.img 文件头判断是否 sparse 格式",
+    "工具：pwsh：对 md1img_a 前 68MB 计算哈希做前缀比对"
   ],
   "next": "只读监控中；等待 DSH 下一条可见输出",
   "blockers": [],

@@ -64,3 +64,14 @@ setup_usb_gadget() {
     rm -rf functions/rndis.usb0 2>/dev/null
     return 1
 }
+
+cleanup_usb_gadget() {
+    G=/sys/kernel/config/usb_gadget/evergo
+    [ -d "$G" ] || return 0
+    echo "" > "$G/UDC" 2>/dev/null || true
+    rm -f "$G/configs/c.1/rndis.usb0" 2>/dev/null || true
+    rmdir "$G/functions/rndis.usb0" 2>/dev/null || true
+    rmdir "$G/configs/c.1/strings/0x409" "$G/configs/c.1" 2>/dev/null || true
+    rmdir "$G/strings/0x409" "$G/functions" "$G/configs" "$G/strings" 2>/dev/null || true
+    rmdir "$G" 2>/dev/null || true
+}

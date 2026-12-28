@@ -1,0 +1,53 @@
+name: build-ubuntu2204
+# Active build target: Ubuntu 22.04 LTS (jammy) + GNOME 42.
+# Ubuntu 26.04 is archived and must not be selected by this workflow.
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: tianma
+            panel: "k16a_36_02_0a_vdo,lcm"
+          - name: csot
+            panel: "k16a_42_02_0b_vdo,lcm"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install native ARM64 build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y binutils cpio e2fsprogs gzip android-sdk-libsparse-utils
+      - name: Build Ubuntu 22.04 GNOME 42 rootfs and userdata
+        env:
+          UBUNTU_VERSION: "22.04"
+          CODENAME: jammy
+          EDITION: desktop
+          RAM_GIB: "8"
+          PANEL: ${{ matrix.panel }}
+        run: sudo -E bash scripts/build-ubuntu2204.sh
+      - name: Verify artifact archive checksums
+        run: |
+          find build-ubuntu2204-* -maxdepth 1 -type f -print0 \
+            | xargs -0 sha256sum > SHA256SUMS-ubuntu2204-${{ matrix.name }}.txt
+      - name: Upload required Ubuntu 22.04 artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: evergo-ubuntu2204-${{ matrix.name }}
+          path: |
+            build-ubuntu2204-*/rootfs-ubuntu2204-desktop-*.tar.gz
+            build-ubuntu2204-*/userdata-ubuntu2204-desktop-*.simg
+            build-ubuntu2204-*/initramfs-ubuntu2204-desktop-*.cpio.gz
+            build-ubuntu2204-*/manifest-ubuntu2204-*.txt
+            SHA256SUMS-ubuntu2204-${{ matrix.name }}.txt
+          if-no-files-found: error
+      - name: Upload optional hybrid boot candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: evergo-ubuntu2204-${{ matrix.name }}-boot
+          path: |
+            build-ubuntu2204-*/boot-ubuntu2204-desktop-*-unsigned.img
+            build-ubuntu2204-*/ramdisk-ubuntu2204-hybrid-*.cpio.gz
+          if-no-files-found: ignore

@@ -1,4 +1,4 @@
-# Offline checks only. Real image builds run from build-ubuntu2604.yml on
+# Offline checks only. Real image builds run from build-ubuntu2204.yml on
 # request and on native ARM64 runners.
 name: ci-offline
 on: [push, pull_request, workflow_dispatch]

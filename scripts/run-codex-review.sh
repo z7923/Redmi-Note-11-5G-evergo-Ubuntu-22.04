@@ -10,20 +10,20 @@ root = pathlib.Path.cwd()
 checks = []
 def check(name, ok, detail=""):
     checks.append({"name": name, "ok": bool(ok), "detail": str(detail)[:500]})
-build = (root/"scripts/build-ubuntu2604.sh").read_text(encoding="utf-8", errors="ignore")
-check("target-26.04-resolute", 'UBUNTU_VERSION:-26.04' in build and 'CODENAME:-resolute' in build)
-check("no-jammy-default", all("legacy" in l.lower() or "error" in l.lower()
-      for l in build.splitlines() if "jammy" in l.lower()))
+build = (root/"scripts/build-ubuntu2204.sh").read_text(encoding="utf-8", errors="ignore")
+check("target-22.04-jammy", 'UBUNTU_VERSION:-22.04' in build and 'CODENAME:-jammy' in build)
+check("no-resolute-active", all("legacy" in l.lower() or "error" in l.lower()
+      for l in build.splitlines() if "resolute" in l.lower() or "26.04" in l.lower()))
 check("official-sources", "cdimage.ubuntu.com" in build and "ports.ubuntu.com" in build)
 check("panel-explicit", 'PANEL="${PANEL:-}"' in build)
-for cmd, name in [([sys.executable,"scripts/test-2604.py"],"test-2604"),
+for cmd, name in [([sys.executable,"scripts/test-2204.py"],"test-2204"),
                   ([sys.executable,"scripts/test-device.py"],"test-device"),
                   ([sys.executable,"scripts/test-progress.py"],"test-progress"),
                   ([sys.executable,"scripts/test-presence.py"],"test-presence"),
                   ([sys.executable,"scripts/test-progress-notify.py"],"test-progress-notify"),
                   ([sys.executable,"scripts/test-report-progress.py"],"test-report-progress"),
                   (["bash","scripts/run-selftests.sh"],"run-selftests"),
-                  (["bash","-n","scripts/build-ubuntu2604.sh"],"bash-syntax-build"),
+                  (["bash","-n","scripts/build-ubuntu2204.sh"],"bash-syntax-build"),
                   (["bash","-n","scripts/build-initramfs.sh"],"bash-syntax-initramfs"),
                   (["bash","-n","config/initramfs-init.sh"],"bash-syntax-init"),
                   (["bash","-n","config/gadget-setup.sh"],"bash-syntax-gadget")]:
@@ -39,7 +39,7 @@ if manifest.exists():
         p = root/m.group(3)
         if not p.exists() or hashlib.sha256(p.read_bytes()).hexdigest() != m.group(1):
             bad.append(m.group(3))
-check("legacy-residual", not any((root/p).exists() for p in [".github/workflows/build-ubuntu2204.yml","scripts/build-ubuntu2204.sh","docs/build-ubuntu2204.md","patches/0001-ubuntu2204-jammy-panel-explicit.patch"]))
+check("ubuntu2604-archived", not any((root/p).exists() for p in [".github/workflows/build-ubuntu2604.yml","scripts/build-ubuntu2604.sh","scripts/test-2604.py"]))
 check("manifest-complete", manifest.exists() and not bad, bad[:5])
 # sensitive scan over deliverables/review (exclude this script's patterns)
 hits = []

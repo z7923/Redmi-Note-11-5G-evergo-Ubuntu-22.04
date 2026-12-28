@@ -28,6 +28,7 @@ delay() {
 
 log() {
     echo "[init] $*" >> /tmp/init.log 2>/dev/null
+    [ -d /newroot/var/log ] && echo "[init] $*" >> /newroot/var/log/evergo-init.log 2>/dev/null
     echo "[init] $*" > /dev/console 2>/dev/null
 }
 
@@ -58,7 +59,9 @@ ROOTDEV=
 i=0
 while [ "$i" -lt 40 ]; do
     for candidate in /dev/block/by-name/userdata /dev/disk/by-partlabel/userdata; do
-        if [ -b "$candidate" ]; then
+        [ -b "$candidate" ] || continue
+        info=$(blkid "$candidate" 2>/dev/null)
+        if echo "$info" | grep -q "LABEL=\"$ROOT_LABEL\""; then
             ROOTDEV=$candidate
             break
         fi
@@ -140,6 +143,20 @@ if [ -n "$INITBIN" ]; then
     exec switch_root /newroot "$INITBIN"
 fi
 
+if [ -x /system/bin/init ]; then
+    log "no bootable Ubuntu rootfs; returning to Android"
+    cleanup_usb_gadget
+    if [ -e /dev/watchdog ]; then
+        echo V >&3 2>/dev/null
+        [ -n "$WDT_PID" ] && kill "$WDT_PID" 2>/dev/null
+        [ -n "$WDT_PID" ] && wait "$WDT_PID" 2>/dev/null
+        exec 3>&- 2>/dev/null
+    fi
+    exec /system/bin/init
+fi
+
+# This fallback is only reachable in a standalone initramfs test, never in the
+# production hybrid ramdisk where /system/bin/init is the Android fallback.
 log "no bootable rootfs; dropping to shell"
 while : ; do
     /bin/sh

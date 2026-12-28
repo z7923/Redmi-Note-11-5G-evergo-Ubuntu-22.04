@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Offline self-tests for the evergo-ubuntu2604 tooling, synthetic data only.
+# Offline self-tests for the evergo project tooling, synthetic data only.
 # No device, no partitions, no network. Exit non-zero on first failure.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -83,10 +83,10 @@ ok "filter-log counts and redacts identifiers"
 
 # 5. artifact naming + sha256
 mkdir "$tmp/art"
-printf 'img' > "$tmp/art/rootfs-ubuntu2604-desktop-8gib-tianma.tar.gz"
-printf 'simg' > "$tmp/art/userdata-ubuntu2604-desktop-8gib-tianma.simg"
-printf 'init' > "$tmp/art/initramfs-ubuntu2604-desktop-tianma.cpio.gz"
-printf 'boot' > "$tmp/art/boot-ubuntu2604-desktop-8gib-tianma-unsigned.img"
+printf 'img' > "$tmp/art/rootfs-ubuntu2204-desktop-8gib-tianma.tar.gz"
+printf 'simg' > "$tmp/art/userdata-ubuntu2204-desktop-8gib-tianma.simg"
+printf 'init' > "$tmp/art/initramfs-ubuntu2204-desktop-tianma.cpio.gz"
+printf 'boot' > "$tmp/art/boot-ubuntu2204-desktop-8gib-tianma-unsigned.img"
 (cd "$tmp/art" && sha256sum rootfs-*.tar.gz userdata-*.simg initramfs-*.cpio.gz boot-*-unsigned.img > SHA256SUMS)
 bash "$here/verify-artifacts.sh" "$tmp/art" >/dev/null
 ok "verify-artifacts accepts rootfs/userdata/initramfs/unsigned-boot artifacts"

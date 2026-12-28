@@ -282,11 +282,11 @@
       byId("connection").className = "connection " + (live ? "live" : "down");
       byId("connectionText").textContent = text;
     }
-    fetch("/api/state", {cache: "no-store"}).then(function (r) { return r.json(); }).then(render).catch(function () {
+    fetch("api/state", {cache: "no-store"}).then(function (r) { return r.json(); }).then(render).catch(function () {
       setConnection(false, "读取失败，正在重试");
     });
     if (!new URLSearchParams(window.location.search).has("static")) {
-      var source = new EventSource("/events");
+      var source = new EventSource("events");
       source.addEventListener("state", function (event) {
         var state;
         try { state = JSON.parse(event.data); }

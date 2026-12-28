@@ -3,7 +3,7 @@
   "status": "running",
   "label": "22.04 Runtime Bundle 已就绪",
   "task": "Ubuntu 22.04 桌面启动链 + OEM 内核/基带运行环境侦查",
-  "current": "Tianma artifact 下载完成；runtime bundle 已组装，boot 606db1d9…、userdata 4ed670c2…、systemd 249.11/GNOME 42.9；等待 BootOnly 受控测试",
+  "current": "Tianma artifact/runtime bundle 已就绪；手机构建的公网监控页 https://www.ubuntuservice.site/monitor/ 已在线；等待 BootOnly 受控测试",
   "updated_at": "2026-12-28T18:38:00Z",
   "items": [
     "手机已恢复官方 HyperOS Android，ADB 在线，槽位 _a，BL 解锁",

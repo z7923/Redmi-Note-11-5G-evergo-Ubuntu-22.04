@@ -28,7 +28,10 @@ foreach ($name in $expected.Keys) {
     }
 }
 
-$productOutput = (& $Fastboot getvar product 2>&1 | Out-String)
+$nativeErrorPreference = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
+$productOutput = (& $Fastboot getvar product 2>&1 | ForEach-Object { "$_" } | Out-String)
+$ErrorActionPreference = $nativeErrorPreference
 if ($LASTEXITCODE -ne 0 -or $productOutput -notmatch "product:\s*evergo") {
     throw "fastboot device is not evergo"
 }

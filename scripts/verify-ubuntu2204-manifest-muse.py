@@ -16,6 +16,14 @@ def main():
     keys=[k for k in re.findall(r'^(\w+)=',text,re.M) if k!="artifact"]
     _x=[k for k in re.findall(r'^(\w+)=',text,re.M)]
     if len(keys)!=len(set(keys)): print("FAIL duplicate keys"); return 1
+    allowed={"os_version","codename","systemd_version","gnome_shell_version","ubuntu_base_sha256","boot_avb_signed","boot_requires_unlocked_device"}
+    for line in text.splitlines():
+        if line.startswith("artifact="):
+            if not re.fullmatch(r'artifact=\S+ sha256=[0-9a-f]{64} size=\d+',line): print("FAIL artifact line",line); return 1
+        elif "=" in line:
+            if line.split("=",1)[0] not in allowed: print("FAIL unknown field",line); return 1
+    _paths=[a[0] for a in arts]
+    if len(_paths)!=len(set(_paths)): print("FAIL duplicate artifact"); return 1
     for name,sha,size in arts:
         f=(base/name).resolve()
         if base.resolve() not in f.parents: print("FAIL path escape",name); return 1

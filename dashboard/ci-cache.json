@@ -1,0 +1,196 @@
+{
+  "available": true,
+  "from_cache": false,
+  "updated_at": "2026-12-28T16:42:00+00:00",
+  "workflows": [
+    {
+      "name": "build-ubuntu2204",
+      "available": true,
+      "id": 52338755457,
+      "status": "in_progress",
+      "conclusion": "",
+      "head_sha": "89abd6fe0d",
+      "created_at": "2026-12-28T16:38:18Z",
+      "updated_at": "2026-12-28T16:38:26Z",
+      "url": "https://github.com/z7923/evergo-ubuntu2604/actions/runs/52338755457",
+      "progress": 37.5,
+      "steps_completed": 6,
+      "steps_total": 16,
+      "current_step": "Build Ubuntu 22.04 GNOME 42 rootfs and userdata, Build Ubuntu 22.04 GNOME 42 rootfs and userdata",
+      "jobs": [
+        {
+          "name": "build (csot, k16a_42_02_0b_vdo,lcm)",
+          "status": "in_progress",
+          "conclusion": "",
+          "steps_completed": 3,
+          "steps_total": 8,
+          "current_step": "Build Ubuntu 22.04 GNOME 42 rootfs and userdata",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install native ARM64 build dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build Ubuntu 22.04 GNOME 42 rootfs and userdata",
+              "status": "in_progress",
+              "conclusion": ""
+            },
+            {
+              "name": "Verify artifact archive checksums",
+              "status": "pending",
+              "conclusion": ""
+            },
+            {
+              "name": "Upload required Ubuntu 22.04 artifacts",
+              "status": "pending",
+              "conclusion": ""
+            },
+            {
+              "name": "Upload optional hybrid boot candidate",
+              "status": "pending",
+              "conclusion": ""
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "pending",
+              "conclusion": ""
+            }
+          ]
+        },
+        {
+          "name": "build (tianma, k16a_36_02_0a_vdo,lcm)",
+          "status": "in_progress",
+          "conclusion": "",
+          "steps_completed": 3,
+          "steps_total": 8,
+          "current_step": "Build Ubuntu 22.04 GNOME 42 rootfs and userdata",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install native ARM64 build dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build Ubuntu 22.04 GNOME 42 rootfs and userdata",
+              "status": "in_progress",
+              "conclusion": ""
+            },
+            {
+              "name": "Verify artifact archive checksums",
+              "status": "pending",
+              "conclusion": ""
+            },
+            {
+              "name": "Upload required Ubuntu 22.04 artifacts",
+              "status": "pending",
+              "conclusion": ""
+            },
+            {
+              "name": "Upload optional hybrid boot candidate",
+              "status": "pending",
+              "conclusion": ""
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "pending",
+              "conclusion": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ci-offline",
+      "available": true,
+      "id": 52339314297,
+      "status": "completed",
+      "conclusion": "failure",
+      "head_sha": "fcc6d56c79",
+      "created_at": "2026-12-28T16:41:29Z",
+      "updated_at": "2026-12-28T16:41:50Z",
+      "url": "https://github.com/z7923/evergo-ubuntu2604/actions/runs/52339314297",
+      "progress": 100.0,
+      "steps_completed": 9,
+      "steps_total": 9,
+      "current_step": "完成",
+      "jobs": [
+        {
+          "name": "checks",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps_completed": 9,
+          "steps_total": 9,
+          "current_step": "",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install shellcheck",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "ShellCheck",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Python compile",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Synthetic self-tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Full offline Codex review",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

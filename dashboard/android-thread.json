@@ -1,0 +1,27 @@
+{
+  "name": "安卓真机线程",
+  "status": "running",
+  "label": "Ubuntu 22.04 主线切换",
+  "task": "Ubuntu 22.04 LTS + GNOME 42 + OEM 4.14 内核",
+  "current": "26.04 已归档；活动脚本/CI/校验已切到 22.04，等待 ARM64 实际构建产物核验 systemd 249 与 GNOME 42",
+  "updated_at": "2026-12-28T16:36:22Z",
+  "items": [
+    "手机已恢复官方 HyperOS Android，ADB 在线，槽位 _a，BL 解锁",
+    "OEM 内核 4.14.186-perf-g75f5627fcaea；用户态未发现 /dev/watchdog",
+    "26.04 systemd 259.9 明确高于该内核支持范围，不再作为目标",
+    "22.04 使用 systemd 249，官方最低内核 3.13",
+    "混合 init 只在 blkid 确认 LABEL=evergo-ubuntu 时挂载/扩容，否则回 Android",
+    "已补完整 OEM ramdisk 注入器、未签名 AVB 模板和离线测试"
+  ],
+  "next": [
+    "同步公开仓库并触发 build-ubuntu2204",
+    "核验产物内 systemd 249.x、GNOME Shell 42.x、ext4 与稀疏镜像",
+    "用原厂 boot + 22.04 rootfs 生成混合 boot 候选并离线复验",
+    "确认恢复链后再安排真机测试"
+  ],
+  "blockers": [
+    "22.04 ARM64 实际产物尚未生成",
+    "Halium/libhybris、vendor HAL、GPU、基带和相机仍未接入",
+    "真机验收 0%"
+  ]
+}

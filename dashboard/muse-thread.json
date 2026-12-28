@@ -1,0 +1,23 @@
+{
+  "name": "Muse 云端线程",
+  "status": "queued",
+  "label": "等待 TASK-0015",
+  "task": "Ubuntu 22.04 迁移协助；VENDOR-MOUNT-002 暂停未合并",
+  "current": "不得继续 26.04 工作；先从公开仓库拉最新 main，再完成 22.04 独立测试、证据与文档审查包",
+  "updated_at": "2026-12-28T16:36:22Z",
+  "items": [
+    "26.04 已归档，旧任务不得再写活跃 26.04 文件",
+    "VENDOR-MOUNT-002 仍未通过 Codex 复审，分支不得合并",
+    "TASK-0015 要求真实执行、动态计数、SHA256 和两目录复验",
+    "禁止修改 build-ubuntu2204、混合 init、recovery 等主线程正在改的文件"
+  ],
+  "next": [
+    "fetch 最新 main 并记录 HEAD",
+    "为 22.04 写独立 test/verify 证据，不碰主构建脚本",
+    "提交到 muse/TASK-0015-ubuntu2204 分支并回传真实结果"
+  ],
+  "blockers": [
+    "等待用户把 TASK-0015 发给 Muse",
+    "真机验收 0%"
+  ]
+}

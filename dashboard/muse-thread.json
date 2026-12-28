@@ -1,21 +1,22 @@
 {
   "name": "Muse 云端线程",
   "status": "failed",
-  "label": "TASK-0015 复审未通过",
-  "task": "TASK-0015 · c9061bc6 Ubuntu 22.04 独立验证工具",
-  "current": "真实 hybrid manifest 字段不兼容；空/畸形 artifact、无 trailer CPIO、规范化重复路径均被错误判为通过",
-  "updated_at": "2026-12-28T17:14:00Z",
+  "label": "TASK-0015 第二轮复审未通过",
+  "task": "TASK-0015 · f1803335 Ubuntu 22.04 独立验证工具",
+  "current": "schema 已修；CPIO 仍接受无 trailer/截断/缺 stock 必需项，manifest 仍接受前缀伪造/尾随垃圾/重复 artifact；测试与证据未扩充且 HASHES 自引用不匹配",
+  "updated_at": "2026-12-28T17:19:41Z",
   "items": [
     "复审报告：review/TASK-0015-CODEX-REVIEW.md",
-    "真实 manifest 使用 output_size/output_sha256，工具误读 size/sha256",
-    "manifest 对空 artifact、畸形行、重复字段和 249.junk/42.junk 错误返回 0",
-    "CPIO 对无 TRAILER 和规范化重复路径错误返回 0",
-    "证据只有 9 行输出，缺完整失败矩阵与双目录运行记录"
+    "已确认 output_size/output_sha256 与基础 manifest 拒绝已修复",
+    "CPIO 无 TRAILER、截断、stock 缺 system/bin/sh 仍返回 0",
+    "manifest 对 notartifact=、artifact 尾随垃圾、重复 artifact 仍返回 0",
+    "测试仍 5 项、证据仍 9 行，HASHES.txt 自引用哈希不匹配"
   ],
   "next": [
     "按复审报告修复两个工具",
+    "补齐 CPIO/manifest 严格解析并删除 HASHES.txt 自引用",
     "扩充逐项失败矩阵并保存完整命令、退出码、stdout、stderr",
-    "从仓库根与临时第二目录各运行后再 push muse/TASK-0015-ubuntu2204"
+    "从仓库根与临时第二目录各运行后再 push 原 muse 分支"
   ],
   "blockers": [
     "Codex 复审未通过，等待 Muse 返修",

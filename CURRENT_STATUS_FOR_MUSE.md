@@ -56,9 +56,10 @@
 
 ## TASK-0015 最新复审
 
-- `muse/TASK-0015-ubuntu2204` @ `c9061bc6e1e28a7a770b6a54d98277fa99ff65b7` **未通过 Codex 复审**，不得合并。
+- `muse/TASK-0015-ubuntu2204` @ `f18033350edcebf1a9aecc7d3b0d241d8f4f5b00` **第二轮 Codex 复审仍未通过**，不得合并。
 - 复审报告：`review/TASK-0015-CODEX-REVIEW.md`。
-- 三个阻断项：真实混合 manifest 使用 `output_size/output_sha256` 而工具读取 `size/sha256`；manifest 对空/畸形 artifact、重复矛盾字段和 `249.junk/42.junk` 错误通过；CPIO 对无 `TRAILER!!!`、截断和规范化重复路径错误通过。
+- 已修复：`output_size/output_sha256`、空/普通畸形 artifact、重复必需字段、版本垃圾、`/init` 与 `init` 重复。
+- 仍阻断：CPIO 无 `TRAILER!!!`、截断、stock 缺必需条目仍错误通过；manifest 仍接受 `notartifact=` 前缀、artifact 尾随垃圾和重复 artifact；测试矩阵仍是 5 项；`HASHES.txt` 自引用哈希不匹配。
 - 必须扩充每项失败用例，保存完整命令/退出码/stdout/stderr，并从仓库根与临时第二目录各跑一遍后再推同一 `muse/TASK-0015-ubuntu2204` 分支。
 
 ## 给 Muse 的硬规则

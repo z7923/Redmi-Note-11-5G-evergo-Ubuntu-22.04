@@ -18,6 +18,6 @@
 | TASK-0012 | 电脑在线状态 presence | 高 | 待审查 | Muse | 2026-12-27 | — | MUSE_OUTBOX.md TASK-0012 报告 | 离线检测待真机实测 |
 | TASK-0013 | Windows companion 同步记录 | 高 | 待审查 | Muse | 2026-12-27 | — | MUSE_OUTBOX.md TASK-0013 报告 | companion 待用户运行 |
 | TASK-0014 | 服务器钉钉通知迁移 | 最高 | 待审查 | Muse | 2026-12-27 | — | MUSE_OUTBOX.md TASK-0014 报告 | 令牌待环境变量注入；审查包 pending_sync |
-| TASK-0015 | 撤回 26.04；准备并验证 Ubuntu 22.04 独立清单/混合 ramdisk 审查工具 | 最高 | 进行中 | Muse | 2026-12-28 | — | review/TASK-0015-CODEX-REVIEW.md | c9061bc6 Codex 复审退回；诚实 schema、严格解析与失败矩阵不足 |
+| TASK-0015 | 撤回 26.04；准备并验证 Ubuntu 22.04 独立清单/混合 ramdisk 审查工具 | 最高 | 进行中 | Muse | 2026-12-28 | — | review/TASK-0015-CODEX-REVIEW.md | f1803335 第二轮复审仍退回；CPIO 完整性、manifest 严格解析、测试矩阵与 HASHES 自引用未修复 |
 
 - source/ UI/server 源码未交付，相关 TASK 降级为未交付/未完成，不列为待审查通过材料。

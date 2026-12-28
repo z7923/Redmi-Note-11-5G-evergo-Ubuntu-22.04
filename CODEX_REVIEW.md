@@ -1,12 +1,12 @@
 # CODEX_REVIEW — evergo-ubuntu2604 审查入口
 
-## 当前状态快照（2026-12-28）
-- 当前目标重新定为 Ubuntu 22.04 LTS jammy + GNOME 42；26.04 因 systemd 259.9 与 OEM 4.14 硬性不兼容而撤回。
-- 活动脚本、workflow、rootfs 校验、测试、进度页和 Muse 状态已切到 22.04；26 活动入口在 GitHub main 删除，本地归档到 `legacy/ubuntu2604`。
-- Actions run `52339966993` 已双面板生成 22.04 rootfs/userdata/initramfs；实包确认 systemd 249.11 与 GNOME Shell 42.9。
-- 本机已生成混合 boot 候选并通过 OEM 条目/动态库/boot/AVB 离线校验；尚未刷写或真机启动。
-- 真机验收 0%，不得把静态测试写成可刷机或功能正常。
-
+## 当前状态快照（2026-12-29）
+- 当前目标：Ubuntu 22.04 LTS jammy + GNOME 42；26.04 因 systemd 259.9 与 OEM 4.14 硬性不兼容而撤回，归档在 `legacy/ubuntu2604`。
+- Actions run `52339966993` 已双面板生成 22.04 rootfs/userdata/initramfs；实包确认 systemd `249.11-0ubuntu3.23`、GNOME Shell `42.9-0ubuntu2.5`。
+- 已根据原机配置重建 4.14.186 内核并修复 GCC 13 兼容问题，release 为 `4.14.186-perf-g75f5627fcaea`；启用 DEVTMPFS/FHANDLE/AUTOFS4_FS/USER_NS/CGROUP_DEVICE/CGROUP_PIDS。
+- 已对齐 Mali Valhall r32p1、TEEI 400、FPSGO/perf_ioctl、真实 MDDP，并按原厂 .ko __versions 对齐导出 CRC；10/10 vendor 模块离线 ABI 校验 PASS，未解析 0，CRC 冲突 0。
+- 已离线生成 128 MiB boot 候选，SHA256 `5cc11fb0842a39b40651d213fd494ab87d033586f969750420074883960535b0`；尚未刷机，BootOnly 与 Ubuntu 启动未验证。
+- 手机保持正常 HyperOS + ADB Root，用户休息期间未重启/刷写；真机验收 0%，不得把离线校验写成可刷或功能正常。
 ---
 # CODEX_REVIEW — evergo-ubuntu2604 审查入口
 

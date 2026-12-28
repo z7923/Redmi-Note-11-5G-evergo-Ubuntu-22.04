@@ -28,10 +28,10 @@ with tempfile.TemporaryDirectory() as d:
       ("evergo-tools/bin/busybox",b"B"),("evergo-tools/bin/mount",b"M"),("evergo-tools/bin/switch_root",b"S"),("evergo-tools/bin/blkid",b"K"),
       ("usr/sbin/e2fsck",b"E"),("usr/sbin/resize2fs",b"R")])
     (d/"stock.gz").write_bytes(stock); (d/"hybrid.gz").write_bytes(hybrid)
-    (d/"m.json").write_text(json.dumps({"size":len(hybrid),"sha256":hashlib.sha256(hybrid).hexdigest()}))
+    (d/"m.json").write_text(json.dumps({"output_size":len(hybrid),"output_sha256":hashlib.sha256(hybrid).hexdigest()}))
     r=subprocess.run([sys.executable,"scripts/verify-hybrid-ramdisk-muse.py",str(d/"stock.gz"),str(d/"hybrid.gz"),str(d/"m.json"),str(initsh)],capture_output=True,text=True)
     check("hybrid-ok",r.returncode==0)
-    (d/"m.json").write_text(json.dumps({"size":1,"sha256":"b"*64}))
+    (d/"m.json").write_text(json.dumps({"output_size":1,"output_sha256":"b"*64}))
     check("hybrid-hash-reject",subprocess.run([sys.executable,"scripts/verify-hybrid-ramdisk-muse.py",str(d/"stock.gz"),str(d/"hybrid.gz"),str(d/"m.json"),str(initsh)]).returncode!=0)
 print(f"TOTAL {passed+failed} PASS {passed} FAIL {failed}")
 sys.exit(1 if failed else 0)

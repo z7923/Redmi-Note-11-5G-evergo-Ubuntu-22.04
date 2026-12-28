@@ -9,18 +9,18 @@ def parse(data):
         namesize=int(h[94:102],16); filesize=int(h[54:62],16)
         name=data[i+110:i+110+namesize-1].decode()
         start=i+110+namesize; start=(start+3)&~3
-        name=name.lstrip("/");
+        name="/".join(x for x in name.split("/") if x not in ("","."));
         if name in out: raise ValueError("duplicate "+name)
         out[name]=data[start:start+filesize]
         i=start+filesize; i=(i+3)&~3
-        if name=="TRAILER!!!": break
-    return out
+        if name=="TRAILER!!!": return out
+    raise ValueError("no trailer")
 def main():
     stock,hybrid,manifest,initsh=[pathlib.Path(x) for x in sys.argv[1:5]]
     s=parse(stock.read_bytes()); h=parse(hybrid.read_bytes()); m=json.loads(manifest.read_text())
     def norm(d): return {k.lstrip('/'):v for k,v in d.items()}
     s,h=norm(s),norm(h)
-    ok=h.get("system/bin/init")==s.get("system/bin/init") and h.get("system/bin/sh")==s.get("system/bin/sh")
+    ok=all(k in s for k in ["init","system/bin/init","system/bin/sh"]) and h.get("system/bin/init")==s.get("system/bin/init") and h.get("system/bin/sh")==s.get("system/bin/sh")
     ok=ok and h.get("init.android")==s.get("init") and h.get("init")==initsh.read_bytes()
     ok=ok and all(k in h for k in ["evergo-tools/bin/busybox","evergo-tools/bin/mount","evergo-tools/bin/switch_root","evergo-tools/bin/blkid","usr/sbin/e2fsck","usr/sbin/resize2fs"])
     data=hybrid.read_bytes()

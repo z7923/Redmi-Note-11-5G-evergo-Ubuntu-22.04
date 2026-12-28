@@ -33,5 +33,15 @@ with tempfile.TemporaryDirectory() as d:
     check("hybrid-ok",r.returncode==0)
     (d/"m.json").write_text(json.dumps({"output_size":1,"output_sha256":"b"*64}))
     check("hybrid-hash-reject",subprocess.run([sys.executable,"scripts/verify-hybrid-ramdisk-muse.py",str(d/"stock.gz"),str(d/"hybrid.gz"),str(d/"m.json"),str(initsh)]).returncode!=0)
+
+# extra negative cases via manifest variants
+import tempfile as _tf
+for label,mut in [("notartifact",lambda g:g+"notartifact=x\n"),("trailing",lambda g:g.replace("size=5","size=5 junk")),("unknown",lambda g:g+"unknown_field=1\n"),("dup-artifact",lambda g:g+g.splitlines()[-1]+"\n")]:
+    with _tf.TemporaryDirectory() as dd:
+        dd=pathlib.Path(dd); (dd/"rootfs.tar").write_bytes(b"hello")
+        sha2=hashlib.sha256(b"hello").hexdigest()
+        good2=f"os_version=22.04\ncodename=jammy\nsystemd_version=249.11\ngnome_shell_version=42.9\nubuntu_base_sha256={'a'*64}\nboot_avb_signed=false\nboot_requires_unlocked_device=true\nartifact=rootfs.tar sha256={sha2} size=5\n"
+        (dd/"manifest.txt").write_text(mut(good2))
+        check(label+"-reject",subprocess.run([sys.executable,"scripts/verify-ubuntu2204-manifest-muse.py",str(dd)],capture_output=True).returncode!=0)
 print(f"TOTAL {passed+failed} PASS {passed} FAIL {failed}")
 sys.exit(1 if failed else 0)

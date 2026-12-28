@@ -54,6 +54,13 @@
 - 分支 `muse/VENDOR-MOUNT-002-final` 仍未通过 Codex 复审，不得合并 main，不得改称已完成。
 - 当前先暂停该项，优先完成 Ubuntu 22.04 迁移；只有 TASK-0015 完成后才继续处理上一轮失败矩阵。
 
+## TASK-0015 最新复审
+
+- `muse/TASK-0015-ubuntu2204` @ `c9061bc6e1e28a7a770b6a54d98277fa99ff65b7` **未通过 Codex 复审**，不得合并。
+- 复审报告：`review/TASK-0015-CODEX-REVIEW.md`。
+- 三个阻断项：真实混合 manifest 使用 `output_size/output_sha256` 而工具读取 `size/sha256`；manifest 对空/畸形 artifact、重复矛盾字段和 `249.junk/42.junk` 错误通过；CPIO 对无 `TRAILER!!!`、截断和规范化重复路径错误通过。
+- 必须扩充每项失败用例，保存完整命令/退出码/stdout/stderr，并从仓库根与临时第二目录各跑一遍后再推同一 `muse/TASK-0015-ubuntu2204` 分支。
+
 ## 给 Muse 的硬规则
 
 1. 先公开仓库 `git fetch` 最新 main；记录 `git status --short` 与 `git rev-parse HEAD` 后才允许修改。

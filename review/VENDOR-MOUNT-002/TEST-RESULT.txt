@@ -1,3 +1,9 @@
+PASS bundle
+PASS sh-n
+PASS source-empty
+PASS dryrun-empty
+PASS verify-ok
+PASS verify-bad
 blockdev --getsize64 /dev/block/by-name/super
 dmsetup create --readonly evergo-product_a --table 0 9141976 linear /dev/block/by-name/super 2048
 blockdev --getsize64 /dev/mapper/evergo-product_a
@@ -29,4 +35,30 @@ dmsetup remove evergo-vendor_a
 dmsetup remove evergo-system_ext_a
 dmsetup remove evergo-system_a
 dmsetup remove evergo-product_a
+
+PASS full-flow
+PASS third-create-fail
+PASS product-size-fail
+PASS second-mount-fail
+PASS empty-cleanup
+PASS size-fail-product_a
+PASS size-fail-system_a
+PASS size-fail-system_ext_a
+PASS size-fail-vendor_a
+PASS size-fail-mi_ext_a
+PASS create-fail-product_a
+PASS create-fail-system_a
+PASS create-fail-system_ext_a
+PASS create-fail-vendor_a
+PASS create-fail-mi_ext_a
+PASS mount-fail-/product
+PASS mount-fail-/system
+PASS mount-fail-/system_ext
+PASS mount-fail-/vendor
+PASS mount-fail-/mi_ext
+PASS dryrun-verify_super
+PASS dryrun-create_readonly_dm_devices
+PASS dryrun-mount_vendor_readonly
+PASS dryrun-cleanup_vendor_mounts
+TOTAL 30 PASS 30 FAIL 0
 exit_code: 0

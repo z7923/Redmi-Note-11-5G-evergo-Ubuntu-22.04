@@ -25,6 +25,7 @@ PT_INTERP = 3
 PT_DYNAMIC = 2
 DT_NULL = 0
 DT_NEEDED = 1
+DT_STRTAB = 5
 
 
 def sha256(data: bytes) -> str:
@@ -78,9 +79,10 @@ def parse_newc(raw: bytes) -> list[Entry]:
         offset = align4(data_end)
         if name == "TRAILER!!!":
             break
+        normalized = name[2:] if name.startswith("./") else name
         entries.append(
             Entry(
-                name=name.lstrip("./").lstrip("/"),
+                name=normalized.lstrip("/"),
                 ino=ino,
                 mode=mode,
                 uid=uid,
@@ -143,6 +145,7 @@ def elf_info(data: bytes) -> tuple[str | None, list[str]]:
 
     interpreter = None
     dynamic: tuple[int, int] | None = None
+    loads: list[tuple[int, int, int]] = []
     for index in range(phnum):
         offset = phoff + index * phentsize
         p_type, _flags, p_offset, _vaddr, _paddr, p_filesz = struct.unpack_from(
@@ -152,8 +155,12 @@ def elf_info(data: bytes) -> tuple[str | None, list[str]]:
             interpreter = data[p_offset : p_offset + p_filesz].split(b"\0", 1)[0].decode()
         elif p_type == PT_DYNAMIC:
             dynamic = (p_offset, p_filesz)
+        elif p_type == 1:
+            p_vaddr, _paddr = struct.unpack_from("<QQ", data, offset + 16)
+            loads.append((p_vaddr, p_offset, p_filesz))
 
-    needed: list[str] = []
+    needed_offsets: list[int] = []
+    string_table = None
     if dynamic:
         start, size = dynamic
         for offset in range(start, start + size, 16):
@@ -163,10 +170,24 @@ def elf_info(data: bytes) -> tuple[str | None, list[str]]:
             if tag == DT_NULL:
                 break
             if tag == DT_NEEDED:
-                end = data.find(b"\0", value)
-                if end < 0:
-                    raise ValueError("unterminated DT_NEEDED string")
-                needed.append(data[value:end].decode())
+                needed_offsets.append(value)
+            elif tag == DT_STRTAB:
+                string_table = value
+
+    def va_to_offset(address: int) -> int:
+        for virtual, file_offset, file_size in loads:
+            if virtual <= address < virtual + file_size:
+                return file_offset + address - virtual
+        return address
+
+    started_strings = va_to_offset(string_table) if string_table is not None else 0
+    needed: list[str] = []
+    for value in needed_offsets:
+        start = started_strings + value
+        end = data.find(b"\0", start)
+        if end < 0:
+            raise ValueError("unterminated DT_NEEDED string")
+        needed.append(data[start:end].decode())
     return interpreter, needed
 
 
@@ -247,10 +268,16 @@ def main() -> None:
 
     def add_dir(name: str) -> None:
         nonlocal next_ino
-        if name and name not in present:
-            entries.append(directory_entry(name, next_ino))
-            present.add(name)
-            injected.append(f"{name}/")
+        clean = name.strip("/")
+        if not clean:
+            return
+        parent = clean.rsplit("/", 1)[0] if "/" in clean else ""
+        if parent:
+            add_dir(parent)
+        if clean not in present:
+            entries.append(directory_entry(clean, next_ino))
+            present.add(clean)
+            injected.append(f"{clean}/")
             next_ino += 1
 
     def add_file(name: str, data: bytes, mode: int = 0o100755) -> None:

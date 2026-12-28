@@ -46,7 +46,12 @@ case "$HOST_ARCH" in
 esac
 
 WORK="${WORK:-$PWD/build-ubuntu2204-$PANEL_NAME}"
+if [ -n "${STOCK_BOOT_IMG:-}" ]; then
+  [ -f "$STOCK_BOOT_IMG" ] || { echo "error: STOCK_BOOT_IMG not found: $STOCK_BOOT_IMG" >&2; exit 3; }
+  STOCK_BOOT_IMG="$(cd "$(dirname "$STOCK_BOOT_IMG")" && pwd)/$(basename "$STOCK_BOOT_IMG")"
+fi
 mkdir -p "$WORK" artifacts logs
+WORK="$(cd "$WORK" && pwd)"
 cd "$WORK"
 BUILD_ROOT="$WORK/rootfs"
 cleanup() {
@@ -138,19 +143,13 @@ echo "== build Ubuntu initramfs =="
 bash "$SCRIPT_DIR/build-initramfs.sh" "$BUILD_ROOT" "$INITRAMFS_GZ" "$WORK"
 [ -s "$INITRAMFS_GZ" ] || { echo "error: initramfs artifact missing: $INITRAMFS_GZ" >&2; exit 4; }
 
-if [ -n "${KERNEL_IMG:-}" ] && [ -n "${DTB_IMG:-}" ] && [ -f "$KERNEL_IMG" ] && [ -f "$DTB_IMG" ]; then
-  echo "== pack unsigned candidate boot image =="
-  python3 "$SCRIPT_DIR/mkbootimg_v2.py" \
-    --kernel "$KERNEL_IMG" \
-    --ramdisk "$INITRAMFS_GZ" \
-    --dtb "$DTB_IMG" \
-    --cmdline "${BOOT_CMDLINE:-bootopt=64S3,32N2,64N2 androidboot.selinux=permissive buildvariant=user}" \
-    --name "" --pagesize 2048 \
-    --base 0x40000000 --kernel-offset 0x80000 --ramdisk-offset 0x11100000 \
-    --tags-offset 0x07c80000 --dtb-offset 0x07c80000 \
-    --os-version 0x18000182 --output "$BOOT_IMG"
+HYBRID_RAMDISK="ramdisk-ubuntu2204-hybrid-${PANEL_NAME}.cpio.gz"
+if [ -n "${STOCK_BOOT_IMG:-}" ] && [ -f "$STOCK_BOOT_IMG" ]; then
+  echo "== build complete-OEM-ramdisk hybrid boot candidate =="
+  PANEL_NAME="$PANEL_NAME" RAM_GIB="$RAM_GIB" \
+    bash "$SCRIPT_DIR/build-hybrid-boot.sh" "$BUILD_ROOT" "$STOCK_BOOT_IMG" "$PWD" "$WORK/hybrid-boot"
 else
-  echo "note: KERNEL_IMG/DTB_IMG not provided; unsigned boot image not generated" >&2
+  echo "note: STOCK_BOOT_IMG not provided; hybrid boot candidate not generated" >&2
 fi
 
 echo "== manifest =="
@@ -170,7 +169,9 @@ echo "== manifest =="
   echo "rootfs_image_mb=$ROOTFS_IMG_MB"
   echo "userdata_label=$USERDATA_LABEL"
   echo "boot_avb_signed=false"
-  for f in "$BOOT_IMG" "$INITRAMFS_GZ" "$ROOTFS_ARCHIVE" "$USERDATA_IMG"; do
+  echo "boot_requires_unlocked_device=true"
+  [ -n "${STOCK_BOOT_IMG:-}" ] && [ -f "$STOCK_BOOT_IMG" ] && echo "stock_boot_sha256=$(sha256sum "$STOCK_BOOT_IMG" | cut -d' ' -f1)"
+  for f in "$BOOT_IMG" "$HYBRID_RAMDISK" "$INITRAMFS_GZ" "$ROOTFS_ARCHIVE" "$USERDATA_IMG"; do
     [ -f "$f" ] && echo "artifact=$f sha256=$(sha256sum "$f" | cut -d' ' -f1) size=$(stat -c%s "$f")"
   done
 } | tee "manifest-ubuntu2204-desktop-${RAM_GIB}gib-${PANEL_NAME}.txt"

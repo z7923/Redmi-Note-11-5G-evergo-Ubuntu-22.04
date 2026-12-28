@@ -60,5 +60,7 @@ PASS dryrun-verify_super
 PASS dryrun-create_readonly_dm_devices
 PASS dryrun-mount_vendor_readonly
 PASS dryrun-cleanup_vendor_mounts
-TOTAL 30 PASS 30 FAIL 0
+PASS cleanup-idempotent
+PASS preexisting-not-removed
+TOTAL 32 PASS 32 FAIL 0
 exit_code: 0

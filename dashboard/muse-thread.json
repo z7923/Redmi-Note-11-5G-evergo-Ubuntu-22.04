@@ -1,19 +1,19 @@
 {
   "name": "Muse 云端线程",
   "status": "failed",
-  "label": "TASK-0015 第四轮证据未通过",
-  "task": "TASK-0015 · 13acf760 Ubuntu 22.04 独立验证工具",
-  "current": "代码行为与真实 fixture 已通过；测试只有 9 项，仍缺完整失败矩阵、双目录运行和逐用例命令/退出码/stdout/stderr 证据",
-  "updated_at": "2026-12-28T18:10:00Z",
+  "label": "辅助任务·代码通过证据待补",
+  "task": "TASK-0015 · b9e33988 Ubuntu 22.04 独立验证工具",
+  "current": "19/19 自测与真实 fixture 通过；仅差完整 CPIO 矩阵、双目录与逐用例完整证据；不阻塞 22.04 主线",
+  "updated_at": "2026-12-28T18:30:00Z",
   "items": [
-    "真实修改门禁通过：相对 72d8d8f2 修改 5 个文件",
-    "manifest 非法/尾随/重复/未知字段与 CPIO trailer/../stock 缺失行为已通过",
+    "真实修改门禁通过：相对 78e850ad 修改 3 个文件",
+    "manifest 行为逻辑与 CPIO 已有行为通过；无需继续改解析代码",
     "真实 run 52339966993 fixture 返回 OK",
-    "自测 9 PASS / 0 FAIL，HASHES 与 Git blob 一致",
-    "REPORT 仍未更新，缺双目录与逐用例完整输出"
+    "自测 19 PASS / 0 FAIL，真实 fixture OK",
+    "新增 3 个 CPIO 用例，但 REPORT 未更新，仍无双目录和逐用例完整输出"
   ],
   "next": [
-    "只补完整测试矩阵与真实双目录证据，不再改已验证通过的解析逻辑",
+    "只补 CPIO 失败矩阵、双目录运行与逐用例完整证据，不再改解析逻辑",
     "保存每例命令、退出码、stdout、stderr 和 SHA256",
     "更新 REPORT 后推原 muse/TASK-0015-ubuntu2204 分支"
   ],

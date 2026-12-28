@@ -266,8 +266,19 @@ class DashboardState:
 
     def ci_state(self) -> dict:
         def produce() -> dict:
-            runs_payload = self.gh_api("actions/runs?per_page=15")
-            if not isinstance(runs_payload, dict) or not runs_payload.get("workflow_runs"):
+            workflow_specs = (
+                ("build-ubuntu2204", "build-ubuntu2204.yml"),
+                ("ci-offline", "ci-offline.yml"),
+            )
+            candidates_by_workflow: dict[str, list[dict]] = {}
+            for wanted, workflow_file in workflow_specs:
+                payload = self.gh_api(f"actions/workflows/{workflow_file}/runs?per_page=1")
+                candidates_by_workflow[wanted] = (
+                    payload.get("workflow_runs", [])
+                    if isinstance(payload, dict)
+                    else []
+                )
+            if not any(candidates_by_workflow.values()):
                 cached = self._load_ci_cache()
                 if cached:
                     cached["from_cache"] = True
@@ -275,12 +286,8 @@ class DashboardState:
                 return {"available": False, "from_cache": False, "workflows": []}
 
             workflows = []
-            for wanted in ("build-ubuntu2204", "ci-offline"):
-                candidates = [
-                    run
-                    for run in runs_payload.get("workflow_runs", [])
-                    if run.get("name") == wanted
-                ]
+            for wanted, _workflow_file in workflow_specs:
+                candidates = candidates_by_workflow.get(wanted, [])
                 if not candidates:
                     workflows.append(
                         {
@@ -502,7 +509,9 @@ class DashboardState:
                 "implementation_report": (rom / "BOOT-USERDATA-IMPLEMENTATION.md").exists(),
                 "hal_summary": (rom / "vendor-hal-summary.json").exists(),
                 "vendor_image": (rom / "extracted" / "vendor_a.img").exists(),
-                "rootfs_tianma": any("tianma" in name for name in names),
+                "rootfs_tianma": any("tianma" in name for name in names) or has_glob(
+                    "ubuntu2204-tianma-*.zip"
+                ),
                 "rootfs_csot": any("csot" in name for name in names),
                 "boot_packer": (self.git_root / "scripts" / "mkbootimg_v2.py").exists(),
                 "ext4_builder": (self.git_root / "scripts" / "build-ubuntu2204.sh").exists(),
@@ -510,11 +519,13 @@ class DashboardState:
                 "hybrid_ramdisk_builder": (self.git_root / "scripts" / "build-hybrid-ramdisk.py").exists(),
                 "release_boot": has_glob(
                     "boot-ubuntu2204-*-unsigned.img",
+                    "**/boot-ubuntu2204-desktop-*-unsigned.img",
                     "actions-artifacts-*/*/*/boot-ubuntu2204-*-unsigned.img",
                     "actions-artifacts-*/*/*/*/boot-ubuntu2204-*-unsigned.img",
                 ),
                 "release_userdata": has_glob(
                     "userdata-ubuntu2204-*.simg",
+                    "**/userdata-ubuntu2204-*.simg",
                     "actions-artifacts-*/*/*/userdata-ubuntu2204-*.simg",
                     "actions-artifacts-*/*/*/*/userdata-ubuntu2204-*.simg",
                 ),

@@ -63,10 +63,10 @@
 
 ## TASK-0015 最新复审
 
-- `muse/TASK-0015-ubuntu2204` @ `13acf7609baa50b93f7a01f17a538d4adf6bb97d` **第四轮复审仍不能按 TASK-0015 通过**：代码行为已通过，但完整测试矩阵、双目录运行和逐用例证据未补齐，不得合并。
+- `muse/TASK-0015-ubuntu2204` @ `b9e339886952d8a6134a3ac0c0c5418116c721b3` **第六轮复审判定代码通过**：19/19 自测、真实 fixture、HASHES 均通过；仅差完整 CPIO 矩阵、双目录与逐用例完整证据。该任务降为辅助优先级，不阻塞 22.04 主线。
 - 复审报告：`review/TASK-0015-CODEX-REVIEW.md`。
-- 已验证：manifest 尾随垃圾、重复/未知字段、CPIO `..`、无 trailer、stock 缺必需项全部正确拒绝；真实 run `52339966993` fixture 通过；`HASHES.txt` 与 Git blob 一致。
-- 仍阻断：测试只有 9 项；缺完整失败矩阵、仓库根与临时第二目录双跑、逐用例命令/退出码/stdout/stderr，`REPORT.md` 未更新。
+- 已验证：manifest 全套行为、CPIO 已有行为、真实 fixture、16/16 自测和 Git blob 哈希均通过。
+- 仍阻断：新增测试全是 manifest；CPIO 只保留 2 项；缺完整 CPIO 失败矩阵、双目录完整输出和 REPORT 明细。
 - 必须扩充每项失败用例，保存完整命令/退出码/stdout/stderr，并从仓库根与临时第二目录各跑一遍后再推同一 `muse/TASK-0015-ubuntu2204` 分支。
 
 ## 审查前最新提交/真实修改门禁
@@ -74,6 +74,13 @@
 - Codex 每次审查前运行 `scripts/check-muse-latest.py --since <上次已审commit> --expected <报告commit> --clone <clone> --checkout`。
 - 只有 GitHub HEAD、fetch 结果、本地 HEAD 全部匹配且 `since..HEAD` 有真实文件差异才允许审查。
 - 只有提交号变化但树内容不变、空提交、未 fetch 的旧 clone 或脏工作树一律停止审查。
+
+## 当前主线优先级（2026-12-29）
+
+- **Ubuntu 22.04 运行包与受控启动优先于 TASK-0015 证据补齐。** Muse 审查仍保留门禁，但不能阻止桌面启动主线推进。
+- 正在下载成功 run `52339966993` 的 Tianma artifact，随后用 `prepare-ubuntu2204-runtime.py` 提取并核验 `userdata.simg`。
+- 受控工具：`recovery/flash-ubuntu2204.ps1`，默认 dry-run，只允许 `boot_a` 和 `userdata`，不触碰敏感分区。
+- 当前先做 BootOnly 回退试验，再做包含 Ubuntu userdata 的桌面启动。
 
 ## 给 Muse 的硬规则
 

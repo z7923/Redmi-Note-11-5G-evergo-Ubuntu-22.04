@@ -232,13 +232,17 @@
       return "warning";
     }
     function renderThreads(threads) {
+      function listText(value, limit) {
+        if (Array.isArray(value)) return value.slice(0, limit).join("；");
+        return typeof value === "string" ? value : "";
+      }
       var list = [threads && threads.android, threads && threads.muse, threads && threads.dsh].filter(Boolean);
       byId("threadGrid").innerHTML = list.map(function (thread) {
         var items = (thread.items || []).slice(0, 8).map(function (item) {
           return '<li>' + esc(item) + '</li>';
         }).join("");
-        var next = (thread.next || []).slice(0, 3).join("；");
-        var blockers = (thread.blockers || []).slice(0, 3).join("；");
+        var next = listText(thread.next, 3);
+        var blockers = listText(thread.blockers, 3);
         return '<article class="thread-card"><div class="thread-head"><div><div class="thread-name">' + esc(thread.name || "并行线程") + '</div><div class="thread-task">' + esc(thread.task || "-") + '</div></div><span class="pill ' + threadTone(thread.status) + '">' + esc(thread.label || thread.status || "未知") + '</span></div><div class="thread-current">' + esc(thread.current || "-") + '</div>' + (items ? '<ul class="thread-list">' + items + '</ul>' : '') + (next ? '<div class="thread-next">下一步：' + esc(next) + '</div>' : '') + (blockers ? '<div class="thread-next">阻塞：' + esc(blockers) + '</div>' : '') + '</article>';
       }).join("");
     }
@@ -284,8 +288,11 @@
     if (!new URLSearchParams(window.location.search).has("static")) {
       var source = new EventSource("/events");
       source.addEventListener("state", function (event) {
-        try { render(JSON.parse(event.data)); setConnection(true, "实时连接正常"); }
-        catch (error) { setConnection(false, "数据解析失败"); }
+        var state;
+        try { state = JSON.parse(event.data); }
+        catch (error) { setConnection(false, "数据解析失败"); return; }
+        try { render(state); setConnection(true, "实时连接正常"); }
+        catch (error) { setConnection(false, "页面渲染失败: " + (error && error.message ? error.message : error)); console.error(error); }
       });
       source.onerror = function () { setConnection(false, "实时连接中断，正在重连"); };
     } else {

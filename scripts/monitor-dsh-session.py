@@ -280,7 +280,7 @@ class Monitor:
             "current": current,
             "updated_at": utc_now(),
             "items": items,
-            "next": "只读监控中；等待 DSH 下一条可见输出" if not fresh else "",
+            "next": ["只读监控中；等待 DSH 下一条可见输出"] if not fresh else [],
             "blockers": [],
             "source_file": str(self.current_file) if self.current_file else "-",
             "visible_log": str(self.log_path),

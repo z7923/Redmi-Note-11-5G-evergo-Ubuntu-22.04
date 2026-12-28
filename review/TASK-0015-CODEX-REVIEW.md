@@ -261,3 +261,53 @@ stdout、stderr。
 
 本轮因此仍不能按 TASK-0015 的完成标准通过。只需补齐测试与完整证据，
 不再需要改已验证通过的解析逻辑；推回原分支后即可进入最终复审。
+
+---
+
+# 第五轮复审：78e850ad64394def7ff3e710e65d5b0cea7c798c
+
+## 最新提交与真实修改门禁
+
+- GitHub 分支 HEAD 与本地 checkout 均为 `78e850ad`，相对 `13acf760`。
+- 中间一次 fetch 遇到 GitHub 连接重置；重试后 origin 引用真实从 `13acf76`
+  更新到 `78e850a`，commit 对象存在，工作树干净。
+- 真实修改 4 个文件：
+  - `review/TASK-0015/HASHES.txt`
+  - `review/TASK-0015/REPORT.md`
+  - `review/TASK-0015/TEST-RESULT.txt`
+  - `review/TASK-0015/test-synthetic.py`
+
+## 已通过
+
+- Muse 自测可复现 `16 PASS / 0 FAIL`。
+- 真实 run `52339966993` 混合产物继续返回 `OK hybrid verified`。
+- 5 个文件的 Git blob SHA256 与 `HASHES.txt` 一致。
+- manifest 的行为逻辑和此前已验证的 CPIO 解析逻辑无需再修改。
+
+## 仍不能按 TASK-0015 通过的原因
+
+本轮新增的 7 个测试全部是 manifest 变体；CPIO 仍只有 `hybrid-ok` 与
+`hybrid-hash-reject` 两项。仍缺：
+
+- 仓库根与临时第二目录各完整运行一遍的证据；
+- 每用例真实命令、退出码、stdout、stderr 与输入/输出 SHA256；
+- CPIO 无 trailer、截断、stock 缺失、缺少注入工具、错误 init/init.android、
+  路径含空格、前导 `./`、重复 `/`、`..` 与规范化重复等测试；
+- `REPORT.md` 对实际测试列表、逐项结果、运行环境、双目录路径和未运行项的完整说明。
+
+结论：**代码可接受，交付证据仍不完整；只补测试与证据，不再改工具逻辑。**
+
+---
+
+# 第六轮复审：b9e339886952d8a6134a3ac0c0c5418116c721b3
+
+- GitHub 分支与本地 checkout 均为 `b9e33988`，相对 `78e850ad` 真实修改
+  3 个文件：`HASHES.txt`、`TEST-RESULT.txt`、`test-synthetic.py`。
+- 独立运行自测：`19 PASS / 0 FAIL`；真实 run `52339966993` fixture：
+  `OK hybrid verified`。
+- 新增 CPIO 用例为 no-trailer、missing-busybox、missing-e2fsck，行为均正确。
+- 仍未修改 `REPORT.md`；仍缺仓库根/临时第二目录完整双跑、逐用例命令与
+  stdout/stderr/退出码证据，也仍缺多数 CPIO 必需负向用例。
+
+**结论不变：解析代码已通过，TASK-0015 仅差完整测试矩阵与证据；该任务不再
+阻塞 Ubuntu 22.04 主线。**

@@ -6,11 +6,17 @@ def main():
     text=mf.read_text()
     kv=dict(re.findall(r'^(\w+)=(.+)$',text,re.M))
     checks=[kv.get("os_version")=="22.04",kv.get("codename")=="jammy",
-      bool(re.match(r'249\.',kv.get("systemd_version",""))),bool(re.match(r'42\.',kv.get("gnome_shell_version",""))),
+      bool(re.match(r'249\.\d',kv.get("systemd_version",""))),bool(re.match(r'42\.\d',kv.get("gnome_shell_version",""))),
       bool(re.fullmatch(r'[0-9a-f]{64}',kv.get("ubuntu_base_sha256",""))),
       kv.get("boot_avb_signed")=="false",kv.get("boot_requires_unlocked_device")=="true"]
     if not all(checks): print("FAIL fields",kv); return 1
-    for name,sha,size in re.findall(r'artifact=(\S+) sha256=([0-9a-f]{64}) size=(\d+)',text):
+    arts=re.findall(r'artifact=(\S+) sha256=([0-9a-f]{64}) size=(\d+)',text)
+    if not arts: print("FAIL no artifacts"); return 1
+    if text.count("artifact=")!=len(arts): print("FAIL malformed artifact"); return 1
+    keys=[k for k in re.findall(r'^(\w+)=',text,re.M) if k!="artifact"]
+    _x=[k for k in re.findall(r'^(\w+)=',text,re.M)]
+    if len(keys)!=len(set(keys)): print("FAIL duplicate keys"); return 1
+    for name,sha,size in arts:
         f=(base/name).resolve()
         if base.resolve() not in f.parents: print("FAIL path escape",name); return 1
         if not f.exists() or f.stat().st_size!=int(size) or hashlib.sha256(f.read_bytes()).hexdigest()!=sha:

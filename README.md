@@ -1,4 +1,3 @@
-codex&muse一起写的。
 # evergo-ubuntu2604
 
 ## 当前状态快照（2026-12-27）

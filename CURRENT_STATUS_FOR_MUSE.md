@@ -41,9 +41,10 @@
 
 ## 尚未完成/严禁虚报
 
-- 22.04 的 ARM64 rootfs/userdata/initramfs 实际构建与 SHA256 尚未回填，正在等待 `build-ubuntu2204` Actions。
-- 尚未从 22.04 实包复核 systemd 249.x 与 GNOME Shell 42.x。
-- 尚未生成/审查最终 22.04 混合 boot，尚未做 4.14 + systemd 249 真机启动。
+- GitHub Actions run `52339966993` 已双面板 success，生成 22.04 rootfs/userdata/initramfs；完整 SHA256 在 `artifacts/README.md`。
+- 两个实包均已复核：`systemd 249.11-0ubuntu3.23`、`GNOME Shell 42.9-0ubuntu2.5`。
+- 本机已生成 22.04 混合 boot 候选并离线通过 OEM 条目保留、e2fsck/resize2fs 动态库闭包、boot 分段哈希与 AVB NONE 摘要；文件在 `artifacts/ubuntu2204-hybrid-local-52339966993/`。
+- 该混合 boot **尚未刷写**，尚未做 4.14 + systemd 249 真机启动。
 - 显示、触摸、GPU、Wi-Fi、蓝牙、音频、传感器、充电均未验证。
 - Halium/libhybris、vendor HAL、RILD/CCCI/NVRAM、电话、短信、移动数据、VoLTE/5G、相机均未接入。
 - **真机验收仍为 0%。**

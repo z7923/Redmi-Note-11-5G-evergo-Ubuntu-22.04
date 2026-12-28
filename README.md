@@ -3,10 +3,10 @@
 ## 当前状态快照（2026-12-28）
 - **当前目标已切回 Ubuntu 22.04 LTS jammy + GNOME 42 + 原机 4.14 内核。**
   Ubuntu 26.04 的 systemd 259.9 明确要求 Linux ≥5.4，不再采用；活动文件已从仓库删除，历史归档在 `legacy/ubuntu2604`。
-- 22.04 活动构建、校验、离线审查、实时页和 Muse 权威状态已切换；ARM64 真实产物尚待本轮 Actions 生成。
+- 22.04 活动构建、校验、离线审查、实时页和 Muse 权威状态已切换；GitHub Actions run `52339966993` 双面板成功，实包为 `systemd 249.11-0ubuntu3.23`、`GNOME Shell 42.9-0ubuntu2.5`。
 - 混合启动方案保留完整 OEM ramdisk，只在 `blkid` 确认 `LABEL=evergo-ubuntu` 时挂载/扩容并切换 systemd；否则回 Android。
 - 手机已恢复官方 HyperOS Android，ADB 在线，BL 解锁，槽位 `_a`；恢复脚本 `recovery/restore-stock.ps1` 已实机验证。
-- 尚无通过审查的 22.04 可刷写套装；Halium/基带/相机未接入，真机验收仍为 **0%**。
+- 本机已生成并离线校验 22.04 混合 boot 候选（OEM kernel/DTB + 完整 OEM ramdisk + 标签保护的 hybrid init），**尚未刷写**；Halium/基带/相机未接入，真机验收仍为 **0%**。
 
 ---
 以下为历史轮次附录；凡写 26.04 的段落均为已撤回历史，不代表当前目标。

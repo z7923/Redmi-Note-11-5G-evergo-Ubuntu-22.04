@@ -3,7 +3,8 @@
 ## 当前状态快照（2026-12-28）
 - 当前目标重新定为 Ubuntu 22.04 LTS jammy + GNOME 42；26.04 因 systemd 259.9 与 OEM 4.14 硬性不兼容而撤回。
 - 活动脚本、workflow、rootfs 校验、测试、进度页和 Muse 状态已切到 22.04；26 活动入口在 GitHub main 删除，本地归档到 `legacy/ubuntu2604`。
-- 新增混合 ramdisk/AVB 工具与离线测试；仍在等待 22.04 ARM64 实际产物和真机验证。
+- Actions run `52339966993` 已双面板生成 22.04 rootfs/userdata/initramfs；实包确认 systemd 249.11 与 GNOME Shell 42.9。
+- 本机已生成混合 boot 候选并通过 OEM 条目/动态库/boot/AVB 离线校验；尚未刷写或真机启动。
 - 真机验收 0%，不得把静态测试写成可刷机或功能正常。
 
 ---

@@ -56,6 +56,8 @@
 - 手机当前已恢复官方 HyperOS Android；恢复工具是
   `recovery/restore-stock.ps1`，官方 boot/userdata 文件已校验。
 - 禁止改动 `super/vendor`、modem、NVRAM、persist、TEE、LK、preloader。
-- **尚未完成**：22.04 ARM64 实际产物与 SHA256、实包 systemd/GNOME 复核、
-  混合 boot 真机启动、显示/触摸/GPU/Wi-Fi/音频、Halium/libhybris、电话、
-  短信、移动数据、5G、相机。真机验收仍为 0%。
+- **已完成**：Actions run `52339966993` 双面板构建成功，实包确认
+  `systemd 249.11-0ubuntu3.23` 与 `GNOME Shell 42.9-0ubuntu2.5`；本机混合
+  boot 候选已生成并通过 OEM 文件、动态库、boot 与 AVB 离线校验。
+- **尚未完成**：混合 boot 未刷写、未真机启动；显示/触摸/GPU/Wi-Fi/音频、
+  Halium/libhybris、电话、短信、移动数据、5G、相机未验证。真机验收仍为 0%。

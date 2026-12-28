@@ -1,0 +1,9 @@
+FAIL fields {'os_version': '26.04', 'codename': 'jammy', 'systemd_version': '249.11', 'gnome_shell_version': '42.9', 'ubuntu_base_sha256': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'boot_avb_signed': 'false', 'boot_requires_unlocked_device': 'true', 'artifact': 'rootfs.tar sha256=2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824 size=5'}
+FAIL artifact rootfs.tar
+FAIL hybrid mismatch
+PASS manifest-ok
+PASS manifest-old-reject
+PASS manifest-hash-reject
+PASS hybrid-ok
+PASS hybrid-hash-reject
+TOTAL 5 PASS 5 FAIL 0

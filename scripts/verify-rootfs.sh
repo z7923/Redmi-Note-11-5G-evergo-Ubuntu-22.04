@@ -17,6 +17,13 @@ grep -q 'jammy' "$R/etc/apt/sources.list.d/ubuntu.sources" 2>/dev/null \
 for p in usr/bin/gnome-shell usr/sbin/gdm3 usr/bin/ibus usr/sbin/sshd; do
   [ -e "$R/$p" ] && ok "/$p present" || bad "/$p present"
 done
+if [ -x "$R/bin/busybox" ] || [ -x "$R/usr/bin/busybox" ]; then
+  ok "static busybox present"
+else
+  bad "static busybox present"
+fi
+grep -q '^LABEL=evergo-ubuntu / ext4 noatime' "$R/etc/fstab" 2>/dev/null \
+  && ok "root fstab uses evergo-ubuntu label" || bad "root fstab uses evergo-ubuntu label"
 if [ -f "$R/usr/lib/snapd/snapd" ] || [ -f "$R/usr/sbin/snapd" ] || [ -f "$R/usr/bin/snapd" ]; then
   ok "snapd daemon present"
 else

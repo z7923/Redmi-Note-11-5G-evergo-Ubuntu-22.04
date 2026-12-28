@@ -10,7 +10,9 @@ jobs:
       - name: Install shellcheck
         run: sudo apt-get update && sudo apt-get install -y shellcheck
       - name: ShellCheck
-        run: shellcheck scripts/*.sh
+        run: |
+          shellcheck scripts/*.sh config/*.sh
+          bash -n scripts/*.sh config/*.sh
       - name: Python compile
         run: python3 -m py_compile scripts/*.py
       - name: Synthetic self-tests

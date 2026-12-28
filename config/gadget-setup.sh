@@ -1,0 +1,54 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Bring up a configfs USB RNDIS link before switch_root for recovery access.
+setup_usb_gadget() {
+    mount -t configfs none /sys/kernel/config 2>/dev/null
+    G=/sys/kernel/config/usb_gadget/evergo
+    UDC=$(ls /sys/class/udc 2>/dev/null | head -1)
+    [ -z "$UDC" ] && { log "gadget: no UDC"; return 1; }
+
+    if [ -d "$G" ]; then
+        [ -e "$G/UDC" ] && echo "" > "$G/UDC" 2>/dev/null
+        find "$G/configs" -type l -delete 2>/dev/null
+        rm -rf "${G:?}/functions/"* "${G:?}/configs/"* "${G:?}/strings/"* 2>/dev/null
+        rmdir "$G" 2>/dev/null
+    fi
+    mkdir -p "$G" || return 1
+    cd "$G" || return 1
+
+    echo 0x1d6b > idVendor
+    echo 0x0104 > idProduct
+    echo 0x0200 > bcdUSB
+    echo 0x0100 > bcdDevice
+    mkdir -p strings/0x409
+    echo "evergo" > strings/0x409/manufacturer
+    echo "evergo" > strings/0x409/product
+    echo "evergo-initramfs" > strings/0x409/serialnumber
+    mkdir -p configs/c.1/strings/0x409
+    echo "evergo recovery network" > configs/c.1/strings/0x409/configuration
+    echo 250 > configs/c.1/MaxPower
+
+    mkdir -p functions/rndis.usb0 2>/dev/null || {
+        log "gadget: rndis unsupported"
+        return 1
+    }
+    echo "02:11:22:33:44:55" > functions/rndis.usb0/host_addr 2>/dev/null
+    echo "02:11:22:33:44:56" > functions/rndis.usb0/dev_addr 2>/dev/null
+    ln -sfn functions/rndis.usb0 configs/c.1/rndis.usb0 2>/dev/null
+    if echo "$UDC" > UDC 2>/dev/null; then
+        log "gadget: rndis bound to $UDC"
+        i=0
+        while [ "$i" -lt 10 ]; do
+            [ -e /sys/class/net/usb0 ] && return 0
+            delay 1
+            i=$((i + 1))
+        done
+        log "gadget: rndis did not create usb0"
+    else
+        log "gadget: rndis UDC bind failed"
+    fi
+    echo "" > UDC 2>/dev/null
+    rm -f configs/c.1/rndis.usb0 2>/dev/null
+    rm -rf functions/rndis.usb0 2>/dev/null
+    return 1
+}

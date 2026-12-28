@@ -38,9 +38,19 @@ ok("panel explicit Tianma/CSOT, no default")
 
 assert "boot-ubuntu2604-desktop-" in script
 assert "rootfs-ubuntu2604-desktop-" in script
+assert "userdata-ubuntu2604-desktop-" in script
+assert "initramfs-ubuntu2604-desktop-" in script
+assert "boot_avb_signed=false" in script
+assert "-unsigned.img" in script
 assert "os_version=26.04" in script and "codename=resolute" in script
 assert "gnome_shell_version=" in script and "ubuntu_base_sha256=" in script
-ok("artifact names and manifest carry ubuntu2604/resolute/GNOME/base sha")
+ok("artifact names and manifest carry rootfs/userdata/initramfs/unsigned boot")
+
+assert 'USERDATA_LABEL="evergo-ubuntu"' in script
+assert "mke2fs -t ext4" in script and "img2simg" in script
+assert "none,ext_attr,resize_inode,dir_index,filetype,extent" in script
+assert "orphan_file" in script
+ok("userdata uses 4.14-compatible conservative ext4 features")
 
 # Jammy must not be a default/recommended path in the current script.
 for bad in ("jammy", "22.04", "ubuntu2204"):

@@ -84,13 +84,48 @@ ok "filter-log counts and redacts identifiers"
 # 5. artifact naming + sha256
 mkdir "$tmp/art"
 printf 'img' > "$tmp/art/rootfs-ubuntu2604-desktop-8gib-tianma.tar.gz"
-(cd "$tmp/art" && sha256sum rootfs-*.tar.gz > SHA256SUMS)
+printf 'simg' > "$tmp/art/userdata-ubuntu2604-desktop-8gib-tianma.simg"
+printf 'init' > "$tmp/art/initramfs-ubuntu2604-desktop-tianma.cpio.gz"
+printf 'boot' > "$tmp/art/boot-ubuntu2604-desktop-8gib-tianma-unsigned.img"
+(cd "$tmp/art" && sha256sum rootfs-*.tar.gz userdata-*.simg initramfs-*.cpio.gz boot-*-unsigned.img > SHA256SUMS)
 bash "$here/verify-artifacts.sh" "$tmp/art" >/dev/null
-ok "verify-artifacts accepts correctly named artifact"
+ok "verify-artifacts accepts rootfs/userdata/initramfs/unsigned-boot artifacts"
 printf 'img' > "$tmp/art/evergo-boot.img"
 if bash "$here/verify-artifacts.sh" "$tmp/art" >/dev/null 2>&1; then
   echo "FAIL: badly named artifact passed"; exit 1
 fi
 ok "verify-artifacts rejects unnamed-panel artifact"
+
+# 6. boot v2 packer: exact AOSP ID inputs, including empty v2 sections
+printf 'kernel-bytes' > "$tmp/kernel"
+printf 'ramdisk-bytes' > "$tmp/ramdisk"
+printf 'dtb-bytes' > "$tmp/dtb"
+python3 "$here/mkbootimg_v2.py" \
+  --kernel "$tmp/kernel" \
+  --ramdisk "$tmp/ramdisk" \
+  --dtb "$tmp/dtb" \
+  --cmdline "test=1" \
+  --output "$tmp/boot.img" >/dev/null
+python3 - "$tmp/boot.img" "$tmp/kernel" "$tmp/ramdisk" "$tmp/dtb" <<'PY'
+import hashlib, struct, sys
+img, kernel_path, ramdisk_path, dtb_path = sys.argv[1:]
+data = open(img, "rb").read()
+magic, kernel_size, _, ramdisk_size, _, second_size, _, tags_addr, page, version, _ = \
+    struct.unpack_from("<8s10I", data, 0)
+assert magic == b"ANDROID!" and version == 2 and page == 2048
+assert second_size == 0 and tags_addr == 0x47C80000
+kernel = open(kernel_path, "rb").read()
+ramdisk = open(ramdisk_path, "rb").read()
+dtb = open(dtb_path, "rb").read()
+assert kernel_size == len(kernel) and ramdisk_size == len(ramdisk)
+assert struct.unpack_from("<I", data, 1644)[0] == 1660
+assert struct.unpack_from("<I", data, 1648)[0] == len(dtb)
+h = hashlib.sha1()
+for section in (kernel, ramdisk, b"", b"", dtb):
+    h.update(section)
+    h.update(struct.pack("<I", len(section)))
+assert data[576:608] == h.digest() + b"\0" * 12
+PY
+ok "mkbootimg_v2 uses exact AOSP v2 ID inputs"
 
 echo "ALL SELFTESTS PASSED ($pass)"

@@ -14,6 +14,8 @@ UBUNTU_VERSION="${UBUNTU_VERSION:-26.04}"
 CODENAME="${CODENAME:-resolute}"
 EDITION="${EDITION:-desktop}"
 RAM_GIB="${RAM_GIB:-8}"
+ROOTFS_IMG_MB="${ROOTFS_IMG_MB:-8192}"
+USERDATA_LABEL="evergo-ubuntu"
 PANEL="${PANEL:-}"
 BASE_POINT="${BASE_POINT:-26.04.1}"
 BASE_URL="https://cdimage.ubuntu.com/ubuntu-base/releases/${UBUNTU_VERSION}/release"
@@ -33,7 +35,7 @@ case "$PANEL" in
   "k16a_42_02_0b_vdo,lcm") PANEL_NAME=csot ;;
   *) echo "error: PANEL must be explicitly k16a_36_02_0a_vdo,lcm (Tianma) or k16a_42_02_0b_vdo,lcm (CSOT)" >&2; exit 2 ;;
 esac
-for tool in curl sha256sum; do
+for tool in curl sha256sum mke2fs e2fsck resize2fs img2simg cpio readelf; do
   command -v "$tool" >/dev/null || { echo "error: missing $tool (install qemu-user-static etc.)" >&2; exit 3; }
 done
 HOST_ARCH="$(uname -m)"
@@ -91,16 +93,21 @@ apt-get update
 apt-get install -y  \
   ubuntu-desktop gdm3 gnome-shell pipewire wireplumber \
   locales language-pack-zh-hans fonts-noto-cjk ibus-libpinyin \
-  network-manager openssh-server sudo
+  network-manager openssh-server sudo busybox-static e2fsprogs
 systemctl enable gdm NetworkManager ssh || true
 locale-gen zh_CN.UTF-8 >/dev/null
 printf 'LANG=zh_CN.UTF-8\nLC_ALL=zh_CN.UTF-8\n' > /etc/default/locale
+cat > /etc/fstab <<'FSTAB'
+LABEL=evergo-ubuntu / ext4 noatime,errors=remount-ro 0 1
+FSTAB
 apt-get clean
 CHROOT
 # shellcheck disable=SC2016 # ${Version} is dpkg-query's format, not shell expansion.
 GNOME_VERSION="$(chroot rootfs dpkg-query -W -f='${Version}' gnome-shell 2>/dev/null || echo unknown)"
 
-BOOT_IMG="boot-ubuntu2604-desktop-${RAM_GIB}gib-${PANEL_NAME}.img"
+BOOT_IMG="boot-ubuntu2604-desktop-${RAM_GIB}gib-${PANEL_NAME}-unsigned.img"
+USERDATA_IMG="userdata-ubuntu2604-desktop-${RAM_GIB}gib-${PANEL_NAME}.simg"
+INITRAMFS_GZ="initramfs-ubuntu2604-desktop-${PANEL_NAME}.cpio.gz"
 ROOTFS_ARCHIVE="rootfs-ubuntu2604-desktop-${RAM_GIB}gib-${PANEL_NAME}.tar.gz"
 rm -f "$BUILD_ROOT/usr/bin/qemu-aarch64-static" "$BUILD_ROOT/etc/resolv.conf"
 # Never package mounted host pseudo-filesystems. Unmount before verification
@@ -110,11 +117,38 @@ trap - EXIT
 bash "$SCRIPT_DIR/verify-rootfs.sh" "$BUILD_ROOT"
 echo "== pack rootfs (non-flashable tar.gz) =="
 tar -C rootfs -czf "$ROOTFS_ARCHIVE" .
-# boot image comes from the kernel build (decoupled); reuse if provided.
-if [ -n "${BOOT_SRC:-}" ] && [ -f "$BOOT_SRC" ]; then
-  cp "$BOOT_SRC" "$BOOT_IMG"
+
+echo "== build Ubuntu userdata ext4 and Android sparse image =="
+USERDATA_RAW="$WORK/userdata.ext4"
+rm -f "$USERDATA_RAW" "$USERDATA_IMG"
+truncate -s "${ROOTFS_IMG_MB}M" "$USERDATA_RAW"
+# Use only features supported by the OEM 4.14 kernel. In particular, do not
+# inherit orphan_file/metadata_csum/64bit defaults from a newer e2fsprogs.
+mke2fs -t ext4 -F -L "$USERDATA_LABEL" -m 1 -q \
+  -O none,ext_attr,resize_inode,dir_index,filetype,extent,sparse_super,large_file,huge_file,dir_nlink,extra_isize,flex_bg \
+  -d "$BUILD_ROOT" "$USERDATA_RAW"
+E2FS_RC=0
+e2fsck -fp "$USERDATA_RAW" >/dev/null 2>&1 || E2FS_RC=$?
+[ "$E2FS_RC" -le 1 ] || { echo "error: e2fsck failed with $E2FS_RC" >&2; exit 4; }
+img2simg "$USERDATA_RAW" "$USERDATA_IMG"
+rm -f "$USERDATA_RAW"
+
+echo "== build Ubuntu initramfs =="
+bash "$SCRIPT_DIR/build-initramfs.sh" "$BUILD_ROOT" "$INITRAMFS_GZ" "$WORK"
+
+if [ -n "${KERNEL_IMG:-}" ] && [ -n "${DTB_IMG:-}" ] && [ -f "$KERNEL_IMG" ] && [ -f "$DTB_IMG" ]; then
+  echo "== pack unsigned candidate boot image =="
+  python3 "$SCRIPT_DIR/mkbootimg_v2.py" \
+    --kernel "$KERNEL_IMG" \
+    --ramdisk "$INITRAMFS_GZ" \
+    --dtb "$DTB_IMG" \
+    --cmdline "${BOOT_CMDLINE:-bootopt=64S3,32N2,64N2 androidboot.selinux=permissive buildvariant=user}" \
+    --name "" --pagesize 2048 \
+    --base 0x40000000 --kernel-offset 0x80000 --ramdisk-offset 0x11100000 \
+    --tags-offset 0x07c80000 --dtb-offset 0x07c80000 \
+    --os-version 0x18000182 --output "$BOOT_IMG"
 else
-  echo "note: BOOT_SRC not provided; boot image not generated here (kernel build is decoupled)" >&2
+  echo "note: KERNEL_IMG/DTB_IMG not provided; unsigned boot image not generated" >&2
 fi
 
 echo "== manifest =="
@@ -130,7 +164,10 @@ echo "== manifest =="
   echo "panel=$PANEL"
   echo "panel_name=$PANEL_NAME"
   echo "ram_gib=$RAM_GIB"
-  for f in "$BOOT_IMG" "$ROOTFS_ARCHIVE"; do
+  echo "rootfs_image_mb=$ROOTFS_IMG_MB"
+  echo "userdata_label=$USERDATA_LABEL"
+  echo "boot_avb_signed=false"
+  for f in "$BOOT_IMG" "$INITRAMFS_GZ" "$ROOTFS_ARCHIVE" "$USERDATA_IMG"; do
     [ -f "$f" ] && echo "artifact=$f sha256=$(sha256sum "$f" | cut -d' ' -f1) size=$(stat -c%s "$f")"
   done
 } | tee "manifest-ubuntu2604-desktop-${RAM_GIB}gib-${PANEL_NAME}.txt"

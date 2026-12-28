@@ -23,7 +23,10 @@ for cmd, name in [([sys.executable,"scripts/test-2604.py"],"test-2604"),
                   ([sys.executable,"scripts/test-progress-notify.py"],"test-progress-notify"),
                   ([sys.executable,"scripts/test-report-progress.py"],"test-report-progress"),
                   (["bash","scripts/run-selftests.sh"],"run-selftests"),
-                  (["bash","-n","scripts/build-ubuntu2604.sh"],"bash-syntax")]:
+                  (["bash","-n","scripts/build-ubuntu2604.sh"],"bash-syntax-build"),
+                  (["bash","-n","scripts/build-initramfs.sh"],"bash-syntax-initramfs"),
+                  (["bash","-n","config/initramfs-init.sh"],"bash-syntax-init"),
+                  (["bash","-n","config/gadget-setup.sh"],"bash-syntax-gadget")]:
     r = subprocess.run(cmd, capture_output=True, text=True)
     check(name, r.returncode == 0, (r.stdout + r.stderr).strip().splitlines()[-1] if (r.stdout+r.stderr).strip() else r.returncode)
 # manifest verify (skip MANIFEST itself and result json)

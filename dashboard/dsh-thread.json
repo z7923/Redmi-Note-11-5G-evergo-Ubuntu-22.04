@@ -4,7 +4,7 @@
   "label": "实时监控中",
   "task": "session-4c67f934-5d61-4c74-8f1b-b50d0b3c40b3 · ✨ 功能｜数值输入为 1 的处理",
   "current": "工具：pwsh：查找本地官方 boot.img/md1img.img 并核对哈希",
-  "updated_at": "2026-12-28T17:44:19+00:00",
+  "updated_at": "2026-12-28T17:44:58+00:00",
   "items": [
     "用户：已经root了",
     "工具：pwsh：确认设备 root 权限与 su 可用性",

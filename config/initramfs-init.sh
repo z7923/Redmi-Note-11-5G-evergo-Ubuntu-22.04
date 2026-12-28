@@ -28,6 +28,7 @@ delay() {
 
 log() {
     echo "[init] $*" >> /tmp/init.log 2>/dev/null
+    echo "[init] $*" > /dev/console 2>/dev/null
 }
 
 mount -t proc none /proc 2>/dev/null

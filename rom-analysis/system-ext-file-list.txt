@@ -1,0 +1,798 @@
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+
+Scanning the drive for archives:
+1 file, 631115776 bytes (602 MiB)
+
+Listing archive: D:\AndroidUbuntu26ReBuild\rom-analysis\extracted\system_ext_a.img
+
+--
+Path = D:\AndroidUbuntu26ReBuild\rom-analysis\extracted\system_ext_a.img
+Type = Ext
+WARNINGS:
+There are data after the end of archive
+Physical Size = 621068288
+Tail Size = 10047488
+Cluster Size = 4096
+Free Space = 1880064
+Modified = 2009-01-01 08:00:00
+Created = 2009-01-01 08:00:00
+Last Check Time = 2009-01-01 08:00:00
+Host OS = Linux
+Revision = 1
+inode Size = 256
+Code Page = UTF-8
+Label = system_ext
+Last Mounted = /system_ext
+ID = e29c196d9bb35db19905db07447506d8
+Characteristics = EXT_ATTR DIR_INDEX
+Incompatible Features = FILETYPE EXTENTS
+Readonly-compatible Features = SPARSE_SUPER LARGE_FILE HUGE_FILE GDT_CSUM DIR_NLINK EXTRA_ISIZE
+Written KiB = 1
+
+   Date      Time    Attr         Size   Compressed  Name
+------------------- ----- ------------ ------------  ------------------------
+2009-01-01 08:00:00 D....                            lost+found
+2009-01-01 08:00:00 D....                            apex
+2009-01-01 08:00:00 D....                            app
+2009-01-01 08:00:00 D....                            bin
+2009-01-01 08:00:00 D....                            cust
+2009-01-01 08:00:00 D....                            etc
+2009-01-01 08:00:00 D....                            framework
+2009-01-01 08:00:00 D....                            lib
+2009-01-01 08:00:00 D....                            lib64
+2009-01-01 08:00:00 D....                            priv-app
+2009-01-01 08:00:00 .....    114733056    114704384  apex\com.android.vndk.v30.apex
+2009-01-01 08:00:00 .....     41967616     41938944  apex\com.android.vndk.v31.apex
+2009-01-01 08:00:00 D....                            app\CatcherPatch
+2009-01-01 08:00:00 D....                            app\KSICibaEngine
+2009-01-01 08:00:00 D....                            app\MiuiContentCatcher
+2009-01-01 08:00:00 D....                            app\MiuiDaemon
+2009-01-01 08:00:00 D....                            app\MiuixEditor
+2009-01-01 08:00:00 D....                            app\ModemTestBox
+2009-01-01 08:00:00 D....                            app\TeeService
+2009-01-01 08:00:00 D....                            app\TranslationService
+2009-01-01 08:00:00 D....                            app\VsimCore
+2009-01-01 08:00:00 D....                            app\XMCloudEngine
+2009-01-01 08:00:00 D....                            app\com.miui.qr
+2009-01-01 08:00:00 D....                            app\miui
+2009-01-01 08:00:00 D....                            app\miuisystem
+2009-01-01 08:00:00 .....        16791        20480  app\CatcherPatch\CatcherPatch.apk
+2009-01-01 08:00:00 .....        45544        49152  app\KSICibaEngine\KSICibaEngine.apk
+2009-01-01 08:00:00 D....                            app\KSICibaEngine\oat
+2009-01-01 08:00:00 D....                            app\KSICibaEngine\oat\arm64
+2009-01-01 08:00:00 .....        17328        20480  app\KSICibaEngine\oat\arm64\KSICibaEngine.odex
+2009-01-01 08:00:00 .....          596         4096  app\KSICibaEngine\oat\arm64\KSICibaEngine.vdex
+2009-01-01 08:00:00 .....      3664407      3665920  app\MiuiContentCatcher\MiuiContentCatcher.apk
+2009-01-01 08:00:00 .....      2675122      2678784  app\MiuiDaemon\MiuiDaemon.apk
+2009-01-01 08:00:00 .....      2490321      2490368  app\MiuixEditor\MiuixEditor.apk
+2009-01-01 08:00:00 D....                            app\MiuixEditor\oat
+2009-01-01 08:00:00 D....                            app\MiuixEditor\oat\arm64
+2009-01-01 08:00:00 .....        33712        36864  app\MiuixEditor\oat\arm64\MiuixEditor.odex
+2009-01-01 08:00:00 .....        30556        32768  app\MiuixEditor\oat\arm64\MiuixEditor.vdex
+2009-01-01 08:00:00 .....      2531294      2531328  app\ModemTestBox\ModemTestBox.apk
+2009-01-01 08:00:00 D....                            app\ModemTestBox\oat
+2009-01-01 08:00:00 D....                            app\ModemTestBox\oat\arm64
+2009-01-01 08:00:00 .....        29616        32768  app\ModemTestBox\oat\arm64\ModemTestBox.odex
+2009-01-01 08:00:00 .....        30592        32768  app\ModemTestBox\oat\arm64\ModemTestBox.vdex
+2009-01-01 08:00:00 .....        82872        86016  app\TeeService\TeeService.apk
+2009-01-01 08:00:00 D....                            app\TeeService\lib
+2009-01-01 08:00:00 D....                            app\TeeService\lib\arm64
+2009-01-01 08:00:00 .....           37            0  app\TeeService\lib\arm64\libTeeServiceJni.so
+2009-01-01 08:00:00 .....        45551        49152  app\TranslationService\TranslationService.apk
+2009-01-01 08:00:00 D....                            app\TranslationService\oat
+2009-01-01 08:00:00 D....                            app\TranslationService\oat\arm64
+2009-01-01 08:00:00 .....        17328        20480  app\TranslationService\oat\arm64\TranslationService.odex
+2009-01-01 08:00:00 .....          980         4096  app\TranslationService\oat\arm64\TranslationService.vdex
+2009-01-01 08:00:00 .....      2612889      2613248  app\VsimCore\VsimCore.apk
+2009-01-01 08:00:00 D....                            app\VsimCore\oat
+2009-01-01 08:00:00 D....                            app\VsimCore\oat\arm64
+2009-01-01 08:00:00 .....        33712        36864  app\VsimCore\oat\arm64\VsimCore.odex
+2009-01-01 08:00:00 .....        32696        32768  app\VsimCore\oat\arm64\VsimCore.vdex
+2009-01-01 08:00:00 .....      1647917      1650688  app\XMCloudEngine\XMCloudEngine.apk
+2009-01-01 08:00:00 D....                            app\XMCloudEngine\oat
+2009-01-01 08:00:00 D....                            app\XMCloudEngine\oat\arm64
+2009-01-01 08:00:00 .....        21424        24576  app\XMCloudEngine\oat\arm64\XMCloudEngine.odex
+2009-01-01 08:00:00 .....         4116         8192  app\XMCloudEngine\oat\arm64\XMCloudEngine.vdex
+2009-01-01 08:00:00 .....      2125157      2125824  app\com.miui.qr\com.miui.qr.apk
+2009-01-01 08:00:00 D....                            app\com.miui.qr\oat
+2009-01-01 08:00:00 D....                            app\com.miui.qr\oat\arm64
+2009-01-01 08:00:00 .....        41904        45056  app\com.miui.qr\oat\arm64\com.miui.qr.odex
+2009-01-01 08:00:00 .....        60768        61440  app\com.miui.qr\oat\arm64\com.miui.qr.vdex
+2009-01-01 08:00:00 D....                            app\miui\lib
+2009-01-01 08:00:00 .....      4735471      4739072  app\miui\miui.apk
+2009-01-01 08:00:00 D....                            app\miui\oat
+2009-01-01 08:00:00 D....                            app\miui\lib\arm
+2009-01-01 08:00:00 D....                            app\miui\lib\arm64
+2009-01-01 08:00:00 .....           37            0  app\miui\lib\arm\libmiuidiffpatcher.so
+2009-01-01 08:00:00 .....           32            0  app\miui\lib\arm\libmiuinative.so
+2009-01-01 08:00:00 .....           39            0  app\miui\lib\arm64\libmiuidiffpatcher.so
+2009-01-01 08:00:00 .....           34            0  app\miui\lib\arm64\libmiuinative.so
+2009-01-01 08:00:00 D....                            app\miui\oat\arm
+2009-01-01 08:00:00 D....                            app\miui\oat\arm64
+2009-01-01 08:00:00 .....        29348        32768  app\miui\oat\arm\miui.odex
+2009-01-01 08:00:00 .....        32412        32768  app\miui\oat\arm\miui.vdex
+2009-01-01 08:00:00 .....        29616        32768  app\miui\oat\arm64\miui.odex
+2009-01-01 08:00:00 .....        32412        32768  app\miui\oat\arm64\miui.vdex
+2009-01-01 08:00:00 .....      1039420      1040384  app\miuisystem\miuisystem.apk
+2009-01-01 08:00:00 D....                            app\miuisystem\oat
+2009-01-01 08:00:00 D....                            app\miuisystem\oat\arm64
+2009-01-01 08:00:00 .....        21424        24576  app\miuisystem\oat\arm64\miuisystem.odex
+2009-01-01 08:00:00 .....         7972         8192  app\miuisystem\oat\arm64\miuisystem.vdex
+2009-01-01 08:00:00 .....        15916        16384  bin\aee
+2009-01-01 08:00:00 .....       219520       221184  bin\aee_aed
+2009-01-01 08:00:00 .....       277976       278528  bin\aee_aed64
+2009-01-01 08:00:00 .....       303048       303104  bin\aee_aed64_v2
+2009-01-01 08:00:00 .....        17836        20480  bin\aee_core_forwarder
+2009-01-01 08:00:00 .....        28408        28672  bin\aee_core_forwarder_v2
+2009-01-01 08:00:00 .....        78244        81920  bin\aee_dumpstate
+2009-01-01 08:00:00 .....       107888       110592  bin\aee_dumpstate_v2
+2009-01-01 08:00:00 .....        23656        24576  bin\aee_v2
+2009-01-01 08:00:00 .....         9500        12288  bin\aeedb
+2009-01-01 08:00:00 .....        15320        16384  bin\aeedb_v2
+2009-01-01 08:00:00 .....          167         4096  bin\copy_bugreport_file.sh
+2009-01-01 08:00:00 .....       365952       368640  bin\emdlogger
+2009-01-01 08:00:00 .....        39376        40960  bin\fdpp
+2009-01-01 08:00:00 .....           65         4096  bin\init.rootpub.sh
+2009-01-01 08:00:00 .....           67         4096  bin\init.rotatekey.sh
+2009-01-01 08:00:00 .....       143080       143360  bin\mdlogger
+2009-01-01 08:00:00 .....         3730         4096  bin\native_mem_monitor.sh
+2009-01-01 08:00:00 .....        45984        49152  bin\qadaemon
+2009-01-01 08:00:00 .....         5640         8192  bin\rtt
+2009-01-01 08:00:00 .....        11120        12288  bin\rtt_v2
+2009-01-01 08:00:00 .....       995360       999424  bin\trace
+2009-01-01 08:00:00 D....                            cust\cn
+2009-01-01 08:00:00 D....                            cust\cn_chinamobile
+2009-01-01 08:00:00 D....                            cust\cn_chinamobile-cta
+2009-01-01 08:00:00 D....                            cust\cn_chinatelecom
+2009-01-01 08:00:00 D....                            cust\cn_chinaunicom
+2009-01-01 08:00:00 D....                            cust\cn_cta
+2009-01-01 08:00:00 .....          266         4096  cust\cn\cust.prop
+2009-01-01 08:00:00 .....          248         4096  cust\cn_chinamobile\cust.prop
+2009-01-01 08:00:00 .....          242         4096  cust\cn_chinamobile-cta\cust.prop
+2009-01-01 08:00:00 .....          311         4096  cust\cn_chinatelecom\cust.prop
+2009-01-01 08:00:00 .....          283         4096  cust\cn_chinaunicom\cust.prop
+2009-01-01 08:00:00 .....          141         4096  cust\cn_cta\cust.prop
+2009-01-01 08:00:00 .....        55575        57344  etc\NOTICE_GPL.html.gz
+2009-01-01 08:00:00 .....         2090         4096  etc\a2dp_audio_policy_configuration.xml
+2009-01-01 08:00:00 .....          904         4096  etc\a2dp_in_audio_policy_configuration.xml
+2009-01-01 08:00:00 .....           48         4096  etc\aee-commit
+2009-01-01 08:00:00 .....           28         4096  etc\aee-config
+2009-01-01 08:00:00 .....        12325        16384  etc\audio_policy_configuration.xml
+2009-01-01 08:00:00 .....        12419        16384  etc\audio_policy_configuration_bluetooth_legacy_hal.xml
+2009-01-01 08:00:00 .....         1306         4096  etc\audio_policy_configuration_stub.xml
+2009-01-01 08:00:00 .....          990         4096  etc\audio_policy_engine_configuration.xml
+2009-01-01 08:00:00 .....         5400         8192  etc\audio_policy_engine_default_stream_volumes.xml
+2009-01-01 08:00:00 .....         4672         8192  etc\audio_policy_engine_product_strategies.xml
+2009-01-01 08:00:00 .....        10355        12288  etc\audio_policy_engine_stream_volumes.xml
+2009-01-01 08:00:00 .....        13561        16384  etc\audio_policy_volumes.xml
+2009-01-01 08:00:00 .....         2099         4096  etc\bluetooth_audio_policy_configuration.xml
+2009-01-01 08:00:00 .....         2065         4096  etc\build.prop
+2009-01-01 08:00:00 .....        10112        12288  etc\camerabooster.json
+2009-01-01 08:00:00 .....         2428         4096  etc\camerascene.json
+2009-01-01 08:00:00 D....                            etc\compatconfig
+2009-01-01 08:00:00 .....          810         4096  etc\cust_prop_white_keys_list
+2009-01-01 08:00:00 .....         1331         4096  etc\custom.conf
+2009-01-01 08:00:00 .....         5133         8192  etc\default_volume_tables.xml
+2009-01-01 08:00:00 D....                            etc\forcedarkconfig
+2009-01-01 08:00:00 .....            0            0  etc\fs_config_dirs
+2009-01-01 08:00:00 .....            0            0  etc\fs_config_files
+2009-01-01 08:00:00 .....            0            0  etc\group
+2009-01-01 08:00:00 .....          685         4096  etc\hearing_aid_audio_policy_configuration.xml
+2009-01-01 08:00:00 D....                            etc\init
+2009-01-01 08:00:00 D....                            etc\input
+2009-01-01 08:00:00 .....         3396         4096  etc\miui_dynamic_log_configs.xml
+2009-01-01 08:00:00 .....          852         4096  etc\mtklog-config.prop
+2009-01-01 08:00:00 .....          191         4096  etc\nr-city.xml
+2009-01-01 08:00:00 D....                            etc\overscrolleroptimization
+2009-01-01 08:00:00 .....            0            0  etc\passwd
+2009-01-01 08:00:00 D....                            etc\permissions
+2009-01-01 08:00:00 .....         2105         4096  etc\r_submix_audio_policy_configuration.xml
+2009-01-01 08:00:00 D....                            etc\selinux
+2009-01-01 08:00:00 D....                            etc\sysconfig
+2009-01-01 08:00:00 .....         2291         4096  etc\task_profiles_cameraopt.json
+2009-01-01 08:00:00 .....         2237         4096  etc\usb_audio_policy_configuration.xml
+2009-01-01 08:00:00 D....                            etc\vintf
+2009-01-01 08:00:00 .....          440         4096  etc\compatconfig\settings-platform-compat-config.xml
+2009-01-01 08:00:00 .....           32         4096  etc\forcedarkconfig\ForceDarkAppConfigVersion.json
+2009-01-01 08:00:00 .....        15646        16384  etc\forcedarkconfig\ForceDarkAppSettings.json
+2009-01-01 08:00:00 .....           67         4096  etc\forcedarkconfig\OWNERS
+2009-01-01 08:00:00 .....           65         4096  etc\forcedarkconfig\air.tv.douyu.android.json
+2009-01-01 08:00:00 .....          144         4096  etc\forcedarkconfig\android.json
+2009-01-01 08:00:00 .....         7093         8192  etc\forcedarkconfig\cmb.pb.json
+2009-01-01 08:00:00 .....        11895        12288  etc\forcedarkconfig\cn.TuHu.android.json
+2009-01-01 08:00:00 .....         8667        12288  etc\forcedarkconfig\cn.etouch.ecalendar.json
+2009-01-01 08:00:00 .....           63         4096  etc\forcedarkconfig\cn.wps.moffice_eng.json
+2009-01-01 08:00:00 .....           67         4096  etc\forcedarkconfig\cn.xiaochuankeji.tieba.json
+2009-01-01 08:00:00 .....         6263         8192  etc\forcedarkconfig\cn.xuexi.android.json
+2009-01-01 08:00:00 .....           57         4096  etc\forcedarkconfig\com.UCMobile.json
+2009-01-01 08:00:00 .....           70         4096  etc\forcedarkconfig\com.alibaba.android.rimet.json
+2009-01-01 08:00:00 .....         4358         8192  etc\forcedarkconfig\com.alibaba.wireless.json
+2009-01-01 08:00:00 .....           64         4096  etc\forcedarkconfig\com.android.vending.json
+2009-01-01 08:00:00 .....        74710        77824  etc\forcedarkconfig\com.anjuke.android.app.json
+2009-01-01 08:00:00 .....           65         4096  etc\forcedarkconfig\com.autonavi.minimap.json
+2009-01-01 08:00:00 .....         2146         4096  etc\forcedarkconfig\com.baidu.homework.json
+2009-01-01 08:00:00 .....           62         4096  etc\forcedarkconfig\com.baidu.netdisk.json
+2009-01-01 08:00:00 .....           64         4096  etc\forcedarkconfig\com.baidu.searchbox.json
+2009-01-01 08:00:00 .....           60         4096  etc\forcedarkconfig\com.baidu.tieba.json
+2009-01-01 08:00:00 .....         8841        12288  etc\forcedarkconfig\com.bankcomm.Bankcomm.json
+2009-01-01 08:00:00 .....        16004        16384  etc\forcedarkconfig\com.bankcomm.maidanba.json
+2009-01-01 08:00:00 .....         2540         4096  etc\forcedarkconfig\com.cainiao.wireless.json
+2009-01-01 08:00:00 .....         1474         4096  etc\forcedarkconfig\com.campmobile.snowcamera.json
+2009-01-01 08:00:00 .....         1278         4096  etc\forcedarkconfig\com.chaoxing.mobile.json
+2009-01-01 08:00:00 .....         7843         8192  etc\forcedarkconfig\com.chinamworld.bocmbci.json
+2009-01-01 08:00:00 .....         1511         4096  etc\forcedarkconfig\com.chinamworld.main.json
+2009-01-01 08:00:00 .....         3128         4096  etc\forcedarkconfig\com.citiccard.mobilebank.json
+2009-01-01 08:00:00 .....         6493         8192  etc\forcedarkconfig\com.cleanmaster.mguard_cn.json
+2009-01-01 08:00:00 .....         9338        12288  etc\forcedarkconfig\com.cmbchina.ccd.pluto.cmbActivity.json
+2009-01-01 08:00:00 .....         1572         4096  etc\forcedarkconfig\com.ct.client.json
+2009-01-01 08:00:00 .....        32375        32768  etc\forcedarkconfig\com.cubic.autohome.json
+2009-01-01 08:00:00 .....          230         4096  etc\forcedarkconfig\com.dianping.v1.json
+2009-01-01 08:00:00 .....        47284        49152  etc\forcedarkconfig\com.didapinche.booking.json
+2009-01-01 08:00:00 .....          833         4096  etc\forcedarkconfig\com.fenbi.android.solar.json
+2009-01-01 08:00:00 .....         1812         4096  etc\forcedarkconfig\com.glodon.drawingexplorer.json
+2009-01-01 08:00:00 .....         7031         8192  etc\forcedarkconfig\com.gorgeous.lite.json
+2009-01-01 08:00:00 .....         5403         8192  etc\forcedarkconfig\com.gotokeep.keep.json
+2009-01-01 08:00:00 .....         9959        12288  etc\forcedarkconfig\com.handsgo.jiakao.android.json
+2009-01-01 08:00:00 .....         9115        12288  etc\forcedarkconfig\com.homelink.android.json
+2009-01-01 08:00:00 .....         4100         8192  etc\forcedarkconfig\com.hpbr.bosszhipin.json
+2009-01-01 08:00:00 .....           70         4096  etc\forcedarkconfig\com.hunantv.imgo.activity.json
+2009-01-01 08:00:00 .....         6973         8192  etc\forcedarkconfig\com.icbc.json
+2009-01-01 08:00:00 .....         9136        12288  etc\forcedarkconfig\com.immomo.momo.json
+2009-01-01 08:00:00 .....         9649        12288  etc\forcedarkconfig\com.jd.jdlite.json
+2009-01-01 08:00:00 .....        14208        16384  etc\forcedarkconfig\com.jd.pingou.json
+2009-01-01 08:00:00 .....         4596         8192  etc\forcedarkconfig\com.jifen.qukan.json
+2009-01-01 08:00:00 .....           66         4096  etc\forcedarkconfig\com.jingdong.app.mall.json
+2009-01-01 08:00:00 .....        16349        16384  etc\forcedarkconfig\com.jingyao.easybike.json
+2009-01-01 08:00:00 .....         3155         4096  etc\forcedarkconfig\com.jiongji.andriod.card.json
+2009-01-01 08:00:00 .....         2314         4096  etc\forcedarkconfig\com.job.android.json
+2009-01-01 08:00:00 .....         4974         8192  etc\forcedarkconfig\com.jsmcc.json
+2009-01-01 08:00:00 .....          770         4096  etc\forcedarkconfig\com.jzzs.ParentsHelper.json
+2009-01-01 08:00:00 .....         3537         4096  etc\forcedarkconfig\com.kuaiduizuoye.scan.json
+2009-01-01 08:00:00 .....           62         4096  etc\forcedarkconfig\com.kugou.android.json
+2009-01-01 08:00:00 .....         4672         8192  etc\forcedarkconfig\com.le123.ysdq.json
+2009-01-01 08:00:00 .....         5303         8192  etc\forcedarkconfig\com.lechuan.mdwz.json
+2009-01-01 08:00:00 .....         7376         8192  etc\forcedarkconfig\com.lemon.faceu.json
+2009-01-01 08:00:00 .....        49497        53248  etc\forcedarkconfig\com.lianjia.beike.json
+2009-01-01 08:00:00 .....         6781         8192  etc\forcedarkconfig\com.lingan.seeyou.json
+2009-01-01 08:00:00 .....         9026        12288  etc\forcedarkconfig\com.meitu.meiyancamera.json
+2009-01-01 08:00:00 .....          212         4096  etc\forcedarkconfig\com.microsoft.office.word.json
+2009-01-01 08:00:00 .....           63         4096  etc\forcedarkconfig\com.moji.mjweather.json
+2009-01-01 08:00:00 .....        16952        20480  etc\forcedarkconfig\com.mt.mtxx.mtxx.json
+2009-01-01 08:00:00 .....           70         4096  etc\forcedarkconfig\com.mxtech.videoplayer.ad.json
+2009-01-01 08:00:00 .....           67         4096  etc\forcedarkconfig\com.netease.cloudmusic.json
+2009-01-01 08:00:00 .....         7566         8192  etc\forcedarkconfig\com.p1.mobile.putong.json
+2009-01-01 08:00:00 .....         1473         4096  etc\forcedarkconfig\com.pingan.carowner.json
+2009-01-01 08:00:00 .....         4002         4096  etc\forcedarkconfig\com.pingan.lifeinsurance.json
+2009-01-01 08:00:00 .....           59         4096  etc\forcedarkconfig\com.qiyi.video.json
+2009-01-01 08:00:00 .....          794         4096  etc\forcedarkconfig\com.qiyi.video.lite.json
+2009-01-01 08:00:00 .....           62         4096  etc\forcedarkconfig\com.quark.browser.json
+2009-01-01 08:00:00 .....        34428        36864  etc\forcedarkconfig\com.sankuai.meituan.json
+2009-01-01 08:00:00 .....         9887        12288  etc\forcedarkconfig\com.sankuai.meituan.takeoutnew.json
+2009-01-01 08:00:00 .....         1410         4096  etc\forcedarkconfig\com.sgcc.wsgw.cn.json
+2009-01-01 08:00:00 .....        33093        36864  etc\forcedarkconfig\com.sina.weibo.json
+2009-01-01 08:00:00 .....         1983         4096  etc\forcedarkconfig\com.snda.wifilocating.json
+2009-01-01 08:00:00 .....        15864        16384  etc\forcedarkconfig\com.ss.android.article.lite.json
+2009-01-01 08:00:00 .....        44398        45056  etc\forcedarkconfig\com.ss.android.article.news.json
+2009-01-01 08:00:00 .....        24191        24576  etc\forcedarkconfig\com.ss.android.article.video.json
+2009-01-01 08:00:00 .....        12108        12288  etc\forcedarkconfig\com.ss.android.auto.json
+2009-01-01 08:00:00 .....        11147        12288  etc\forcedarkconfig\com.ss.android.ugc.live.json
+2009-01-01 08:00:00 .....        15104        16384  etc\forcedarkconfig\com.suning.mobile.ebuy.json
+2009-01-01 08:00:00 .....         3485         4096  etc\forcedarkconfig\com.sup.android.superb.json
+2009-01-01 08:00:00 .....        12664        16384  etc\forcedarkconfig\com.taobao.etao.json
+2009-01-01 08:00:00 .....         4670         8192  etc\forcedarkconfig\com.taobao.live.json
+2009-01-01 08:00:00 .....        59994        61440  etc\forcedarkconfig\com.taobao.taobao.json
+2009-01-01 08:00:00 .....          205         4096  etc\forcedarkconfig\com.taou.maimai.json
+2009-01-01 08:00:00 .....           70         4096  etc\forcedarkconfig\com.tencent.androidqqmail.json
+2009-01-01 08:00:00 .....         6092         8192  etc\forcedarkconfig\com.tencent.gamehelper.smoba.json
+2009-01-01 08:00:00 .....        33563        36864  etc\forcedarkconfig\com.tencent.karaoke.json
+2009-01-01 08:00:00 .....           59         4096  etc\forcedarkconfig\com.tencent.mm.json
+2009-01-01 08:00:00 .....           65         4096  etc\forcedarkconfig\com.tencent.mobileqq.json
+2009-01-01 08:00:00 .....           60         4096  etc\forcedarkconfig\com.tencent.mtt.json
+2009-01-01 08:00:00 .....           63         4096  etc\forcedarkconfig\com.tencent.qqlive.json
+2009-01-01 08:00:00 .....           64         4096  etc\forcedarkconfig\com.tencent.qqmusic.json
+2009-01-01 08:00:00 .....         1960         4096  etc\forcedarkconfig\com.tencent.qqpim.json
+2009-01-01 08:00:00 .....         3530         4096  etc\forcedarkconfig\com.tencent.qqpimsecure.json
+2009-01-01 08:00:00 .....         3992         4096  etc\forcedarkconfig\com.tencent.qt.qtl.json
+2009-01-01 08:00:00 .....         1293         4096  etc\forcedarkconfig\com.tencent.token.json
+2009-01-01 08:00:00 .....          248         4096  etc\forcedarkconfig\com.tencent.weishi.json
+2009-01-01 08:00:00 .....         8842        12288  etc\forcedarkconfig\com.tencent.wemeet.app.json
+2009-01-01 08:00:00 .....           63         4096  etc\forcedarkconfig\com.tencent.wework.json
+2009-01-01 08:00:00 .....          261         4096  etc\forcedarkconfig\com.tencent.zebra.json
+2009-01-01 08:00:00 .....         5552         8192  etc\forcedarkconfig\com.tianyancha.skyeye.json
+2009-01-01 08:00:00 .....          859         4096  etc\forcedarkconfig\com.tmri.app.main.json
+2009-01-01 08:00:00 .....           57         4096  etc\forcedarkconfig\com.unionpay.json
+2009-01-01 08:00:00 .....        31874        32768  etc\forcedarkconfig\com.wuba.json
+2009-01-01 08:00:00 .....        16094        16384  etc\forcedarkconfig\com.wuba.zhuanzhuan.json
+2009-01-01 08:00:00 .....          202         4096  etc\forcedarkconfig\com.wudaokou.hippo.json
+2009-01-01 08:00:00 .....           79         4096  etc\forcedarkconfig\com.xiaomi.market.json
+2009-01-01 08:00:00 .....          402         4096  etc\forcedarkconfig\com.xiaomi.vipaccount.json
+2009-01-01 08:00:00 .....           59         4096  etc\forcedarkconfig\com.xingin.xhs.json
+2009-01-01 08:00:00 .....         8237        12288  etc\forcedarkconfig\com.xt.retouch.json
+2009-01-01 08:00:00 .....         2434         4096  etc\forcedarkconfig\com.xuexiaoyi.xxy.json
+2009-01-01 08:00:00 .....           66         4096  etc\forcedarkconfig\com.xunmeng.pinduoduo.json
+2009-01-01 08:00:00 .....         3131         4096  etc\forcedarkconfig\com.ygkj.chelaile.standard.json
+2009-01-01 08:00:00 .....         9564        12288  etc\forcedarkconfig\com.yipiao.json
+2009-01-01 08:00:00 .....        15510        16384  etc\forcedarkconfig\com.zhaopin.social.json
+2009-01-01 08:00:00 .....           62         4096  etc\forcedarkconfig\com.zhihu.android.json
+2009-01-01 08:00:00 .....         4131         8192  etc\forcedarkconfig\com.zhongduomei.rrmj.society.json
+2009-01-01 08:00:00 .....         7463         8192  etc\forcedarkconfig\me.ele.json
+2009-01-01 08:00:00 .....         2950         4096  etc\forcedarkconfig\tv.pps.mobile.json
+2009-01-01 08:00:00 .....          655         4096  etc\init\aee_aed.rc
+2009-01-01 08:00:00 .....          157         4096  etc\init\aee_aed64.rc
+2009-01-01 08:00:00 .....          694         4096  etc\init\aee_aed64_v2.rc
+2009-01-01 08:00:00 .....          497         4096  etc\init\emdlogger.rc
+2009-01-01 08:00:00 D....                            etc\init\hw
+2009-01-01 08:00:00 .....         4395         8192  etc\init\init.miui.cameraopt.rc
+2009-01-01 08:00:00 .....          866         4096  etc\init\init.miui.cust.rc
+2009-01-01 08:00:00 .....        11333        12288  etc\init\init.miui.ext.rc
+2009-01-01 08:00:00 .....         1311         4096  etc\init\init.nativedebug.rc
+2009-01-01 08:00:00 .....          103         4096  etc\init\init.qadaemon.rc
+2009-01-01 08:00:00 .....          261         4096  etc\init\init.resleak.rc
+2009-01-01 08:00:00 .....          274         4096  etc\init\mdlogger.rc
+2009-01-01 08:00:00 .....         4094         4096  etc\init\hw\init.aee.rc
+2009-01-01 08:00:00 .....          192         4096  etc\init\hw\init.usb.rc
+2009-01-01 08:00:00 .....        13432        16384  etc\init\hw\meta_init.system.rc
+2009-01-01 08:00:00 .....         9677        12288  etc\init\hw\vendor_init_as_system.rc
+2009-01-01 08:00:00 .....          883         4096  etc\input\MIUIInput.kl
+2009-01-01 08:00:00 .....           63         4096  etc\input\OWNERS
+2009-01-01 08:00:00 .....          572         4096  etc\input\stylus_page_key_bw_config.json
+2009-01-01 08:00:00 .....        19437        20480  etc\input\stylus_palm_reject_config.json
+2009-01-01 08:00:00 .....           64         4096  etc\overscrolleroptimization\OWNERS
+2009-01-01 08:00:00 .....          941         4096  etc\overscrolleroptimization\config.json
+2009-01-01 08:00:00 .....          869         4096  etc\permissions\com.android.carrierconfig.xml
+2009-01-01 08:00:00 .....         1283         4096  etc\permissions\com.android.emergency.xml
+2009-01-01 08:00:00 .....          998         4096  etc\permissions\com.android.provision.xml
+2009-01-01 08:00:00 .....         4006         4096  etc\permissions\com.android.settings.xml
+2009-01-01 08:00:00 .....          242         4096  etc\permissions\com.android.settingslib.search.xml
+2009-01-01 08:00:00 .....         1265         4096  etc\permissions\com.android.storagemanager.xml
+2009-01-01 08:00:00 .....         5370         8192  etc\permissions\com.android.systemui.xml
+2009-01-01 08:00:00 .....          247         4096  etc\permissions\com.xiaomi.NetworkBoost.xml
+2009-01-01 08:00:00 .....         2574         4096  etc\permissions\platform-miui.xml
+2009-01-01 08:00:00 .....          199         4096  etc\permissions\privapp-permissions-com.xiaomi.polaris.xml
+2009-01-01 08:00:00 .....         4791         8192  etc\permissions\privapp-permissions-google-system-ext.xml
+2009-01-01 08:00:00 .....         7361         8192  etc\permissions\privapp-permissions-miui-system-ext.xml
+2009-01-01 08:00:00 .....         4908         8192  etc\permissions\system-ext-permissions-mediatek.xml
+2009-01-01 08:00:00 .....            0            0  etc\selinux\bug_map
+2009-01-01 08:00:00 D....                            etc\selinux\mapping
+2009-01-01 08:00:00 .....        10474        12288  etc\selinux\system_ext_file_contexts
+2009-01-01 08:00:00 .....            0            0  etc\selinux\system_ext_hwservice_contexts
+2009-01-01 08:00:00 .....          101         4096  etc\selinux\system_ext_mac_permissions.xml
+2009-01-01 08:00:00 .....        26381        28672  etc\selinux\system_ext_property_contexts
+2009-01-01 08:00:00 .....         2985         4096  etc\selinux\system_ext_seapp_contexts
+2009-01-01 08:00:00 .....       479771       483328  etc\selinux\system_ext_sepolicy.cil
+2009-01-01 08:00:00 .....           65         4096  etc\selinux\system_ext_sepolicy_and_mapping.sha256
+2009-01-01 08:00:00 .....        14713        16384  etc\selinux\system_ext_service_contexts
+2009-01-01 08:00:00 .....            0            0  etc\selinux\mapping\28.0.compat.cil
+2009-01-01 08:00:00 .....            0            0  etc\selinux\mapping\29.0.compat.cil
+2009-01-01 08:00:00 .....        14347        16384  etc\selinux\mapping\30.0.cil
+2009-01-01 08:00:00 .....          302         4096  etc\selinux\mapping\30.0.compat.cil
+2009-01-01 08:00:00 .....         6564         8192  etc\selinux\mapping\31.0.cil
+2009-01-01 08:00:00 .....           58         4096  etc\selinux\mapping\31.0.compat.cil
+2009-01-01 08:00:00 .....            0            0  etc\selinux\mapping\32.0.compat.cil
+2009-01-01 08:00:00 .....        30764        32768  etc\selinux\mapping\33.0.cil
+2009-01-01 08:00:00 .....         1515         4096  etc\sysconfig\miui_whitelist.xml
+2009-01-01 08:00:00 .....          308         4096  etc\sysconfig\power-save-conf.xml
+2009-01-01 08:00:00 .....          309         4096  etc\vintf\manifest.xml
+2009-01-01 08:00:00 .....       125010       126976  framework\MiuiSettingsSearchLib.jar
+2009-01-01 08:00:00 .....        58861        61440  framework\camerax-vendor-extensions.jar
+2009-01-01 08:00:00 .....        37846        40960  framework\com.xiaomi.NetworkBoost.jar
+2009-01-01 08:00:00 D....                            framework\framework-ext-res
+2009-01-01 08:00:00 .....         1289         4096  framework\global-cleaner-empty.jar
+2009-01-01 08:00:00 .....       193765       196608  framework\gson.jar
+2009-01-01 08:00:00 .....        67250        69632  framework\mirilhook.jar
+2009-01-01 08:00:00 .....        21878        24576  framework\miui-appcompat.appcontinuity.jar
+2009-01-01 08:00:00 .....        26490        28672  framework\miui-appcompat.jar
+2009-01-01 08:00:00 .....        71517        73728  framework\miui-cameraopt.jar
+2009-01-01 08:00:00 .....        48190        49152  framework\miui-connectivity-service.jar
+2009-01-01 08:00:00 .....        16278        16384  framework\miui-framework-pointer-pad.jar
+2009-01-01 08:00:00 .....      5182313      5185536  framework\miui-framework.jar
+2009-01-01 08:00:00 .....       275306       278528  framework\miui-services-pointer-pad.jar
+2009-01-01 08:00:00 .....      6988679      6991872  framework\miui-services.jar
+2009-01-01 08:00:00 .....       606249       610304  framework\miui-telephony-common.jar
+2009-01-01 08:00:00 .....       790130       790528  framework\miui-wifi-service.jar
+2009-01-01 08:00:00 .....       110382       110592  framework\miui.car.server.jar
+2009-01-01 08:00:00 .....        15198        16384  framework\miui.services.jar
+2009-01-01 08:00:00 D....                            framework\oat
+2009-01-01 08:00:00 .....        11437        12288  framework\security-device-credential-sdk.jar
+2009-01-01 08:00:00 .....          869         4096  framework\version-seperation.jar
+2009-01-01 08:00:00 .....       154026       155648  framework\xiaomi-modem-common.jar
+2009-01-01 08:00:00 .....      4846148      4849664  framework\framework-ext-res\framework-ext-res.apk
+2009-01-01 08:00:00 D....                            framework\oat\arm
+2009-01-01 08:00:00 D....                            framework\oat\arm64
+2009-01-01 08:00:00 .....        17060        20480  framework\oat\arm\MiuiSettingsSearchLib.odex
+2009-01-01 08:00:00 .....         1972         4096  framework\oat\arm\MiuiSettingsSearchLib.vdex
+2009-01-01 08:00:00 .....        17060        20480  framework\oat\arm\camerax-vendor-extensions.odex
+2009-01-01 08:00:00 .....         1088         4096  framework\oat\arm\camerax-vendor-extensions.vdex
+2009-01-01 08:00:00 .....        17056        20480  framework\oat\arm\global-cleaner-empty.odex
+2009-01-01 08:00:00 .....           92         4096  framework\oat\arm\global-cleaner-empty.vdex
+2009-01-01 08:00:00 .....       306136       307200  framework\oat\arm\gson.odex
+2009-01-01 08:00:00 .....         4640         8192  framework\oat\arm\gson.vdex
+2009-01-01 08:00:00 .....        17056        20480  framework\oat\arm\mirilhook.odex
+2009-01-01 08:00:00 .....          444         4096  framework\oat\arm\mirilhook.vdex
+2009-01-01 08:00:00 .....        17056        20480  framework\oat\arm\miui-appcompat.appcontinuity.odex
+2009-01-01 08:00:00 .....          268         4096  framework\oat\arm\miui-appcompat.appcontinuity.vdex
+2009-01-01 08:00:00 .....        17060        20480  framework\oat\arm\miui-appcompat.odex
+2009-01-01 08:00:00 .....          552         4096  framework\oat\arm\miui-appcompat.vdex
+2009-01-01 08:00:00 .....        17060        20480  framework\oat\arm\miui-cameraopt.odex
+2009-01-01 08:00:00 .....          752         4096  framework\oat\arm\miui-cameraopt.vdex
+2009-01-01 08:00:00 .....        17056        20480  framework\oat\arm\miui-connectivity-service.odex
+2009-01-01 08:00:00 .....          404         4096  framework\oat\arm\miui-connectivity-service.vdex
+2009-01-01 08:00:00 .....        17056        20480  framework\oat\arm\miui-framework-pointer-pad.odex
+2009-01-01 08:00:00 .....          348         4096  framework\oat\arm\miui-framework-pointer-pad.vdex
+2009-01-01 08:00:00 .....        21156        24576  framework\oat\arm\miui-services-pointer-pad.odex
+2009-01-01 08:00:00 .....         4356         8192  framework\oat\arm\miui-services-pointer-pad.vdex
+2009-01-01 08:00:00 .....        21156        24576  framework\oat\arm\miui-wifi-service.odex
+2009-01-01 08:00:00 .....         8068         8192  framework\oat\arm\miui-wifi-service.vdex
+2009-01-01 08:00:00 .....        17060        20480  framework\oat\arm\miui.car.server.odex
+2009-01-01 08:00:00 .....         1104         4096  framework\oat\arm\miui.car.server.vdex
+2009-01-01 08:00:00 .....        17056        20480  framework\oat\arm\security-device-credential-sdk.odex
+2009-01-01 08:00:00 .....          300         4096  framework\oat\arm\security-device-credential-sdk.vdex
+2009-01-01 08:00:00 .....        17056        20480  framework\oat\arm\version-seperation.odex
+2009-01-01 08:00:00 .....           92         4096  framework\oat\arm\version-seperation.vdex
+2009-01-01 08:00:00 .....        17056        20480  framework\oat\arm\xiaomi-modem-common.odex
+2009-01-01 08:00:00 .....          368         4096  framework\oat\arm\xiaomi-modem-common.vdex
+2009-01-01 08:00:00 .....        17328        20480  framework\oat\arm64\MiuiSettingsSearchLib.odex
+2009-01-01 08:00:00 .....         1972         4096  framework\oat\arm64\MiuiSettingsSearchLib.vdex
+2009-01-01 08:00:00 .....        17328        20480  framework\oat\arm64\camerax-vendor-extensions.odex
+2009-01-01 08:00:00 .....         1088         4096  framework\oat\arm64\camerax-vendor-extensions.vdex
+2009-01-01 08:00:00 .....        17328        20480  framework\oat\arm64\global-cleaner-empty.odex
+2009-01-01 08:00:00 .....           92         4096  framework\oat\arm64\global-cleaner-empty.vdex
+2009-01-01 08:00:00 .....       360648       360448  framework\oat\arm64\gson.odex
+2009-01-01 08:00:00 .....         4640         8192  framework\oat\arm64\gson.vdex
+2009-01-01 08:00:00 .....        17328        20480  framework\oat\arm64\mirilhook.odex
+2009-01-01 08:00:00 .....          444         4096  framework\oat\arm64\mirilhook.vdex
+2009-01-01 08:00:00 .....        17328        20480  framework\oat\arm64\miui-appcompat.appcontinuity.odex
+2009-01-01 08:00:00 .....          268         4096  framework\oat\arm64\miui-appcompat.appcontinuity.vdex
+2009-01-01 08:00:00 .....        17328        20480  framework\oat\arm64\miui-appcompat.odex
+2009-01-01 08:00:00 .....          552         4096  framework\oat\arm64\miui-appcompat.vdex
+2009-01-01 08:00:00 .....        17328        20480  framework\oat\arm64\miui-cameraopt.odex
+2009-01-01 08:00:00 .....          752         4096  framework\oat\arm64\miui-cameraopt.vdex
+2009-01-01 08:00:00 .....        17328        20480  framework\oat\arm64\miui-connectivity-service.odex
+2009-01-01 08:00:00 .....          404         4096  framework\oat\arm64\miui-connectivity-service.vdex
+2009-01-01 08:00:00 .....        17328        20480  framework\oat\arm64\miui-framework-pointer-pad.odex
+2009-01-01 08:00:00 .....          348         4096  framework\oat\arm64\miui-framework-pointer-pad.vdex
+2009-01-01 08:00:00 .....        21424        24576  framework\oat\arm64\miui-services-pointer-pad.odex
+2009-01-01 08:00:00 .....         4356         8192  framework\oat\arm64\miui-services-pointer-pad.vdex
+2009-01-01 08:00:00 .....     14121072     14123008  framework\oat\arm64\miui-services.odex
+2009-01-01 08:00:00 .....       112832       114688  framework\oat\arm64\miui-services.vdex
+2009-01-01 08:00:00 .....        21424        24576  framework\oat\arm64\miui-wifi-service.odex
+2009-01-01 08:00:00 .....         8068         8192  framework\oat\arm64\miui-wifi-service.vdex
+2009-01-01 08:00:00 .....        17328        20480  framework\oat\arm64\miui.car.server.odex
+2009-01-01 08:00:00 .....         1104         4096  framework\oat\arm64\miui.car.server.vdex
+2009-01-01 08:00:00 .....        43568        45056  framework\oat\arm64\miui.services.odex
+2009-01-01 08:00:00 .....          200         4096  framework\oat\arm64\miui.services.vdex
+2009-01-01 08:00:00 .....        17328        20480  framework\oat\arm64\security-device-credential-sdk.odex
+2009-01-01 08:00:00 .....          300         4096  framework\oat\arm64\security-device-credential-sdk.vdex
+2009-01-01 08:00:00 .....        17328        20480  framework\oat\arm64\version-seperation.odex
+2009-01-01 08:00:00 .....           92         4096  framework\oat\arm64\version-seperation.vdex
+2009-01-01 08:00:00 .....        17328        20480  framework\oat\arm64\xiaomi-modem-common.odex
+2009-01-01 08:00:00 .....          368         4096  framework\oat\arm64\xiaomi-modem-common.vdex
+2009-01-01 08:00:00 .....       139464       143360  lib\android.hardware.radio.config@1.1.so
+2009-01-01 08:00:00 .....       108460       110592  lib\android.hardware.radio.config@1.2.so
+2009-01-01 08:00:00 .....       119272       122880  lib\android.hardware.radio.config@1.3.so
+2009-01-01 08:00:00 .....       936724       937984  lib\android.hardware.radio@1.5.so
+2009-01-01 08:00:00 .....      1102356      1105920  lib\android.hardware.radio@1.6.so
+2009-01-01 08:00:00 .....       130232       131072  lib\libTeeServiceJni.so
+2009-01-01 08:00:00 .....        12040        12288  lib\libadvanced_crypto.so
+2009-01-01 08:00:00 .....        13832        16384  lib\libadvanced_crypto_jni.so
+2009-01-01 08:00:00 .....        93316        94208  lib\libaed.so
+2009-01-01 08:00:00 .....        26236        28672  lib\libapuwareapusys.mtk.so
+2009-01-01 08:00:00 .....        76800        77824  lib\libapuwareapusys_v2.mtk.so
+2009-01-01 08:00:00 .....        11428        12288  lib\libapuwarehmp.mtk.so
+2009-01-01 08:00:00 .....         6268         8192  lib\libapuwareutils.mtk.so
+2009-01-01 08:00:00 .....        15244        16384  lib\libapuwareutils_v2.mtk.so
+2009-01-01 08:00:00 .....        33564        36864  lib\libapuwarexrp.mtk.so
+2009-01-01 08:00:00 .....        44128        45056  lib\libapuwarexrp_v2.mtk.so
+2009-01-01 08:00:00 .....     10983144     10985472  lib\libarmnn_ndk.mtk.so
+2009-01-01 08:00:00 .....         6868         8192  lib\libaudiocompensationfilter.so
+2009-01-01 08:00:00 .....        13464        16384  lib\libaudiopolicymanagerimpl.so
+2009-01-01 08:00:00 .....         8992        12288  lib\libaudiotoolkit.so
+2009-01-01 08:00:00 .....        38964        40960  lib\libcameraimpl.so
+2009-01-01 08:00:00 .....       906916       909312  lib\libcmdl_ndk.mtk.so
+2009-01-01 08:00:00 .....        49692        53248  lib\libcomposer_ext.so
+2009-01-01 08:00:00 .....        30484        32768  lib\libdrmmtkutil.so
+2009-01-01 08:00:00 .....        12412        16384  lib\libdrmmtkwhitelist.so
+2009-01-01 08:00:00 .....        25844        28672  lib\libfdpp.so
+2009-01-01 08:00:00 .....        16200        16384  lib\libfdpp_jni.so
+2009-01-01 08:00:00 .....        41556        45056  lib\libfmjni.so
+2009-01-01 08:00:00 .....         6524         8192  lib\libforcedarkimpl.so
+2009-01-01 08:00:00 .....        16372        16384  lib\libhidconverter.so
+2009-01-01 08:00:00 .....        22808        24576  lib\libhwuiinsptrdl.so
+2009-01-01 08:00:00 .....        92808        94208  lib\libinstalldimpl.so
+2009-01-01 08:00:00 .....       149760       151552  lib\libjpgt.so
+2009-01-01 08:00:00 .....      1587816      1589248  lib\liblept.so
+2009-01-01 08:00:00 .....      3662188      3665920  lib\libmcv_runtime_usdk.mtk.so
+2009-01-01 08:00:00 .....        24232        24576  lib\libmdloggerrecycle.so
+2009-01-01 08:00:00 .....        53492        57344  lib\libmediaimpl.so
+2009-01-01 08:00:00 .....        37816        40960  lib\libmigl.so
+2009-01-01 08:00:00 .....        34456        36864  lib\libmigui.so
+2009-01-01 08:00:00 .....       710284       712704  lib\libmiinputflinger.so
+2009-01-01 08:00:00 .....        24664        28672  lib\libmimediacodec.so
+2009-01-01 08:00:00 .....        12012        12288  lib\libmiperf_jni.so
+2009-01-01 08:00:00 .....       176008       176128  lib\libmisensorserviceimpl.so
+2009-01-01 08:00:00 .....       186968       188416  lib\libmisurfaceflinger.so
+2009-01-01 08:00:00 .....        57252        57344  lib\libmiuidiffpatcher.so
+2009-01-01 08:00:00 .....        58352        61440  lib\libmiuinative.so
+2009-01-01 08:00:00 .....        52764        53248  lib\libmvpu_cic_ci_compiler.mtk.so
+2009-01-01 08:00:00 .....        28580        28672  lib\libmvpu_clc_mvpu_debuginfo.mtk.so
+2009-01-01 08:00:00 .....        69308        69632  lib\libmvpu_clc_mvpu_elf.mtk.so
+2009-01-01 08:00:00 .....        67824        69632  lib\libmvpu_clc_mvpu_utility.mtk.so
+2009-01-01 08:00:00 .....         5004         8192  lib\libmvpu_config.mtk.so
+2009-01-01 08:00:00 .....       369924       372736  lib\libmvpu_engine.mtk.so
+2009-01-01 08:00:00 .....       369916       372736  lib\libmvpu_engine_pub.mtk.so
+2009-01-01 08:00:00 .....       436624       438272  lib\libmvpu_pattern.mtk.so
+2009-01-01 08:00:00 .....       436640       438272  lib\libmvpu_pattern_pub.mtk.so
+2009-01-01 08:00:00 .....      1083232      1085440  lib\libmvpu_runtime.mtk.so
+2009-01-01 08:00:00 .....        26596        28672  lib\libmvpu_runtime_builtin.mtk.so
+2009-01-01 08:00:00 .....      1078916      1081344  lib\libmvpu_runtime_pub.mtk.so
+2009-01-01 08:00:00 .....     14965124     14962688  lib\libmvpuop_mtk_cv.mtk.so
+2009-01-01 08:00:00 .....     11657308     11661312  lib\libmvpuop_mtk_nn.mtk.so
+2009-01-01 08:00:00 .....       217624       221184  lib\libneuron_graph_delegate.mtk.so
+2009-01-01 08:00:00 .....      5346408      5349376  lib\libneuronusdk_adapter.mtk.so
+2009-01-01 08:00:00 .....      5344144      5345280  lib\libnir_neon_driver_ndk.mtk.so
+2009-01-01 08:00:00 .....       582456       585728  lib\liboemnetdimpl.so
+2009-01-01 08:00:00 .....       107908       110592  lib\libopencl-camera.so
+2009-01-01 08:00:00 .....       132916       135168  lib\libpngt.so
+2009-01-01 08:00:00 .....        11732        12288  lib\libsecurity_device_credential_sdk.so
+2009-01-01 08:00:00 .....       110768       114688  lib\libsurfaceflingerinsptr.so
+2009-01-01 08:00:00 .....        92860        94208  lib\libteeservice_client.trustonic.so
+2009-01-01 08:00:00 .....      1862316      1863680  lib\libtess.so
+2009-01-01 08:00:00 .....      4859132      4861952  lib\libtflite_mtk.mtk.so
+2009-01-01 08:00:00 .....         4332         8192  lib\libtimecheckimpl.so
+2009-01-01 08:00:00 .....        10924        12288  lib\libvideoinfo.so
+2009-01-01 08:00:00 .....        11720        12288  lib\libvideorecovery.so
+2009-01-01 08:00:00 .....        52388        53248  lib\vendor.mediatek.hardware.aee@1.0.so
+2009-01-01 08:00:00 .....        88164        90112  lib\vendor.mediatek.hardware.aee@1.1.so
+2009-01-01 08:00:00 .....        85224        86016  lib\vendor.mediatek.hardware.apuware.apusys@1.0.so
+2009-01-01 08:00:00 .....       167552       167936  lib\vendor.mediatek.hardware.apuware.apusys@2.0.so
+2009-01-01 08:00:00 .....        99968       102400  lib\vendor.mediatek.hardware.apuware.apusys@2.1.so
+2009-01-01 08:00:00 .....        68804        69632  lib\vendor.mediatek.hardware.apuware.hmp@1.0.so
+2009-01-01 08:00:00 .....        57696        61440  lib\vendor.mediatek.hardware.apuware.utils@1.0.so
+2009-01-01 08:00:00 .....        80196        81920  lib\vendor.mediatek.hardware.apuware.utils@2.0.so
+2009-01-01 08:00:00 .....        98088        98304  lib\vendor.mediatek.hardware.apuware.xrp@1.0.so
+2009-01-01 08:00:00 .....       127368       131072  lib\vendor.mediatek.hardware.apuware.xrp@2.0.so
+2009-01-01 08:00:00 .....       170744       172032  lib\vendor.mediatek.hardware.audio@7.1.so
+2009-01-01 08:00:00 .....       176036       176128  lib\vendor.mediatek.hardware.audio@8.1.so
+2009-01-01 08:00:00 .....        53996        57344  lib\vendor.mediatek.hardware.camera.atms@1.0.so
+2009-01-01 08:00:00 .....        90280        94208  lib\vendor.mediatek.hardware.composer_ext@1.0.so
+2009-01-01 08:00:00 .....        91036        94208  lib\vendor.mediatek.hardware.mtkpower@1.0.so
+2009-01-01 08:00:00 .....       125456       126976  lib\vendor.mediatek.hardware.mtkpower@1.1.so
+2009-01-01 08:00:00 .....       137836       139264  lib\vendor.mediatek.hardware.mtkpower@1.2.so
+2009-01-01 08:00:00 .....      2219656      2220032  lib\vendor.mediatek.hardware.mtkradioex@3.0.so
+2009-01-01 08:00:00 .....       195164       196608  lib\vendor.mediatek.hardware.pq@2.10.so
+2009-01-01 08:00:00 .....       188896       192512  lib\vendor.mediatek.hardware.pq@2.11.so
+2009-01-01 08:00:00 .....       191236       192512  lib\vendor.mediatek.hardware.pq@2.12.so
+2009-01-01 08:00:00 .....       199616       200704  lib\vendor.mediatek.hardware.pq@2.13.so
+2009-01-01 08:00:00 .....       130400       131072  lib\vendor.mediatek.hardware.pq@2.4.so
+2009-01-01 08:00:00 .....       138544       139264  lib\vendor.mediatek.hardware.pq@2.6.so
+2009-01-01 08:00:00 .....       142664       143360  lib\vendor.mediatek.hardware.pq@2.7.so
+2009-01-01 08:00:00 .....       162220       163840  lib\vendor.mediatek.hardware.pq@2.9.so
+2009-01-01 08:00:00 .....        54480        57344  lib\vendor.mediatek.hardware.touchll@1.0.so
+2009-01-01 08:00:00 .....        59036        61440  lib\vendor.mediatek.hardware.videotelephony@1.0.so
+2009-01-01 08:00:00 .....        66552        69632  lib\vendor.xiaomi.hardware.miperf@1.0.so
+2009-01-01 08:00:00 .....        50592        53248  lib\vendor.xiaomi.hardware.videoservice@1.0.so
+2009-01-01 08:00:00 .....       195888       196608  lib64\android.hardware.radio.config@1.1.so
+2009-01-01 08:00:00 .....       154000       155648  lib64\android.hardware.radio.config@1.2.so
+2009-01-01 08:00:00 .....       168504       172032  lib64\android.hardware.radio.config@1.3.so
+2009-01-01 08:00:00 .....      1348784      1351680  lib64\android.hardware.radio@1.5.so
+2009-01-01 08:00:00 .....      1591240      1593344  lib64\android.hardware.radio@1.6.so
+2009-01-01 08:00:00 .....       178808       180224  lib64\libTeeServiceJni.so
+2009-01-01 08:00:00 .....        23488        24576  lib64\libadvanced_crypto.so
+2009-01-01 08:00:00 .....        23432        24576  lib64\libadvanced_crypto_jni.so
+2009-01-01 08:00:00 .....       136952       139264  lib64\libaed.so
+2009-01-01 08:00:00 .....        41536        45056  lib64\libapuwareapusys.mtk.so
+2009-01-01 08:00:00 .....       109424       110592  lib64\libapuwareapusys_v2.mtk.so
+2009-01-01 08:00:00 .....        20264        20480  lib64\libapuwarehmp.mtk.so
+2009-01-01 08:00:00 .....        11408        12288  lib64\libapuwareutils.mtk.so
+2009-01-01 08:00:00 .....        24352        24576  lib64\libapuwareutils_v2.mtk.so
+2009-01-01 08:00:00 .....        50576        53248  lib64\libapuwarexrp.mtk.so
+2009-01-01 08:00:00 .....        62912        65536  lib64\libapuwarexrp_v2.mtk.so
+2009-01-01 08:00:00 .....     12840216     12840960  lib64\libarmnn_ndk.mtk.so
+2009-01-01 08:00:00 .....        15320        16384  lib64\libaudiocompensationfilter.so
+2009-01-01 08:00:00 .....        19976        20480  lib64\libaudiopolicymanagerimpl.so
+2009-01-01 08:00:00 .....        19344        20480  lib64\libaudiotoolkit.so
+2009-01-01 08:00:00 .....        57968        61440  lib64\libcameraimpl.so
+2009-01-01 08:00:00 .....        83280        86016  lib64\libcameraopt.so
+2009-01-01 08:00:00 .....        19400        20480  lib64\libcameraopt_jni.so
+2009-01-01 08:00:00 .....      1341568      1343488  lib64\libcmdl_ndk.mtk.so
+2009-01-01 08:00:00 .....        68872        69632  lib64\libcomposer_ext.so
+2009-01-01 08:00:00 .....        37752        40960  lib64\libdrmmtkutil.so
+2009-01-01 08:00:00 .....        19608        20480  lib64\libdrmmtkwhitelist.so
+2009-01-01 08:00:00 .....        35952        36864  lib64\libfdpp.so
+2009-01-01 08:00:00 .....        23544        24576  lib64\libfdpp_jni.so
+2009-01-01 08:00:00 .....        65896        69632  lib64\libfmjni.so
+2009-01-01 08:00:00 .....        15600        16384  lib64\libforcedarkimpl.so
+2009-01-01 08:00:00 .....       176672       180224  lib64\libfsutils.so
+2009-01-01 08:00:00 .....        23216        24576  lib64\libhidconverter.so
+2009-01-01 08:00:00 .....        28640        28672  lib64\libhwuiinsptrdl.so
+2009-01-01 08:00:00 .....       133848       135168  lib64\libinstalldimpl.so
+2009-01-01 08:00:00 .....       311776       315392  lib64\libjpgt.so
+2009-01-01 08:00:00 .....      2461672      2461696  lib64\liblept.so
+2009-01-01 08:00:00 .....      6434832      6430720  lib64\libmcv_runtime_usdk.mtk.so
+2009-01-01 08:00:00 .....        35872        36864  lib64\libmdloggerrecycle.so
+2009-01-01 08:00:00 .....        61448        61440  lib64\libmediaimpl.so
+2009-01-01 08:00:00 .....        54848        57344  lib64\libmigl.so
+2009-01-01 08:00:00 .....        54080        57344  lib64\libmigui.so
+2009-01-01 08:00:00 .....       962568       962560  lib64\libmiinputflinger.so
+2009-01-01 08:00:00 .....        28344        28672  lib64\libmimediacodec.so
+2009-01-01 08:00:00 .....        20288        20480  lib64\libmiperf_jni.so
+2009-01-01 08:00:00 .....       246720       249856  lib64\libmisensorserviceimpl.so
+2009-01-01 08:00:00 .....       267432       270336  lib64\libmisurfaceflinger.so
+2009-01-01 08:00:00 .....       104632       106496  lib64\libmiuidiffpatcher.so
+2009-01-01 08:00:00 .....        83952        86016  lib64\libmiuinative.so
+2009-01-01 08:00:00 .....        85520        86016  lib64\libmvpu_cic_ci_compiler.mtk.so
+2009-01-01 08:00:00 .....        54304        57344  lib64\libmvpu_clc_mvpu_debuginfo.mtk.so
+2009-01-01 08:00:00 .....       109352       110592  lib64\libmvpu_clc_mvpu_elf.mtk.so
+2009-01-01 08:00:00 .....       108560       110592  lib64\libmvpu_clc_mvpu_utility.mtk.so
+2009-01-01 08:00:00 .....        10904        12288  lib64\libmvpu_config.mtk.so
+2009-01-01 08:00:00 .....       299352       303104  lib64\libmvpu_engine.mtk.so
+2009-01-01 08:00:00 .....       299336       303104  lib64\libmvpu_engine_pub.mtk.so
+2009-01-01 08:00:00 .....       649752       651264  lib64\libmvpu_pattern.mtk.so
+2009-01-01 08:00:00 .....       649752       651264  lib64\libmvpu_pattern_pub.mtk.so
+2009-01-01 08:00:00 .....      1463960      1466368  lib64\libmvpu_runtime.mtk.so
+2009-01-01 08:00:00 .....        35096        36864  lib64\libmvpu_runtime_builtin.mtk.so
+2009-01-01 08:00:00 .....      1459472      1462272  lib64\libmvpu_runtime_pub.mtk.so
+2009-01-01 08:00:00 .....     16799240     16797696  lib64\libmvpuop_mtk_cv.mtk.so
+2009-01-01 08:00:00 .....     13217872     13217792  lib64\libmvpuop_mtk_nn.mtk.so
+2009-01-01 08:00:00 .....         5896         8192  lib64\libnative-jni.so
+2009-01-01 08:00:00 .....       313632       315392  lib64\libneuron_graph_delegate.mtk.so
+2009-01-01 08:00:00 .....      5903744      5906432  lib64\libneuronusdk_adapter.mtk.so
+2009-01-01 08:00:00 .....      8746888      8617984  lib64\libnir_neon_driver_ndk.mtk.so
+2009-01-01 08:00:00 .....       783152       786432  lib64\liboemnetdimpl.so
+2009-01-01 08:00:00 .....       149120       151552  lib64\libopencl-camera.so
+2009-01-01 08:00:00 .....       348000       348160  lib64\libpcap_bak.so
+2009-01-01 08:00:00 .....       228536       229376  lib64\libpngt.so
+2009-01-01 08:00:00 .....        19736        20480  lib64\libsecurity_device_credential_sdk.so
+2009-01-01 08:00:00 .....      4760976      4759552  lib64\libskbcli.so
+2009-01-01 08:00:00 .....       160320       163840  lib64\libsurfaceflingerinsptr.so
+2009-01-01 08:00:00 .....       136360       139264  lib64\libteeservice_client.trustonic.so
+2009-01-01 08:00:00 .....      3047008      3047424  lib64\libtess.so
+2009-01-01 08:00:00 .....      7800176      7798784  lib64\libtflite_mtk.mtk.so
+2009-01-01 08:00:00 .....        11144        12288  lib64\libtimecheckimpl.so
+2009-01-01 08:00:00 .....        19192        20480  lib64\libvideoinfo.so
+2009-01-01 08:00:00 .....        19976        20480  lib64\libvideorecovery.so
+2009-01-01 08:00:00 .....        27544        28672  lib64\libvsim-client.so
+2009-01-01 08:00:00 .....        43160        45056  lib64\libvsim_auth.so
+2009-01-01 08:00:00 .....        74976        77824  lib64\vendor.mediatek.hardware.aee@1.0.so
+2009-01-01 08:00:00 .....       125592       126976  lib64\vendor.mediatek.hardware.aee@1.1.so
+2009-01-01 08:00:00 .....       119592       122880  lib64\vendor.mediatek.hardware.apuware.apusys@1.0.so
+2009-01-01 08:00:00 .....       226984       229376  lib64\vendor.mediatek.hardware.apuware.apusys@2.0.so
+2009-01-01 08:00:00 .....       133112       135168  lib64\vendor.mediatek.hardware.apuware.apusys@2.1.so
+2009-01-01 08:00:00 .....        96880        98304  lib64\vendor.mediatek.hardware.apuware.hmp@1.0.so
+2009-01-01 08:00:00 .....        83816        86016  lib64\vendor.mediatek.hardware.apuware.utils@1.0.so
+2009-01-01 08:00:00 .....       114304       114688  lib64\vendor.mediatek.hardware.apuware.utils@2.0.so
+2009-01-01 08:00:00 .....       135400       139264  lib64\vendor.mediatek.hardware.apuware.xrp@1.0.so
+2009-01-01 08:00:00 .....       180288       180224  lib64\vendor.mediatek.hardware.apuware.xrp@2.0.so
+2009-01-01 08:00:00 .....       232200       233472  lib64\vendor.mediatek.hardware.audio@7.1.so
+2009-01-01 08:00:00 .....       241720       245760  lib64\vendor.mediatek.hardware.audio@8.1.so
+2009-01-01 08:00:00 .....        75368        77824  lib64\vendor.mediatek.hardware.camera.atms@1.0.so
+2009-01-01 08:00:00 .....       126512       126976  lib64\vendor.mediatek.hardware.composer_ext@1.0.so
+2009-01-01 08:00:00 .....        93168        94208  lib64\vendor.mediatek.hardware.dmc@1.1.so
+2009-01-01 08:00:00 .....       107144       110592  lib64\vendor.mediatek.hardware.dmc@1.2.so
+2009-01-01 08:00:00 .....       116560       118784  lib64\vendor.mediatek.hardware.lbs@1.0.so
+2009-01-01 08:00:00 .....       112376       114688  lib64\vendor.mediatek.hardware.log@1.0.so
+2009-01-01 08:00:00 .....       129896       131072  lib64\vendor.mediatek.hardware.mtkpower@1.0.so
+2009-01-01 08:00:00 .....       177432       180224  lib64\vendor.mediatek.hardware.mtkpower@1.1.so
+2009-01-01 08:00:00 .....       191920       192512  lib64\vendor.mediatek.hardware.mtkpower@1.2.so
+2009-01-01 08:00:00 .....      3103864      3104768  lib64\vendor.mediatek.hardware.mtkradioex@3.0.so
+2009-01-01 08:00:00 .....       124944       126976  lib64\vendor.mediatek.hardware.power@2.0.so
+2009-01-01 08:00:00 .....       126440       126976  lib64\vendor.mediatek.hardware.power@2.1.so
+2009-01-01 08:00:00 .....       260800       262144  lib64\vendor.mediatek.hardware.pq@2.10.so
+2009-01-01 08:00:00 .....       248952       249856  lib64\vendor.mediatek.hardware.pq@2.11.so
+2009-01-01 08:00:00 .....       255040       258048  lib64\vendor.mediatek.hardware.pq@2.12.so
+2009-01-01 08:00:00 .....       261328       262144  lib64\vendor.mediatek.hardware.pq@2.13.so
+2009-01-01 08:00:00 .....       177152       180224  lib64\vendor.mediatek.hardware.pq@2.4.so
+2009-01-01 08:00:00 .....       183984       184320  lib64\vendor.mediatek.hardware.pq@2.6.so
+2009-01-01 08:00:00 .....       189640       192512  lib64\vendor.mediatek.hardware.pq@2.7.so
+2009-01-01 08:00:00 .....       214712       217088  lib64\vendor.mediatek.hardware.pq@2.9.so
+2009-01-01 08:00:00 .....        75528        77824  lib64\vendor.mediatek.hardware.touchll@1.0.so
+2009-01-01 08:00:00 .....        84064        86016  lib64\vendor.mediatek.hardware.videotelephony@1.0.so
+2009-01-01 08:00:00 .....        97080        98304  lib64\vendor.xiaomi.hardware.miperf@1.0.so
+2009-01-01 08:00:00 .....        70728        73728  lib64\vendor.xiaomi.hardware.videoservice@1.0.so
+2009-01-01 08:00:00 D....                            priv-app\AuthManager
+2009-01-01 08:00:00 D....                            priv-app\EmergencyInfo
+2009-01-01 08:00:00 D....                            priv-app\FindDevice
+2009-01-01 08:00:00 D....                            priv-app\GoogleServicesFramework
+2009-01-01 08:00:00 D....                            priv-app\MiuiFreeformService
+2009-01-01 08:00:00 D....                            priv-app\MiuiSystemUI
+2009-01-01 08:00:00 D....                            priv-app\MtkCarrierConfig
+2009-01-01 08:00:00 D....                            priv-app\Omacp
+2009-01-01 08:00:00 D....                            priv-app\Polaris
+2009-01-01 08:00:00 D....                            priv-app\Provision
+2009-01-01 08:00:00 D....                            priv-app\RemoteProvisioner
+2009-01-01 08:00:00 D....                            priv-app\RtMiCloudSDK
+2009-01-01 08:00:00 D....                            priv-app\Settings
+2009-01-01 08:00:00 D....                            priv-app\StorageManager
+2009-01-01 08:00:00 D....                            priv-app\WallpaperCropper
+2009-01-01 08:00:00 .....      7341670      7344128  priv-app\AuthManager\AuthManager.apk
+2009-01-01 08:00:00 D....                            priv-app\AuthManager\oat
+2009-01-01 08:00:00 D....                            priv-app\AuthManager\oat\arm64
+2009-01-01 08:00:00 .....        46000        49152  priv-app\AuthManager\oat\arm64\AuthManager.odex
+2009-01-01 08:00:00 .....        65988        69632  priv-app\AuthManager\oat\arm64\AuthManager.vdex
+2009-01-01 08:00:00 .....      5729204      5726208  priv-app\EmergencyInfo\EmergencyInfo.apk
+2009-01-01 08:00:00 D....                            priv-app\EmergencyInfo\oat
+2009-01-01 08:00:00 D....                            priv-app\EmergencyInfo\oat\arm64
+2009-01-01 08:00:00 .....        46000        49152  priv-app\EmergencyInfo\oat\arm64\EmergencyInfo.odex
+2009-01-01 08:00:00 .....        64632        65536  priv-app\EmergencyInfo\oat\arm64\EmergencyInfo.vdex
+2009-01-01 08:00:00 .....      6216551      6217728  priv-app\FindDevice\FindDevice.apk
+2009-01-01 08:00:00 D....                            priv-app\FindDevice\oat
+2009-01-01 08:00:00 D....                            priv-app\FindDevice\oat\arm64
+2009-01-01 08:00:00 .....        46000        49152  priv-app\FindDevice\oat\arm64\FindDevice.odex
+2009-01-01 08:00:00 .....        68748        69632  priv-app\FindDevice\oat\arm64\FindDevice.vdex
+2009-01-01 08:00:00 .....      7289414      7290880  priv-app\GoogleServicesFramework\GoogleServicesFramework.apk
+2009-01-01 08:00:00 D....                            priv-app\GoogleServicesFramework\oat
+2009-01-01 08:00:00 D....                            priv-app\GoogleServicesFramework\oat\arm64
+2009-01-01 08:00:00 .....        41904        45056  priv-app\GoogleServicesFramework\oat\arm64\GoogleServicesFramework.odex
+2009-01-01 08:00:00 .....        57464        61440  priv-app\GoogleServicesFramework\oat\arm64\GoogleServicesFramework.vdex
+2009-01-01 08:00:00 .....      7278111      7278592  priv-app\MiuiFreeformService\MiuiFreeformService.apk
+2009-01-01 08:00:00 D....                            priv-app\MiuiFreeformService\oat
+2009-01-01 08:00:00 D....                            priv-app\MiuiFreeformService\oat\arm64
+2009-01-01 08:00:00 .....        33712        36864  priv-app\MiuiFreeformService\oat\arm64\MiuiFreeformService.odex
+2009-01-01 08:00:00 .....        54116        57344  priv-app\MiuiFreeformService\oat\arm64\MiuiFreeformService.vdex
+2009-01-01 08:00:00 .....     47584813     47575040  priv-app\MiuiSystemUI\MiuiSystemUI.apk
+2009-01-01 08:00:00 D....                            priv-app\MiuiSystemUI\oat
+2009-01-01 08:00:00 D....                            priv-app\MiuiSystemUI\oat\arm64
+2009-01-01 08:00:00 .....       172984       176128  priv-app\MiuiSystemUI\oat\arm64\MiuiSystemUI.odex
+2009-01-01 08:00:00 .....       458192       458752  priv-app\MiuiSystemUI\oat\arm64\MiuiSystemUI.vdex
+2009-01-01 08:00:00 .....       452075       454656  priv-app\MtkCarrierConfig\MtkCarrierConfig.apk
+2009-01-01 08:00:00 D....                            priv-app\MtkCarrierConfig\oat
+2009-01-01 08:00:00 D....                            priv-app\MtkCarrierConfig\oat\arm64
+2009-01-01 08:00:00 .....        17328        20480  priv-app\MtkCarrierConfig\oat\arm64\MtkCarrierConfig.odex
+2009-01-01 08:00:00 .....          316         4096  priv-app\MtkCarrierConfig\oat\arm64\MtkCarrierConfig.vdex
+2009-01-01 08:00:00 .....       303588       307200  priv-app\Omacp\Omacp.apk
+2009-01-01 08:00:00 D....                            priv-app\Omacp\oat
+2009-01-01 08:00:00 D....                            priv-app\Omacp\oat\arm64
+2009-01-01 08:00:00 .....        21424        24576  priv-app\Omacp\oat\arm64\Omacp.odex
+2009-01-01 08:00:00 .....         3768         4096  priv-app\Omacp\oat\arm64\Omacp.vdex
+2009-01-01 08:00:00 .....      1869968      1871872  priv-app\Polaris\Polaris.apk
+2009-01-01 08:00:00 D....                            priv-app\Polaris\oat
+2009-01-01 08:00:00 D....                            priv-app\Polaris\oat\arm64
+2009-01-01 08:00:00 .....        29616        32768  priv-app\Polaris\oat\arm64\Polaris.odex
+2009-01-01 08:00:00 .....        28248        28672  priv-app\Polaris\oat\arm64\Polaris.vdex
+2009-01-01 08:00:00 .....     17270405     17182720  priv-app\Provision\Provision.apk
+2009-01-01 08:00:00 D....                            priv-app\Provision\lib
+2009-01-01 08:00:00 D....                            priv-app\Provision\oat
+2009-01-01 08:00:00 D....                            priv-app\Provision\lib\arm64
+2009-01-01 08:00:00 .....           34            0  priv-app\Provision\lib\arm64\libnative-jni.so
+2009-01-01 08:00:00 D....                            priv-app\Provision\oat\arm64
+2009-01-01 08:00:00 .....        46000        49152  priv-app\Provision\oat\arm64\Provision.odex
+2009-01-01 08:00:00 .....        71036        73728  priv-app\Provision\oat\arm64\Provision.vdex
+2009-01-01 08:00:00 .....       529317       532480  priv-app\RemoteProvisioner\RemoteProvisioner.apk
+2009-01-01 08:00:00 D....                            priv-app\RemoteProvisioner\oat
+2009-01-01 08:00:00 D....                            priv-app\RemoteProvisioner\oat\arm64
+2009-01-01 08:00:00 .....        21424        24576  priv-app\RemoteProvisioner\oat\arm64\RemoteProvisioner.odex
+2009-01-01 08:00:00 .....        13324        16384  priv-app\RemoteProvisioner\oat\arm64\RemoteProvisioner.vdex
+2009-01-01 08:00:00 .....       266725       270336  priv-app\RtMiCloudSDK\RtMiCloudSDK.apk
+2009-01-01 08:00:00 D....                            priv-app\RtMiCloudSDK\oat
+2009-01-01 08:00:00 D....                            priv-app\RtMiCloudSDK\oat\arm
+2009-01-01 08:00:00 D....                            priv-app\RtMiCloudSDK\oat\arm64
+2009-01-01 08:00:00 .....        21156        24576  priv-app\RtMiCloudSDK\oat\arm\RtMiCloudSDK.odex
+2009-01-01 08:00:00 .....         6372         8192  priv-app\RtMiCloudSDK\oat\arm\RtMiCloudSDK.vdex
+2009-01-01 08:00:00 .....        21424        24576  priv-app\RtMiCloudSDK\oat\arm64\RtMiCloudSDK.odex
+2009-01-01 08:00:00 .....         6372         8192  priv-app\RtMiCloudSDK\oat\arm64\RtMiCloudSDK.vdex
+2009-01-01 08:00:00 .....    103044500    102973440  priv-app\Settings\Settings.apk
+2009-01-01 08:00:00 D....                            priv-app\Settings\lib
+2009-01-01 08:00:00 D....                            priv-app\Settings\oat
+2009-01-01 08:00:00 D....                            priv-app\Settings\lib\arm64
+2009-01-01 08:00:00 .....           28            0  priv-app\Settings\lib\arm64\libjpgt.so
+2009-01-01 08:00:00 .....           28            0  priv-app\Settings\lib\arm64\liblept.so
+2009-01-01 08:00:00 .....           28            0  priv-app\Settings\lib\arm64\libpngt.so
+2009-01-01 08:00:00 .....           28            0  priv-app\Settings\lib\arm64\libtess.so
+2009-01-01 08:00:00 D....                            priv-app\Settings\oat\arm64
+2009-01-01 08:00:00 .....       168888       172032  priv-app\Settings\oat\arm64\Settings.odex
+2009-01-01 08:00:00 .....       484032       487424  priv-app\Settings\oat\arm64\Settings.vdex
+2009-01-01 08:00:00 .....      5886256      5890048  priv-app\StorageManager\StorageManager.apk
+2009-01-01 08:00:00 D....                            priv-app\StorageManager\oat
+2009-01-01 08:00:00 D....                            priv-app\StorageManager\oat\arm64
+2009-01-01 08:00:00 .....        46000        49152  priv-app\StorageManager\oat\arm64\StorageManager.odex
+2009-01-01 08:00:00 .....        65752        69632  priv-app\StorageManager\oat\arm64\StorageManager.vdex
+2009-01-01 08:00:00 .....       115554       118784  priv-app\WallpaperCropper\WallpaperCropper.apk
+2009-01-01 08:00:00 D....                            priv-app\WallpaperCropper\oat
+2009-01-01 08:00:00 D....                            priv-app\WallpaperCropper\oat\arm64
+2009-01-01 08:00:00 .....        17328        20480  priv-app\WallpaperCropper\oat\arm64\WallpaperCropper.odex
+2009-01-01 08:00:00 .....         1260         4096  priv-app\WallpaperCropper\oat\arm64\WallpaperCropper.vdex
+------------------- ----- ------------ ------------  ------------------------
+2009-01-01 08:00:00          617297592    618409984  642 files, 118 folders
+
+Warnings: 1

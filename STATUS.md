@@ -212,3 +212,17 @@ SHA256；同时按 scripts/collect-device-info.sh 在真机 HyperOS 上做
   未声称已写入 D 盘。TASK-0014 执行 6/6、验收 0/6 待审查。
 
 - source/ UI/server 源码未交付，相关 TASK 降级为未交付/未完成，不列为待审查通过材料。
+
+## 真机与构建状态（2026-12-27 Codex 交接）
+- 设备 evergo 21091116AC CN，MT6833P，8GB，HyperOS OS1.0/V816.0.1.0.TGBCNXM，Android 13/API33，补丁 2024-02-01
+- OEM 内核 4.14.186-perf-g75f5627fcaea；槽位 _a；VB orange，BL 已解锁；SELinux Enforcing；ADB uid2000 非 root
+- 面板 UNKNOWN（vendor.panel.display=XINLI，不映射 Tianma/CSOT）；双面板 boot/DTB 分别生成后真机判定
+- rootfs 真实构建已验证：Actions run 52076879736，Tianma 1325753251B sha256 c875cc32…，CSOT 1325741725B sha256 64f22c11…，GNOME Shell 50.1
+- boot/DTB/initramfs=NONE，userdata=NONE，可刷写未完成，真机验证未开始。验收 0%
+- 下一步：匹配 V816.0.1.0 的 Xiaomi GPL 内核源码/defconfig，OEM boot 包静态生成，ext4/sparse userdata 设计，root/备份方案待审查
+
+## GPL 内核审计（2026-12-27）
+- MiCode evergo-r-oss e5c8a6a6：Android R/2022，4.14.186，有 evergo_defconfig/evergo.dts/双面板驱动，缺 evergo/cust.dtsi，树不完整
+- 与真机 HyperOS V816.0.1.0 / 内核 g75f5627fcaea 不匹配，仅参考，不作最终 OEM 基线
+- boot/DTB/initramfs=NONE，userdata=NONE，可刷写未完成，真机未验证，面板 UNKNOWN，验收 0%
+- 等待 V816.0.1.0.TGBCNXM 官方完整 Fastboot 包（D:\BaiduNetdiskDownload）离线解包分析

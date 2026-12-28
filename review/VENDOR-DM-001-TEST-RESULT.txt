@@ -1,0 +1,47 @@
+VENDOR-DM-001 FULL TEST EVIDENCE
+date: 2026-12-28
+reviewer_regenerated: true
+
+[D test]
+workdir: D:\AndroidUbuntu26ReBuild
+command: python scripts\test-generate-super-map.py
+exit_code: 0
+output:
+refusing overwrite without --force
+error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+test-generate-super-map: PASS
+real-layout: PASS
+ast-check: PASS
+
+[D py_compile]
+workdir: D:\AndroidUbuntu26ReBuild
+command: python -m py_compile scripts\generate-super-map.py scripts\test-generate-super-map.py
+exit_code: 0
+output:
+
+
+[E test]
+workdir: E:\codex\2026-12-27\new-chat
+command: python D:\AndroidUbuntu26ReBuild\scripts\test-generate-super-map.py
+exit_code: 0
+output:
+refusing overwrite without --force
+error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+test-generate-super-map: PASS
+real-layout: PASS
+ast-check: PASS
+
+[E py_compile]
+workdir: E:\codex\2026-12-27\new-chat
+command: python -m py_compile D:\AndroidUbuntu26ReBuild\scripts\generate-super-map.py D:\AndroidUbuntu26ReBuild\scripts\test-generate-super-map.py
+exit_code: 0
+output:
+
+
+[REAL-MAP consistency]
+command: regenerate from rom-analysis\super-layout.json and compare with review\VENDOR-DM-001-REAL-MAP.json
+generate_exit_code: 0
+byte_identical: True
+
+[Independent real-layout assertions]
+result: PASS (validated by Codex final review: 5 partitions, size/sectors/start/end/table)

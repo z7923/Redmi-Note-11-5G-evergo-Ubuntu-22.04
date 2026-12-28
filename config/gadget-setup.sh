@@ -5,10 +5,17 @@ setup_usb_gadget() {
     mount -t configfs none /sys/kernel/config 2>/dev/null
     G=/sys/kernel/config/usb_gadget/evergo
     UDC=
-    for candidate in /sys/class/udc/*; do
-        [ -e "$candidate" ] || continue
-        UDC=${candidate##*/}
-        break
+    i=0
+    while [ "$i" -lt 20 ]; do
+        UDC=
+        for candidate in /sys/class/udc/*; do
+            [ -e "$candidate" ] || continue
+            UDC=${candidate##*/}
+            break
+        done
+        [ -n "$UDC" ] && break
+        delay 1
+        i=$((i + 1))
     done
     [ -z "$UDC" ] && { log "gadget: no UDC"; return 1; }
 

@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "source": "OS1.0.1.0.TGBCNXM official super.img",
+  "sparse_raw_size": 9126805504,
+  "block_size": 4096,
+  "sector_size": 512,
+  "partitions": [
+    {
+      "name": "product_a",
+      "size_bytes": 4680691712,
+      "attributes": "0x00000001",
+      "group_index": 1,
+      "extent_count": 1,
+      "extents": [
+        {
+          "sector_count": 9141976,
+          "target_type": 0,
+          "target_data_sector": 2048,
+          "target_data_byte": 1048576,
+          "target_source": 0,
+          "size_bytes": 4680691712
+        }
+      ]
+    },
+    {
+      "name": "product_b",
+      "size_bytes": 0,
+      "attributes": "0x00000001",
+      "group_index": 2,
+      "extent_count": 0,
+      "extents": []
+    },
+    {
+      "name": "system_a",
+      "size_bytes": 1277648896,
+      "attributes": "0x00000001",
+      "group_index": 1,
+      "extent_count": 1,
+      "extents": [
+        {
+          "sector_count": 2495408,
+          "target_type": 0,
+          "target_data_sector": 9144320,
+          "target_data_byte": 4681891840,
+          "target_source": 0,
+          "size_bytes": 1277648896
+        }
+      ]
+    },
+    {
+      "name": "system_b",
+      "size_bytes": 128110592,
+      "attributes": "0x00000001",
+      "group_index": 2,
+      "extent_count": 1,
+      "extents": [
+        {
+          "sector_count": 250216,
+          "target_type": 0,
+          "target_data_sector": 11640832,
+          "target_data_byte": 5960105984,
+          "target_source": 0,
+          "size_bytes": 128110592
+        }
+      ]
+    },
+    {
+      "name": "system_ext_a",
+      "size_bytes": 631115776,
+      "attributes": "0x00000001",
+      "group_index": 1,
+      "extent_count": 1,
+      "extents": [
+        {
+          "sector_count": 1232648,
+          "target_type": 0,
+          "target_data_sector": 11892736,
+          "target_data_byte": 6089080832,
+          "target_source": 0,
+          "size_bytes": 631115776
+        }
+      ]
+    },
+    {
+      "name": "system_ext_b",
+      "size_bytes": 0,
+      "attributes": "0x00000001",
+      "group_index": 2,
+      "extent_count": 0,
+      "extents": []
+    },
+    {
+      "name": "vendor_a",
+      "size_bytes": 777711616,
+      "attributes": "0x00000001",
+      "group_index": 1,
+      "extent_count": 1,
+      "extents": [
+        {
+          "sector_count": 1518968,
+          "target_type": 0,
+          "target_data_sector": 13125632,
+          "target_data_byte": 6720323584,
+          "target_source": 0,
+          "size_bytes": 777711616
+        }
+      ]
+    },
+    {
+      "name": "vendor_b",
+      "size_bytes": 0,
+      "attributes": "0x00000001",
+      "group_index": 2,
+      "extent_count": 0,
+      "extents": []
+    },
+    {
+      "name": "mi_ext_a",
+      "size_bytes": 282624,
+      "attributes": "0x00000001",
+      "group_index": 1,
+      "extent_count": 1,
+      "extents": [
+        {
+          "sector_count": 552,
+          "target_type": 0,
+          "target_data_sector": 14645248,
+          "target_data_byte": 7498366976,
+          "target_source": 0,
+          "size_bytes": 282624
+        }
+      ]
+    },
+    {
+      "name": "mi_ext_b",
+      "size_bytes": 0,
+      "attributes": "0x00000001",
+      "group_index": 2,
+      "extent_count": 0,
+      "extents": []
+    }
+  ]
+}

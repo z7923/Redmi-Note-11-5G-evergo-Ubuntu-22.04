@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "sector_size": 512,
+  "sparse_raw_size": 9126805504,
+  "super_total_sectors": 17825792,
+  "super_device": "/dev/block/by-name/super",
+  "expected_super_bytes": 9126805504,
+  "dry_run_default": true,
+  "partitions": [
+    {
+      "name": "product_a",
+      "device": "/dev/mapper/evergo-product_a",
+      "mountpoint": "/product",
+      "size_bytes": 4680691712,
+      "sectors": 9141976,
+      "create_device": true,
+      "readonly": true,
+      "extents": [
+        {
+          "logical_sector": 0,
+          "sector_count": 9141976,
+          "size_bytes": 4680691712,
+          "target_type": 0,
+          "type": "linear",
+          "physical_sector_start": 2048,
+          "physical_end_sector": 9144024
+        }
+      ],
+      "table": "0 9141976 linear /dev/block/by-name/super 2048"
+    },
+    {
+      "name": "system_a",
+      "device": "/dev/mapper/evergo-system_a",
+      "mountpoint": "/system",
+      "size_bytes": 1277648896,
+      "sectors": 2495408,
+      "create_device": true,
+      "readonly": true,
+      "extents": [
+        {
+          "logical_sector": 0,
+          "sector_count": 2495408,
+          "size_bytes": 1277648896,
+          "target_type": 0,
+          "type": "linear",
+          "physical_sector_start": 9144320,
+          "physical_end_sector": 11639728
+        }
+      ],
+      "table": "0 2495408 linear /dev/block/by-name/super 9144320"
+    },
+    {
+      "name": "system_ext_a",
+      "device": "/dev/mapper/evergo-system_ext_a",
+      "mountpoint": "/system_ext",
+      "size_bytes": 631115776,
+      "sectors": 1232648,
+      "create_device": true,
+      "readonly": true,
+      "extents": [
+        {
+          "logical_sector": 0,
+          "sector_count": 1232648,
+          "size_bytes": 631115776,
+          "target_type": 0,
+          "type": "linear",
+          "physical_sector_start": 11892736,
+          "physical_end_sector": 13125384
+        }
+      ],
+      "table": "0 1232648 linear /dev/block/by-name/super 11892736"
+    },
+    {
+      "name": "vendor_a",
+      "device": "/dev/mapper/evergo-vendor_a",
+      "mountpoint": "/vendor",
+      "size_bytes": 777711616,
+      "sectors": 1518968,
+      "create_device": true,
+      "readonly": true,
+      "extents": [
+        {
+          "logical_sector": 0,
+          "sector_count": 1518968,
+          "size_bytes": 777711616,
+          "target_type": 0,
+          "type": "linear",
+          "physical_sector_start": 13125632,
+          "physical_end_sector": 14644600
+        }
+      ],
+      "table": "0 1518968 linear /dev/block/by-name/super 13125632"
+    },
+    {
+      "name": "mi_ext_a",
+      "device": "/dev/mapper/evergo-mi_ext_a",
+      "mountpoint": "/mi_ext",
+      "size_bytes": 282624,
+      "sectors": 552,
+      "create_device": true,
+      "readonly": true,
+      "extents": [
+        {
+          "logical_sector": 0,
+          "sector_count": 552,
+          "size_bytes": 282624,
+          "target_type": 0,
+          "type": "linear",
+          "physical_sector_start": 14645248,
+          "physical_end_sector": 14645800
+        }
+      ],
+      "table": "0 552 linear /dev/block/by-name/super 14645248"
+    }
+  ]
+}

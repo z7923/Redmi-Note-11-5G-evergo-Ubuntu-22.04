@@ -1,0 +1,1607 @@
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+
+Scanning the drive for archives:
+1 file, 4680691712 bytes (4464 MiB)
+
+Listing archive: D:\AndroidUbuntu26ReBuild\rom-analysis\extracted\product_a.img
+
+--
+Path = D:\AndroidUbuntu26ReBuild\rom-analysis\extracted\product_a.img
+Type = Ext
+WARNINGS:
+There are data after the end of archive
+Physical Size = 4606754816
+Tail Size = 73936896
+Cluster Size = 4096
+Free Space = 13778944
+Modified = 2009-01-01 08:00:00
+Created = 2009-01-01 08:00:00
+Last Check Time = 2009-01-01 08:00:00
+Host OS = Linux
+Revision = 1
+inode Size = 256
+Code Page = UTF-8
+Label = product
+Last Mounted = /product
+ID = a522680a9ba85e65ab8344ded3f3e6af
+Characteristics = EXT_ATTR DIR_INDEX
+Incompatible Features = FILETYPE EXTENTS
+Readonly-compatible Features = SPARSE_SUPER LARGE_FILE HUGE_FILE GDT_CSUM DIR_NLINK EXTRA_ISIZE
+Written KiB = 1
+
+   Date      Time    Attr         Size   Compressed  Name
+------------------- ----- ------------ ------------  ------------------------
+2009-01-01 08:00:00 D....                            lost+found
+2009-01-01 08:00:00 D....                            app
+2009-01-01 08:00:00 D....                            bin
+2009-01-01 08:00:00 D....                            data-app
+2009-01-01 08:00:00 D....                            etc
+2009-01-01 08:00:00 D....                            framework
+2009-01-01 08:00:00 D....                            lib
+2009-01-01 08:00:00 D....                            lib64
+2009-01-01 08:00:00 D....                            media
+2009-01-01 08:00:00 D....                            opcust
+2009-01-01 08:00:00 D....                            overlay
+2009-01-01 08:00:00 D....                            pangu
+2009-01-01 08:00:00 D....                            prebuilts
+2009-01-01 08:00:00 D....                            priv-app
+2009-01-01 08:00:00 D....                            usr
+2009-01-01 08:00:00 D....                            app\AiAsstVision
+2009-01-01 08:00:00 D....                            app\AnalyticsCore
+2009-01-01 08:00:00 D....                            app\CameraTools_beta
+2009-01-01 08:00:00 D....                            app\CarWith
+2009-01-01 08:00:00 D....                            app\FidoAuthen
+2009-01-01 08:00:00 D....                            app\FusedLocationProvider
+2009-01-01 08:00:00 D....                            app\HybridPlatform
+2009-01-01 08:00:00 D....                            app\MINextpay
+2009-01-01 08:00:00 D....                            app\MITSMClientNoneNfc
+2009-01-01 08:00:00 D....                            app\MIUIAccessibility
+2009-01-01 08:00:00 D....                            app\MIUIAiasstService
+2009-01-01 08:00:00 D....                            app\MIUICloudService
+2009-01-01 08:00:00 D....                            app\MIUIDeskClock
+2009-01-01 08:00:00 D....                            app\MIUIFileExplorer
+2009-01-01 08:00:00 D....                            app\MIUIFrequentPhrase
+2009-01-01 08:00:00 D....                            app\MIUIGuardProvider
+2009-01-01 08:00:00 D....                            app\MIUIMiCloudSync
+2009-01-01 08:00:00 D....                            app\MIUINotificationCenterT
+2009-01-01 08:00:00 D....                            app\MIUIReporter
+2009-01-01 08:00:00 D....                            app\MIUIScreenshot
+2009-01-01 08:00:00 D....                            app\MIUISecurityAdd
+2009-01-01 08:00:00 D....                            app\MIUISecurityInputMethod
+2009-01-01 08:00:00 D....                            app\MIUISuperMarket
+2009-01-01 08:00:00 D....                            app\MIUISystemUIPlugin
+2009-01-01 08:00:00 D....                            app\MIUIThemeManager
+2009-01-01 08:00:00 D....                            app\MIUIVpnSdkManager
+2009-01-01 08:00:00 D....                            app\MIUIXiaomiAccount
+2009-01-01 08:00:00 D....                            app\MIUIgreenguard
+2009-01-01 08:00:00 D....                            app\MSA
+2009-01-01 08:00:00 D....                            app\MaintenanceMode
+2009-01-01 08:00:00 D....                            app\MediaViewer
+2009-01-01 08:00:00 D....                            app\MetokNLP
+2009-01-01 08:00:00 D....                            app\MiBugReport
+2009-01-01 08:00:00 D....                            app\MiLinkCirculateLiteMIUI15
+2009-01-01 08:00:00 D....                            app\MiSound
+2009-01-01 08:00:00 D....                            app\MiTrustService
+2009-01-01 08:00:00 D....                            app\MiuiBiometric
+2009-01-01 08:00:00 D....                            app\MiuiInputSettings_MIUI15
+2009-01-01 08:00:00 D....                            app\ModuleMetadata
+2009-01-01 08:00:00 D....                            app\MtkWallpaperPicker
+2009-01-01 08:00:00 D....                            app\OTrPBroker
+2009-01-01 08:00:00 D....                            app\OtaProvision
+2009-01-01 08:00:00 D....                            app\PaymentService
+2009-01-01 08:00:00 D....                            app\SecurityOnetrackService
+2009-01-01 08:00:00 D....                            app\SogouInput
+2009-01-01 08:00:00 D....                            app\TrichromeLibrary64
+2009-01-01 08:00:00 D....                            app\UPTsmService
+2009-01-01 08:00:00 D....                            app\Updater
+2009-01-01 08:00:00 D....                            app\VoiceAssistAndroidT
+2009-01-01 08:00:00 D....                            app\WMService
+2009-01-01 08:00:00 D....                            app\WallpaperT
+2009-01-01 08:00:00 D....                            app\WebViewGoogle64
+2009-01-01 08:00:00 D....                            app\XMSFKeeperAll
+2009-01-01 08:00:00 D....                            app\XiaoaiEdgeEngine
+2009-01-01 08:00:00 D....                            app\XiaomiServiceFrameworkCN
+2009-01-01 08:00:00 D....                            app\XiaomiSimActivateService
+2009-01-01 08:00:00 D....                            app\com.xiaomi.macro
+2009-01-01 08:00:00 D....                            app\com.xiaomi.ugd
+2009-01-01 08:00:00 D....                            app\mi_connect_service
+2009-01-01 08:00:00 D....                            app\system
+2009-01-01 08:00:00 D....                            app\talkback
+2009-01-01 08:00:00 .....     53165227     53166080  app\AiAsstVision\AiAsstVision.apk
+2009-01-01 08:00:00 D....                            app\AiAsstVision\oat
+2009-01-01 08:00:00 D....                            app\AiAsstVision\oat\arm64
+2009-01-01 08:00:00 .....       181176       184320  app\AiAsstVision\oat\arm64\AiAsstVision.odex
+2009-01-01 08:00:00 .....       394688       397312  app\AiAsstVision\oat\arm64\AiAsstVision.vdex
+2009-01-01 08:00:00 .....       791601       794624  app\AnalyticsCore\AnalyticsCore.apk
+2009-01-01 08:00:00 D....                            app\AnalyticsCore\oat
+2009-01-01 08:00:00 D....                            app\AnalyticsCore\oat\arm64
+2009-01-01 08:00:00 .....        21424        24576  app\AnalyticsCore\oat\arm64\AnalyticsCore.odex
+2009-01-01 08:00:00 .....        13564        16384  app\AnalyticsCore\oat\arm64\AnalyticsCore.vdex
+2009-01-01 08:00:00 .....     23847816     23715840  app\CameraTools_beta\CameraTools_beta.apk
+2009-01-01 08:00:00 .....     59159437     59158528  app\CarWith\CarWith.apk
+2009-01-01 08:00:00 .....      7195381      7196672  app\FidoAuthen\FidoAuthen.apk
+2009-01-01 08:00:00 .....      1453339      1454080  app\FusedLocationProvider\FusedLocationProvider.apk
+2009-01-01 08:00:00 .....     57756122     57712640  app\HybridPlatform\HybridPlatform.apk
+2009-01-01 08:00:00 .....     12711798     12713984  app\MINextpay\MINextpay.apk
+2009-01-01 08:00:00 D....                            app\MINextpay\oat
+2009-01-01 08:00:00 D....                            app\MINextpay\oat\arm64
+2009-01-01 08:00:00 .....        78768        81920  app\MINextpay\oat\arm64\MINextpay.odex
+2009-01-01 08:00:00 .....       145220       147456  app\MINextpay\oat\arm64\MINextpay.vdex
+2009-01-01 08:00:00 .....     27427384     27422720  app\MITSMClientNoneNfc\MITSMClientNoneNfc.apk
+2009-01-01 08:00:00 D....                            app\MITSMClientNoneNfc\oat
+2009-01-01 08:00:00 D....                            app\MITSMClientNoneNfc\oat\arm64
+2009-01-01 08:00:00 .....       132024       135168  app\MITSMClientNoneNfc\oat\arm64\MITSMClientNoneNfc.odex
+2009-01-01 08:00:00 .....       281056       282624  app\MITSMClientNoneNfc\oat\arm64\MITSMClientNoneNfc.vdex
+2009-01-01 08:00:00 .....     18011474     18006016  app\MIUIAccessibility\MIUIAccessibility.apk
+2009-01-01 08:00:00 D....                            app\MIUIAccessibility\oat
+2009-01-01 08:00:00 D....                            app\MIUIAccessibility\oat\arm64
+2009-01-01 08:00:00 .....        95152        98304  app\MIUIAccessibility\oat\arm64\MIUIAccessibility.odex
+2009-01-01 08:00:00 .....       228636       229376  app\MIUIAccessibility\oat\arm64\MIUIAccessibility.vdex
+2009-01-01 08:00:00 .....     23143937     23138304  app\MIUIAiasstService\MIUIAiasstService.apk
+2009-01-01 08:00:00 .....     10182606     10182656  app\MIUICloudService\MIUICloudService.apk
+2009-01-01 08:00:00 D....                            app\MIUICloudService\oat
+2009-01-01 08:00:00 D....                            app\MIUICloudService\oat\arm64
+2009-01-01 08:00:00 .....        66480        69632  app\MIUICloudService\oat\arm64\MIUICloudService.odex
+2009-01-01 08:00:00 .....       130064       131072  app\MIUICloudService\oat\arm64\MIUICloudService.vdex
+2009-01-01 08:00:00 .....     21940055     21938176  app\MIUIDeskClock\MIUIDeskClock.apk
+2009-01-01 08:00:00 D....                            app\MIUIDeskClock\oat
+2009-01-01 08:00:00 D....                            app\MIUIDeskClock\oat\arm64
+2009-01-01 08:00:00 .....        99248       102400  app\MIUIDeskClock\oat\arm64\MIUIDeskClock.odex
+2009-01-01 08:00:00 .....       203228       204800  app\MIUIDeskClock\oat\arm64\MIUIDeskClock.vdex
+2009-01-01 08:00:00 .....     17391165     17387520  app\MIUIFileExplorer\MIUIFileExplorer.apk
+2009-01-01 08:00:00 .....      6184362      6184960  app\MIUIFrequentPhrase\MIUIFrequentPhrase.apk
+2009-01-01 08:00:00 D....                            app\MIUIFrequentPhrase\oat
+2009-01-01 08:00:00 D....                            app\MIUIFrequentPhrase\oat\arm64
+2009-01-01 08:00:00 .....        37808        40960  app\MIUIFrequentPhrase\oat\arm64\MIUIFrequentPhrase.odex
+2009-01-01 08:00:00 .....        60628        61440  app\MIUIFrequentPhrase\oat\arm64\MIUIFrequentPhrase.vdex
+2009-01-01 08:00:00 .....     13229449     13172736  app\MIUIGuardProvider\MIUIGuardProvider.apk
+2009-01-01 08:00:00 D....                            app\MIUIGuardProvider\oat
+2009-01-01 08:00:00 D....                            app\MIUIGuardProvider\oat\arm64
+2009-01-01 08:00:00 .....        62384        65536  app\MIUIGuardProvider\oat\arm64\MIUIGuardProvider.odex
+2009-01-01 08:00:00 .....       119964       122880  app\MIUIGuardProvider\oat\arm64\MIUIGuardProvider.vdex
+2009-01-01 08:00:00 .....      1079509      1081344  app\MIUIMiCloudSync\MIUIMiCloudSync.apk
+2009-01-01 08:00:00 D....                            app\MIUIMiCloudSync\oat
+2009-01-01 08:00:00 D....                            app\MIUIMiCloudSync\oat\arm64
+2009-01-01 08:00:00 .....        25520        28672  app\MIUIMiCloudSync\oat\arm64\MIUIMiCloudSync.odex
+2009-01-01 08:00:00 .....        18644        20480  app\MIUIMiCloudSync\oat\arm64\MIUIMiCloudSync.vdex
+2009-01-01 08:00:00 .....      8791226      8794112  app\MIUINotificationCenterT\MIUINotificationCenterT.apk
+2009-01-01 08:00:00 D....                            app\MIUINotificationCenterT\oat
+2009-01-01 08:00:00 D....                            app\MIUINotificationCenterT\oat\arm64
+2009-01-01 08:00:00 .....        70576        73728  app\MIUINotificationCenterT\oat\arm64\MIUINotificationCenterT.odex
+2009-01-01 08:00:00 .....       128056       131072  app\MIUINotificationCenterT\oat\arm64\MIUINotificationCenterT.vdex
+2009-01-01 08:00:00 .....      5361909      5365760  app\MIUIReporter\MIUIReporter.apk
+2009-01-01 08:00:00 .....      7584659      7581696  app\MIUIScreenshot\MIUIScreenshot.apk
+2009-01-01 08:00:00 .....     30031295     29974528  app\MIUISecurityAdd\MIUISecurityAdd.apk
+2009-01-01 08:00:00 .....      1517236      1519616  app\MIUISecurityInputMethod\MIUISecurityInputMethod.apk
+2009-01-01 08:00:00 .....     50351103     50339840  app\MIUISuperMarket\MIUISuperMarket.apk
+2009-01-01 08:00:00 D....                            app\MIUISuperMarket\oat
+2009-01-01 08:00:00 D....                            app\MIUISuperMarket\oat\arm64
+2009-01-01 08:00:00 .....       205744       208896  app\MIUISuperMarket\oat\arm64\MIUISuperMarket.odex
+2009-01-01 08:00:00 .....       517676       520192  app\MIUISuperMarket\oat\arm64\MIUISuperMarket.vdex
+2009-01-01 08:00:00 .....     18177486     18173952  app\MIUISystemUIPlugin\MIUISystemUIPlugin.apk
+2009-01-01 08:00:00 D....                            app\MIUISystemUIPlugin\oat
+2009-01-01 08:00:00 D....                            app\MIUISystemUIPlugin\oat\arm64
+2009-01-01 08:00:00 .....        91056        94208  app\MIUISystemUIPlugin\oat\arm64\MIUISystemUIPlugin.odex
+2009-01-01 08:00:00 .....       198996       200704  app\MIUISystemUIPlugin\oat\arm64\MIUISystemUIPlugin.vdex
+2009-01-01 08:00:00 .....     39215444     39211008  app\MIUIThemeManager\MIUIThemeManager.apk
+2009-01-01 08:00:00 D....                            app\MIUIThemeManager\oat
+2009-01-01 08:00:00 D....                            app\MIUIThemeManager\oat\arm64
+2009-01-01 08:00:00 .....       193464       196608  app\MIUIThemeManager\oat\arm64\MIUIThemeManager.odex
+2009-01-01 08:00:00 .....       485428       487424  app\MIUIThemeManager\oat\arm64\MIUIThemeManager.vdex
+2009-01-01 08:00:00 .....     10860675     10838016  app\MIUIVpnSdkManager\MIUIVpnSdkManager.apk
+2009-01-01 08:00:00 D....                            app\MIUIVpnSdkManager\oat
+2009-01-01 08:00:00 D....                            app\MIUIVpnSdkManager\oat\arm64
+2009-01-01 08:00:00 .....        41904        45056  app\MIUIVpnSdkManager\oat\arm64\MIUIVpnSdkManager.odex
+2009-01-01 08:00:00 .....        60028        61440  app\MIUIVpnSdkManager\oat\arm64\MIUIVpnSdkManager.vdex
+2009-01-01 08:00:00 .....     16586338     16584704  app\MIUIXiaomiAccount\MIUIXiaomiAccount.apk
+2009-01-01 08:00:00 D....                            app\MIUIXiaomiAccount\oat
+2009-01-01 08:00:00 D....                            app\MIUIXiaomiAccount\oat\arm64
+2009-01-01 08:00:00 .....       107448       110592  app\MIUIXiaomiAccount\oat\arm64\MIUIXiaomiAccount.odex
+2009-01-01 08:00:00 .....       291004       294912  app\MIUIXiaomiAccount\oat\arm64\MIUIXiaomiAccount.vdex
+2009-01-01 08:00:00 .....     40828325     40775680  app\MIUIgreenguard\MIUIgreenguard.apk
+2009-01-01 08:00:00 D....                            app\MIUIgreenguard\oat
+2009-01-01 08:00:00 D....                            app\MIUIgreenguard\oat\arm64
+2009-01-01 08:00:00 .....       189368       192512  app\MIUIgreenguard\oat\arm64\MIUIgreenguard.odex
+2009-01-01 08:00:00 .....       522168       524288  app\MIUIgreenguard\oat\arm64\MIUIgreenguard.vdex
+2009-01-01 08:00:00 .....      9835409      9838592  app\MSA\MSA.apk
+2009-01-01 08:00:00 D....                            app\MSA\oat
+2009-01-01 08:00:00 D....                            app\MSA\oat\arm64
+2009-01-01 08:00:00 .....        78768        81920  app\MSA\oat\arm64\MSA.odex
+2009-01-01 08:00:00 .....       144440       147456  app\MSA\oat\arm64\MSA.vdex
+2009-01-01 08:00:00 .....      5593518      5595136  app\MaintenanceMode\MaintenanceMode.apk
+2009-01-01 08:00:00 D....                            app\MaintenanceMode\oat
+2009-01-01 08:00:00 D....                            app\MaintenanceMode\oat\arm64
+2009-01-01 08:00:00 .....        29616        32768  app\MaintenanceMode\oat\arm64\MaintenanceMode.odex
+2009-01-01 08:00:00 .....        32212        32768  app\MaintenanceMode\oat\arm64\MaintenanceMode.vdex
+2009-01-01 08:00:00 .....     47022195     47009792  app\MediaViewer\MediaViewer.apk
+2009-01-01 08:00:00 D....                            app\MediaViewer\oat
+2009-01-01 08:00:00 D....                            app\MediaViewer\oat\arm64
+2009-01-01 08:00:00 .....        66480        69632  app\MediaViewer\oat\arm64\MediaViewer.odex
+2009-01-01 08:00:00 .....       126856       126976  app\MediaViewer\oat\arm64\MediaViewer.vdex
+2009-01-01 08:00:00 .....      1539086      1540096  app\MetokNLP\MetokNLP.apk
+2009-01-01 08:00:00 .....     22243701     22245376  app\MiBugReport\MiBugReport.apk
+2009-01-01 08:00:00 D....                            app\MiBugReport\oat
+2009-01-01 08:00:00 D....                            app\MiBugReport\oat\arm64
+2009-01-01 08:00:00 .....       132024       135168  app\MiBugReport\oat\arm64\MiBugReport.odex
+2009-01-01 08:00:00 .....       282916       286720  app\MiBugReport\oat\arm64\MiBugReport.vdex
+2009-01-01 08:00:00 .....     52531889     52523008  app\MiLinkCirculateLiteMIUI15\MiLinkCirculateLiteMIUI15.apk
+2009-01-01 08:00:00 D....                            app\MiLinkCirculateLiteMIUI15\oat
+2009-01-01 08:00:00 D....                            app\MiLinkCirculateLiteMIUI15\oat\arm64
+2009-01-01 08:00:00 .....       181176       184320  app\MiLinkCirculateLiteMIUI15\oat\arm64\MiLinkCirculateLiteMIUI15.odex
+2009-01-01 08:00:00 .....       407784       409600  app\MiLinkCirculateLiteMIUI15\oat\arm64\MiLinkCirculateLiteMIUI15.vdex
+2009-01-01 08:00:00 .....     17436907     17436672  app\MiSound\MiSound.apk
+2009-01-01 08:00:00 D....                            app\MiSound\oat
+2009-01-01 08:00:00 D....                            app\MiSound\oat\arm64
+2009-01-01 08:00:00 .....        62384        65536  app\MiSound\oat\arm64\MiSound.odex
+2009-01-01 08:00:00 .....       119532       122880  app\MiSound\oat\arm64\MiSound.vdex
+2009-01-01 08:00:00 .....     10837275     10838016  app\MiTrustService\MiTrustService.apk
+2009-01-01 08:00:00 .....     73414257     73318400  app\MiuiBiometric\MiuiBiometric.apk
+2009-01-01 08:00:00 D....                            app\MiuiBiometric\oat
+2009-01-01 08:00:00 D....                            app\MiuiBiometric\oat\arm64
+2009-01-01 08:00:00 .....        17328        20480  app\MiuiBiometric\oat\arm64\MiuiBiometric.odex
+2009-01-01 08:00:00 .....         3096         4096  app\MiuiBiometric\oat\arm64\MiuiBiometric.vdex
+2009-01-01 08:00:00 .....     10354388     10354688  app\MiuiInputSettings_MIUI15\MiuiInputSettings_MIUI15.apk
+2009-01-01 08:00:00 .....        12768        16384  app\ModuleMetadata\ModuleMetadata.apk
+2009-01-01 08:00:00 .....       283580       286720  app\MtkWallpaperPicker\MtkWallpaperPicker.apk
+2009-01-01 08:00:00 D....                            app\MtkWallpaperPicker\oat
+2009-01-01 08:00:00 D....                            app\MtkWallpaperPicker\oat\arm64
+2009-01-01 08:00:00 .....        21424        24576  app\MtkWallpaperPicker\oat\arm64\MtkWallpaperPicker.odex
+2009-01-01 08:00:00 .....         4272         8192  app\MtkWallpaperPicker\oat\arm64\MtkWallpaperPicker.vdex
+2009-01-01 08:00:00 .....      6001227      6004736  app\OTrPBroker\OTrPBroker.apk
+2009-01-01 08:00:00 D....                            app\OTrPBroker\oat
+2009-01-01 08:00:00 D....                            app\OTrPBroker\oat\arm64
+2009-01-01 08:00:00 .....        46000        49152  app\OTrPBroker\oat\arm64\OTrPBroker.odex
+2009-01-01 08:00:00 .....        68832        69632  app\OTrPBroker\oat\arm64\OTrPBroker.vdex
+2009-01-01 08:00:00 .....      7360467      7360512  app\OtaProvision\OtaProvision.apk
+2009-01-01 08:00:00 .....     13537742     13541376  app\PaymentService\PaymentService.apk
+2009-01-01 08:00:00 .....      6026062      6029312  app\SecurityOnetrackService\SecurityOnetrackService.apk
+2009-01-01 08:00:00 D....                            app\SecurityOnetrackService\oat
+2009-01-01 08:00:00 D....                            app\SecurityOnetrackService\oat\arm64
+2009-01-01 08:00:00 .....        46000        49152  app\SecurityOnetrackService\oat\arm64\SecurityOnetrackService.odex
+2009-01-01 08:00:00 .....        68728        69632  app\SecurityOnetrackService\oat\arm64\SecurityOnetrackService.vdex
+2009-01-01 08:00:00 .....     63763039     63741952  app\SogouInput\SogouInput.apk
+2009-01-01 08:00:00 D....                            app\SogouInput\lib
+2009-01-01 08:00:00 D....                            app\SogouInput\lib\arm64
+2009-01-01 08:00:00 .....       510464       512000  app\SogouInput\lib\arm64\libCtaApiLib.so
+2009-01-01 08:00:00 .....         5440         8192  app\SogouInput\lib\arm64\libQt.so
+2009-01-01 08:00:00 .....      4953000      4956160  app\SogouInput\lib\arm64\libSGMtlgShell.so
+2009-01-01 08:00:00 .....       292448       294912  app\SogouInput\lib\arm64\libSogouAgc_v1.so
+2009-01-01 08:00:00 .....       288752       290816  app\SogouInput\lib\arm64\libaffinity.so
+2009-01-01 08:00:00 .....      1058904      1060864  app\SogouInput\lib\arm64\libc++_shared.so
+2009-01-01 08:00:00 .....       235536       237568  app\SogouInput\lib\arm64\libcrash_collect.so
+2009-01-01 08:00:00 .....       363096       364544  app\SogouInput\lib\arm64\libframesequence.so
+2009-01-01 08:00:00 .....        59176        61440  app\SogouInput\lib\arm64\liblogan.so
+2009-01-01 08:00:00 .....       280048       278528  app\SogouInput\lib\arm64\libluajava.so
+2009-01-01 08:00:00 .....       337728       339968  app\SogouInput\lib\arm64\libmarsxlog.so
+2009-01-01 08:00:00 .....       187608       188416  app\SogouInput\lib\arm64\libmmkv.so
+2009-01-01 08:00:00 .....       260664       262144  app\SogouInput\lib\arm64\libnative-sec.so
+2009-01-01 08:00:00 .....       419688       421888  app\SogouInput\lib\arm64\libopus_v1.so
+2009-01-01 08:00:00 .....        98648       102400  app\SogouInput\lib\arm64\libostar.so
+2009-01-01 08:00:00 .....       170888       172032  app\SogouInput\lib\arm64\libqmp.so
+2009-01-01 08:00:00 .....       499416       499712  app\SogouInput\lib\arm64\libsogou_speex_nt_v01.so
+2009-01-01 08:00:00 .....      3417840      3403776  app\SogouInput\lib\arm64\libsogouime.so
+2009-01-01 08:00:00 .....         5840         8192  app\SogouInput\lib\arm64\libsogouupdcore.so
+2009-01-01 08:00:00 .....       409472       409600  app\SogouInput\lib\arm64\libtgpalite.so
+2009-01-01 08:00:00 .....        26136        28672  app\SogouInput\lib\arm64\libweibosdkcore.so
+2009-01-01 08:00:00 .....        42888        45056  app\SogouInput\lib\arm64\libwind.so
+2009-01-01 08:00:00 .....    159727743    159715328  app\TrichromeLibrary64\TrichromeLibrary64.apk
+2009-01-01 08:00:00 .....     24284275     24285184  app\UPTsmService\UPTsmService.apk
+2009-01-01 08:00:00 D....                            app\UPTsmService\lib
+2009-01-01 08:00:00 D....                            app\UPTsmService\lib\arm64
+2009-01-01 08:00:00 .....      2933032      2912256  app\UPTsmService\lib\arm64\libDeepNetV2.so
+2009-01-01 08:00:00 .....      9419896      9285632  app\UPTsmService\lib\arm64\libcwlive.so
+2009-01-01 08:00:00 .....       544016       487424  app\UPTsmService\lib\arm64\libdexvmp.so
+2009-01-01 08:00:00 .....       230872       233472  app\UPTsmService\lib\arm64\libentryexpro.so
+2009-01-01 08:00:00 .....       428536       430080  app\UPTsmService\lib\arm64\libupbio_net.so
+2009-01-01 08:00:00 .....      1457568       823296  app\UPTsmService\lib\arm64\libupliveness.so
+2009-01-01 08:00:00 .....       723744       724992  app\UPTsmService\lib\arm64\libuptsmaddonmi.so
+2009-01-01 08:00:00 .....      1229008      1232896  app\UPTsmService\lib\arm64\libuptsmservice.so
+2009-01-01 08:00:00 .....       383488       385024  app\UPTsmService\lib\arm64\libxdjacrypto.so
+2009-01-01 08:00:00 .....     10564400     10563584  app\Updater\Updater.apk
+2009-01-01 08:00:00 D....                            app\Updater\oat
+2009-01-01 08:00:00 D....                            app\Updater\oat\arm64
+2009-01-01 08:00:00 .....        58288        61440  app\Updater\oat\arm64\Updater.odex
+2009-01-01 08:00:00 .....       110820       114688  app\Updater\oat\arm64\Updater.vdex
+2009-01-01 08:00:00 .....    115115857    115093504  app\VoiceAssistAndroidT\VoiceAssistAndroidT.apk
+2009-01-01 08:00:00 .....       287360       290816  app\WMService\WMService.apk
+2009-01-01 08:00:00 D....                            app\WMService\oat
+2009-01-01 08:00:00 D....                            app\WMService\oat\arm64
+2009-01-01 08:00:00 .....        21424        24576  app\WMService\oat\arm64\WMService.odex
+2009-01-01 08:00:00 .....         6880         8192  app\WMService\oat\arm64\WMService.vdex
+2009-01-01 08:00:00 .....      9675871      9678848  app\WallpaperT\WallpaperT.apk
+2009-01-01 08:00:00 D....                            app\WallpaperT\oat
+2009-01-01 08:00:00 D....                            app\WallpaperT\oat\arm64
+2009-01-01 08:00:00 .....        50096        53248  app\WallpaperT\oat\arm64\WallpaperT.odex
+2009-01-01 08:00:00 .....       103644       106496  app\WallpaperT\oat\arm64\WallpaperT.vdex
+2009-01-01 08:00:00 .....     93367895     93347840  app\WebViewGoogle64\WebViewGoogle64.apk
+2009-01-01 08:00:00 .....        29254        32768  app\XMSFKeeperAll\XMSFKeeperAll.apk
+2009-01-01 08:00:00 D....                            app\XMSFKeeperAll\oat
+2009-01-01 08:00:00 D....                            app\XMSFKeeperAll\oat\arm64
+2009-01-01 08:00:00 .....        17328        20480  app\XMSFKeeperAll\oat\arm64\XMSFKeeperAll.odex
+2009-01-01 08:00:00 .....          492         4096  app\XMSFKeeperAll\oat\arm64\XMSFKeeperAll.vdex
+2009-01-01 08:00:00 .....      5034033      5038080  app\XiaoaiEdgeEngine\XiaoaiEdgeEngine.apk
+2009-01-01 08:00:00 D....                            app\XiaoaiEdgeEngine\oat
+2009-01-01 08:00:00 D....                            app\XiaoaiEdgeEngine\oat\arm64
+2009-01-01 08:00:00 .....        41904        45056  app\XiaoaiEdgeEngine\oat\arm64\XiaoaiEdgeEngine.odex
+2009-01-01 08:00:00 .....        63312        65536  app\XiaoaiEdgeEngine\oat\arm64\XiaoaiEdgeEngine.vdex
+2009-01-01 08:00:00 .....      3215701      3219456  app\XiaomiServiceFrameworkCN\XiaomiServiceFrameworkCN.apk
+2009-01-01 08:00:00 D....                            app\XiaomiServiceFrameworkCN\oat
+2009-01-01 08:00:00 D....                            app\XiaomiServiceFrameworkCN\oat\arm64
+2009-01-01 08:00:00 .....        37808        40960  app\XiaomiServiceFrameworkCN\oat\arm64\XiaomiServiceFrameworkCN.odex
+2009-01-01 08:00:00 .....        59556        61440  app\XiaomiServiceFrameworkCN\oat\arm64\XiaomiServiceFrameworkCN.vdex
+2009-01-01 08:00:00 .....      7244934      7245824  app\XiaomiSimActivateService\XiaomiSimActivateService.apk
+2009-01-01 08:00:00 D....                            app\XiaomiSimActivateService\oat
+2009-01-01 08:00:00 D....                            app\XiaomiSimActivateService\oat\arm64
+2009-01-01 08:00:00 .....        62384        65536  app\XiaomiSimActivateService\oat\arm64\XiaomiSimActivateService.odex
+2009-01-01 08:00:00 .....       119028       122880  app\XiaomiSimActivateService\oat\arm64\XiaomiSimActivateService.vdex
+2009-01-01 08:00:00 .....     10275092     10272768  app\com.xiaomi.macro\com.xiaomi.macro.apk
+2009-01-01 08:00:00 D....                            app\com.xiaomi.macro\oat
+2009-01-01 08:00:00 D....                            app\com.xiaomi.macro\oat\arm64
+2009-01-01 08:00:00 .....        54192        57344  app\com.xiaomi.macro\oat\arm64\com.xiaomi.macro.odex
+2009-01-01 08:00:00 .....       102224       102400  app\com.xiaomi.macro\oat\arm64\com.xiaomi.macro.vdex
+2009-01-01 08:00:00 .....        21109        24576  app\com.xiaomi.ugd\com.xiaomi.ugd.apk
+2009-01-01 08:00:00 .....     26439867     26443776  app\mi_connect_service\mi_connect_service.apk
+2009-01-01 08:00:00 D....                            app\mi_connect_service\oat
+2009-01-01 08:00:00 D....                            app\mi_connect_service\oat\arm64
+2009-01-01 08:00:00 .....       132024       135168  app\mi_connect_service\oat\arm64\mi_connect_service.odex
+2009-01-01 08:00:00 .....       351208       352256  app\mi_connect_service\oat\arm64\mi_connect_service.vdex
+2009-01-01 08:00:00 .....      1315638      1302528  app\system\system.apk
+2009-01-01 08:00:00 .....     30771758     30765056  app\talkback\talkback.apk
+2009-01-01 08:00:00 D....                            data-app\BaiduIME
+2009-01-01 08:00:00 D....                            data-app\Health
+2009-01-01 08:00:00 D....                            data-app\MIGalleryLockscreen-MIUI15
+2009-01-01 08:00:00 D....                            data-app\MIMediaEditor
+2009-01-01 08:00:00 D....                            data-app\MIUICalculator
+2009-01-01 08:00:00 D....                            data-app\MIUICleanMaster
+2009-01-01 08:00:00 D....                            data-app\MIUIDuokanReader
+2009-01-01 08:00:00 D....                            data-app\MIUIEmail
+2009-01-01 08:00:00 D....                            data-app\MIUIGameCenter
+2009-01-01 08:00:00 D....                            data-app\MIUIHuanji
+2009-01-01 08:00:00 D....                            data-app\MIUIMiDrive
+2009-01-01 08:00:00 D....                            data-app\MIUINewHome_Removable
+2009-01-01 08:00:00 D....                            data-app\MIUINotes
+2009-01-01 08:00:00 D....                            data-app\MIUIScreenRecorderLite
+2009-01-01 08:00:00 D....                            data-app\MIUISoundRecorderTargetSdk30
+2009-01-01 08:00:00 D....                            data-app\MIUIVipAccount
+2009-01-01 08:00:00 D....                            data-app\MIUIVirtualSim
+2009-01-01 08:00:00 D....                            data-app\MIUIWeather
+2009-01-01 08:00:00 D....                            data-app\MIUIXiaoAiSpeechEngine
+2009-01-01 08:00:00 D....                            data-app\MIUIYoupin
+2009-01-01 08:00:00 D....                            data-app\MIpay_NO_NFC
+2009-01-01 08:00:00 D....                            data-app\MiRadio
+2009-01-01 08:00:00 D....                            data-app\MiuiScanner
+2009-01-01 08:00:00 D....                            data-app\SmartHome
+2009-01-01 08:00:00 D....                            data-app\ThirdAppAssistant
+2009-01-01 08:00:00 D....                            data-app\XMRemoteController
+2009-01-01 08:00:00 D....                            data-app\com.iflytek.inputmethod.miui
+2009-01-01 08:00:00 D....                            data-app\wps-lite
+2009-01-01 08:00:00 .....     60880465     60870656  data-app\BaiduIME\BaiduIME.apk
+2009-01-01 08:00:00 .....    114386046    114364416  data-app\Health\Health.apk
+2009-01-01 08:00:00 .....     23414706     23412736  data-app\MIGalleryLockscreen-MIUI15\MIGalleryLockscreen-MIUI15.apk
+2009-01-01 08:00:00 .....    181592645    181563392  data-app\MIMediaEditor\MIMediaEditor.apk
+2009-01-01 08:00:00 .....      8780615      8781824  data-app\MIUICalculator\MIUICalculator.apk
+2009-01-01 08:00:00 .....     15407132     15396864  data-app\MIUICleanMaster\MIUICleanMaster.apk
+2009-01-01 08:00:00 .....     55752861     55738368  data-app\MIUIDuokanReader\MIUIDuokanReader.apk
+2009-01-01 08:00:00 .....     24584097     24449024  data-app\MIUIEmail\MIUIEmail.apk
+2009-01-01 08:00:00 .....     45799448     45785088  data-app\MIUIGameCenter\MIUIGameCenter.apk
+2009-01-01 08:00:00 .....     41795520     41680896  data-app\MIUIHuanji\MIUIHuanji.apk
+2009-01-01 08:00:00 .....      5482238      5484544  data-app\MIUIMiDrive\MIUIMiDrive.apk
+2009-01-01 08:00:00 .....     20185029     20176896  data-app\MIUINewHome_Removable\MIUINewHome_Removable.apk
+2009-01-01 08:00:00 .....     66547444     66527232  data-app\MIUINotes\MIUINotes.apk
+2009-01-01 08:00:00 .....      4301742      4304896  data-app\MIUIScreenRecorderLite\MIUIScreenRecorderLite.apk
+2009-01-01 08:00:00 .....     13346573     13348864  data-app\MIUISoundRecorderTargetSdk30\MIUISoundRecorderTargetSdk30.apk
+2009-01-01 08:00:00 .....     37943769     37822464  data-app\MIUIVipAccount\MIUIVipAccount.apk
+2009-01-01 08:00:00 .....     27086661     27045888  data-app\MIUIVirtualSim\MIUIVirtualSim.apk
+2009-01-01 08:00:00 .....     35909215     35897344  data-app\MIUIWeather\MIUIWeather.apk
+2009-01-01 08:00:00 .....     31421820     31424512  data-app\MIUIXiaoAiSpeechEngine\MIUIXiaoAiSpeechEngine.apk
+2009-01-01 08:00:00 .....    112179375    112152576  data-app\MIUIYoupin\MIUIYoupin.apk
+2009-01-01 08:00:00 .....     70884867     70086656  data-app\MIpay_NO_NFC\MIpay_NO_NFC.apk
+2009-01-01 08:00:00 .....     48661176     48181248  data-app\MiRadio\MiRadio.apk
+2009-01-01 08:00:00 .....     87130723     86769664  data-app\MiuiScanner\MiuiScanner.apk
+2009-01-01 08:00:00 .....    118700294    118657024  data-app\SmartHome\SmartHome.apk
+2009-01-01 08:00:00 .....      6475058      6475776  data-app\ThirdAppAssistant\ThirdAppAssistant.apk
+2009-01-01 08:00:00 .....     35905961     35905536  data-app\XMRemoteController\XMRemoteController.apk
+2009-01-01 08:00:00 .....     64021792     64012288  data-app\com.iflytek.inputmethod.miui\com.iflytek.inputmethod.miui.apk
+2009-01-01 08:00:00 .....     14600096     14602240  data-app\wps-lite\wps-lite.apk
+2009-01-01 08:00:00 .....        49868        53248  etc\NOTICE_GPL.html.gz
+2009-01-01 08:00:00 .....      1028308      1032192  etc\apns-conf.xml
+2009-01-01 08:00:00 .....            5         4096  etc\auto-install.json
+2009-01-01 08:00:00 .....         5027         8192  etc\build.prop
+2009-01-01 08:00:00 .....           93         4096  etc\cn.prop
+2009-01-01 08:00:00 .....          466         4096  etc\cn_chinamobile.prop
+2009-01-01 08:00:00 .....          465         4096  etc\cn_chinatelecom.prop
+2009-01-01 08:00:00 .....       349525       352256  etc\data_741236.bin
+2009-01-01 08:00:00 .....       349525       352256  etc\data_741237.bin
+2009-01-01 08:00:00 .....         1363         4096  etc\data_741240.bin
+2009-01-01 08:00:00 D....                            etc\device_features
+2009-01-01 08:00:00 D....                            etc\displayconfig
+2009-01-01 08:00:00 .....         1508         4096  etc\eccdata
+2009-01-01 08:00:00 .....            0            0  etc\fs_config_dirs
+2009-01-01 08:00:00 .....            0            0  etc\fs_config_files
+2009-01-01 08:00:00 .....            0            0  etc\group
+2009-01-01 08:00:00 .....            0            0  etc\passwd
+2009-01-01 08:00:00 D....                            etc\permissions
+2009-01-01 08:00:00 D....                            etc\precust_theme
+2009-01-01 08:00:00 D....                            etc\preferred-apps
+2009-01-01 08:00:00 .....         3140         4096  etc\removable_apk_info.xml
+2009-01-01 08:00:00 D....                            etc\security
+2009-01-01 08:00:00 D....                            etc\shader_cache
+2009-01-01 08:00:00 D....                            etc\sysconfig
+2009-01-01 08:00:00 D....                            etc\vintf
+2009-01-01 08:00:00 .....        23317        24576  etc\device_features\evergo.xml
+2009-01-01 08:00:00 .....          519         4096  etc\displayconfig\display_id_0.xml
+2009-01-01 08:00:00 .....         9439        12288  etc\displayconfig\resolution_switch_process_list_backup.xml
+2009-01-01 08:00:00 .....         2169         4096  etc\displayconfig\rhythmic_app_category_list_backup.xml
+2009-01-01 08:00:00 .....          937         4096  etc\permissions\com.android.contacts.xml
+2009-01-01 08:00:00 .....          944         4096  etc\permissions\com.android.imsserviceentitlement.xml
+2009-01-01 08:00:00 .....         1083         4096  etc\permissions\com.android.settings.intelligence.xml
+2009-01-01 08:00:00 .....         1588         4096  etc\permissions\privapp-permissions-miui-product.xml
+2009-01-01 08:00:00 .....        16904        20480  etc\permissions\privapp-permissions-product.xml
+2009-01-01 08:00:00 .....         1466         4096  etc\permissions\product-permissions-mediatek.xml
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\content
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\meta
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\preview
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\rights
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\content\com.miui.gallery
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\content\framework-miui-res
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\content\icons
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\content\launcher
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\content\lockscreen
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\content\plugin_config.xml
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\content\theme
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\content\wallpaper
+2009-01-01 08:00:00 .....          249         4096  etc\precust_theme\theme\.data\content\com.miui.gallery\2ba14164-c216-4817-a830-96d662fab0b4.mrc
+2009-01-01 08:00:00 .....         2527         4096  etc\precust_theme\theme\.data\content\framework-miui-res\9778bc8b-37ad-49cf-a523-6d2ff8ccf8f1.mrc
+2009-01-01 08:00:00 .....      3169340      3170304  etc\precust_theme\theme\.data\content\icons\02179790-09b5-48d9-b7f5-10e45a957ad7.mrc
+2009-01-01 08:00:00 .....        24781        28672  etc\precust_theme\theme\.data\content\launcher\71b056ca-0eb4-4b48-bc8b-2be3d4444173.mrc
+2009-01-01 08:00:00 .....      2262905      2265088  etc\precust_theme\theme\.data\content\lockscreen\3d1ddf3d-23f5-4968-a9a3-f6ec3bf5a259.mrc
+2009-01-01 08:00:00 .....          177         4096  etc\precust_theme\theme\.data\content\plugin_config.xml\168301bb-8582-405b-98e3-b6d4c01f9850.mrc
+2009-01-01 08:00:00 .....            0            0  etc\precust_theme\theme\.data\content\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0.mrc
+2009-01-01 08:00:00 .....      2262905      2265088  etc\precust_theme\theme\.data\content\wallpaper\197f7325-4008-4efd-9f39-06cb49e59ed2.mrc
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\meta\com.miui.gallery
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\meta\framework-miui-res
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\meta\icons
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\meta\launcher
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\meta\lockscreen
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\meta\plugin_config.xml
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\meta\theme
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\meta\wallpaper
+2009-01-01 08:00:00 .....         1602         4096  etc\precust_theme\theme\.data\meta\com.miui.gallery\2ba14164-c216-4817-a830-96d662fab0b4.mrm
+2009-01-01 08:00:00 .....         1603         4096  etc\precust_theme\theme\.data\meta\framework-miui-res\9778bc8b-37ad-49cf-a523-6d2ff8ccf8f1.mrm
+2009-01-01 08:00:00 .....         1780         4096  etc\precust_theme\theme\.data\meta\icons\02179790-09b5-48d9-b7f5-10e45a957ad7.mrm
+2009-01-01 08:00:00 .....         1932         4096  etc\precust_theme\theme\.data\meta\launcher\71b056ca-0eb4-4b48-bc8b-2be3d4444173.mrm
+2009-01-01 08:00:00 .....         1794         4096  etc\precust_theme\theme\.data\meta\lockscreen\3d1ddf3d-23f5-4968-a9a3-f6ec3bf5a259.mrm
+2009-01-01 08:00:00 .....         1602         4096  etc\precust_theme\theme\.data\meta\plugin_config.xml\168301bb-8582-405b-98e3-b6d4c01f9850.mrm
+2009-01-01 08:00:00 .....         4417         8192  etc\precust_theme\theme\.data\meta\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0.mrm
+2009-01-01 08:00:00 .....         1606         4096  etc\precust_theme\theme\.data\meta\wallpaper\197f7325-4008-4efd-9f39-06cb49e59ed2.mrm
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\preview\theme
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\preview\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0
+2009-01-01 08:00:00 .....       261999       262144  etc\precust_theme\theme\.data\preview\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0\en_US_contact_0.jpg
+2009-01-01 08:00:00 .....        37803        40960  etc\precust_theme\theme\.data\preview\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0\en_US_icons_small_0.jpg
+2009-01-01 08:00:00 .....       445480       446464  etc\precust_theme\theme\.data\preview\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0\en_US_launcher_0.jpg
+2009-01-01 08:00:00 .....       399500       401408  etc\precust_theme\theme\.data\preview\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0\en_US_launcher_1.jpg
+2009-01-01 08:00:00 .....       833789       835584  etc\precust_theme\theme\.data\preview\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0\en_US_lockscreen_0.jpg
+2009-01-01 08:00:00 .....       234269       237568  etc\precust_theme\theme\.data\preview\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0\en_US_mms_0.jpg
+2009-01-01 08:00:00 .....       361420       364544  etc\precust_theme\theme\.data\preview\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0\en_US_mms_1.jpg
+2009-01-01 08:00:00 .....       160966       163840  etc\precust_theme\theme\.data\preview\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0\en_US_statusbar_0.jpg
+2009-01-01 08:00:00 .....       569375       573440  etc\precust_theme\theme\.data\preview\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0\en_US_statusbar_1.jpg
+2009-01-01 08:00:00 .....      2756978      2760704  etc\precust_theme\theme\.data\preview\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0\en_US_statusbar_2.jpg
+2009-01-01 08:00:00 .....       257919       258048  etc\precust_theme\theme\.data\preview\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0\preview_contact_0.jpg
+2009-01-01 08:00:00 .....       413148       413696  etc\precust_theme\theme\.data\preview\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0\preview_icons_0.jpg
+2009-01-01 08:00:00 .....        37803        40960  etc\precust_theme\theme\.data\preview\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0\preview_icons_small_0.jpg
+2009-01-01 08:00:00 .....       445310       446464  etc\precust_theme\theme\.data\preview\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0\preview_launcher_0.jpg
+2009-01-01 08:00:00 .....       398622       401408  etc\precust_theme\theme\.data\preview\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0\preview_launcher_1.jpg
+2009-01-01 08:00:00 .....       832935       835584  etc\precust_theme\theme\.data\preview\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0\preview_lockscreen_0.jpg
+2009-01-01 08:00:00 .....       248332       249856  etc\precust_theme\theme\.data\preview\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0\preview_mms_0.jpg
+2009-01-01 08:00:00 .....       316479       319488  etc\precust_theme\theme\.data\preview\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0\preview_mms_1.jpg
+2009-01-01 08:00:00 .....       160027       163840  etc\precust_theme\theme\.data\preview\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0\preview_statusbar_0.jpg
+2009-01-01 08:00:00 .....       591955       593920  etc\precust_theme\theme\.data\preview\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0\preview_statusbar_1.jpg
+2009-01-01 08:00:00 .....       574324       577536  etc\precust_theme\theme\.data\preview\theme\a0ad4c1e-2bad-4639-a8ff-e20e927843b0\preview_statusbar_2.jpg
+2009-01-01 08:00:00 D....                            etc\precust_theme\theme\.data\rights\theme
+2009-01-01 08:00:00 .....         1625         4096  etc\precust_theme\theme\.data\rights\theme\6f36679e641fb0630254c981b26c7cd3b8010ab5.mra
+2009-01-01 08:00:00 D....                            etc\shader_cache\com.android.calendar
+2009-01-01 08:00:00 D....                            etc\shader_cache\com.android.contacts
+2009-01-01 08:00:00 D....                            etc\shader_cache\com.android.fileexplorer
+2009-01-01 08:00:00 D....                            etc\shader_cache\com.android.mms
+2009-01-01 08:00:00 D....                            etc\shader_cache\com.android.settings
+2009-01-01 08:00:00 D....                            etc\shader_cache\com.android.thememanager
+2009-01-01 08:00:00 D....                            etc\shader_cache\com.miui.gallery
+2009-01-01 08:00:00 D....                            etc\shader_cache\com.miui.notes
+2009-01-01 08:00:00 D....                            etc\shader_cache\com.miui.player
+2009-01-01 08:00:00 D....                            etc\shader_cache\com.miui.securitycenter
+2009-01-01 08:00:00 D....                            etc\shader_cache\com.miui.video
+2009-01-01 08:00:00 D....                            etc\shader_cache\com.miui.weather2
+2009-01-01 08:00:00 .....       303060       303104  etc\shader_cache\com.android.calendar\com.android.opengl.shaders_cache
+2009-01-01 08:00:00 .....       281176       282624  etc\shader_cache\com.android.calendar\com.android.skia.shaders_cache
+2009-01-01 08:00:00 .....        46824        49152  etc\shader_cache\com.android.contacts\com.android.opengl.shaders_cache
+2009-01-01 08:00:00 .....        36396        36864  etc\shader_cache\com.android.contacts\com.android.skia.shaders_cache
+2009-01-01 08:00:00 .....        42376        45056  etc\shader_cache\com.android.fileexplorer\com.android.opengl.shaders_cache
+2009-01-01 08:00:00 .....        32404        32768  etc\shader_cache\com.android.fileexplorer\com.android.skia.shaders_cache
+2009-01-01 08:00:00 .....        49516        53248  etc\shader_cache\com.android.mms\com.android.opengl.shaders_cache
+2009-01-01 08:00:00 .....        43108        45056  etc\shader_cache\com.android.mms\com.android.skia.shaders_cache
+2009-01-01 08:00:00 .....        79632        81920  etc\shader_cache\com.android.settings\com.android.opengl.shaders_cache
+2009-01-01 08:00:00 .....        71288        73728  etc\shader_cache\com.android.settings\com.android.skia.shaders_cache
+2009-01-01 08:00:00 .....        73048        73728  etc\shader_cache\com.android.thememanager\com.android.opengl.shaders_cache
+2009-01-01 08:00:00 .....        67112        69632  etc\shader_cache\com.android.thememanager\com.android.skia.shaders_cache
+2009-01-01 08:00:00 .....        39952        40960  etc\shader_cache\com.miui.gallery\com.android.opengl.shaders_cache
+2009-01-01 08:00:00 .....        31220        32768  etc\shader_cache\com.miui.gallery\com.android.skia.shaders_cache
+2009-01-01 08:00:00 .....        36028        36864  etc\shader_cache\com.miui.notes\com.android.opengl.shaders_cache
+2009-01-01 08:00:00 .....        32688        32768  etc\shader_cache\com.miui.notes\com.android.skia.shaders_cache
+2009-01-01 08:00:00 .....       139308       143360  etc\shader_cache\com.miui.player\com.android.opengl.shaders_cache
+2009-01-01 08:00:00 .....       128048       131072  etc\shader_cache\com.miui.player\com.android.skia.shaders_cache
+2009-01-01 08:00:00 .....       117504       118784  etc\shader_cache\com.miui.securitycenter\com.android.opengl.shaders_cache
+2009-01-01 08:00:00 .....       106328       106496  etc\shader_cache\com.miui.securitycenter\com.android.skia.shaders_cache
+2009-01-01 08:00:00 .....       125896       126976  etc\shader_cache\com.miui.video\com.android.opengl.shaders_cache
+2009-01-01 08:00:00 .....       102920       106496  etc\shader_cache\com.miui.video\com.android.skia.shaders_cache
+2009-01-01 08:00:00 .....       157912       159744  etc\shader_cache\com.miui.weather2\com.android.opengl.shaders_cache
+2009-01-01 08:00:00 .....        72216        73728  etc\shader_cache\com.miui.weather2\com.android.skia.shaders_cache
+2009-01-01 08:00:00 .....          997         4096  etc\sysconfig\preinstalled-packages-platform-handheld-product.xml
+2009-01-01 08:00:00 .....        12121        12288  etc\sysconfig\preinstalled-packages-platform-overlays.xml
+2009-01-01 08:00:00 .....        20105        20480  etc\vintf\compatibility_matrix.xml
+2009-01-01 08:00:00 D....                            media\audio
+2009-01-01 08:00:00 .....       193662       196608  media\bootanimation.zip
+2009-01-01 08:00:00 D....                            media\theme
+2009-01-01 08:00:00 D....                            media\wallpaper
+2009-01-01 08:00:00 D....                            media\audio\alarms
+2009-01-01 08:00:00 D....                            media\audio\notifications
+2009-01-01 08:00:00 D....                            media\audio\ringtones
+2009-01-01 08:00:00 D....                            media\audio\ui
+2009-01-01 08:00:00 .....        27143        28672  media\audio\alarms\AlarmClock.ogg
+2009-01-01 08:00:00 .....        13626        16384  media\audio\alarms\Beep.ogg
+2009-01-01 08:00:00 .....       494510       495616  media\audio\alarms\Breeze.ogg
+2009-01-01 08:00:00 .....        73714        73728  media\audio\alarms\Chimes.ogg
+2009-01-01 08:00:00 .....      1363672      1363968  media\audio\alarms\Daydream.ogg
+2009-01-01 08:00:00 .....      2698619      2699264  media\audio\alarms\Dewdrops.ogg
+2009-01-01 08:00:00 .....      2061955      2064384  media\audio\alarms\Fireflies.ogg
+2009-01-01 08:00:00 .....       335292       335872  media\audio\alarms\Morning.ogg
+2009-01-01 08:00:00 .....       544565       544768  media\audio\alarms\Sunrise.ogg
+2009-01-01 08:00:00 .....         9878        12288  media\audio\notifications\Bottle.ogg
+2009-01-01 08:00:00 .....         8183         8192  media\audio\notifications\Bubble.ogg
+2009-01-01 08:00:00 .....        12236        12288  media\audio\notifications\Bullfrog.ogg
+2009-01-01 08:00:00 .....        10133        12288  media\audio\notifications\Burst.ogg
+2009-01-01 08:00:00 .....         8879        12288  media\audio\notifications\Chirp.ogg
+2009-01-01 08:00:00 .....         6792         8192  media\audio\notifications\Clank.ogg
+2009-01-01 08:00:00 .....        56218        57344  media\audio\notifications\Crystal.ogg
+2009-01-01 08:00:00 .....        46248        49152  media\audio\notifications\FadeIn.ogg
+2009-01-01 08:00:00 .....        51025        53248  media\audio\notifications\FadeOut.ogg
+2009-01-01 08:00:00 .....        57096        57344  media\audio\notifications\Flute.ogg
+2009-01-01 08:00:00 .....        37842        40960  media\audio\notifications\Fresh.ogg
+2009-01-01 08:00:00 .....         9585        12288  media\audio\notifications\Frog.ogg
+2009-01-01 08:00:00 .....       166497       167936  media\audio\notifications\Guitar.ogg
+2009-01-01 08:00:00 .....        67796        69632  media\audio\notifications\Harp.ogg
+2009-01-01 08:00:00 .....        14928        16384  media\audio\notifications\Moment.ogg
+2009-01-01 08:00:00 .....        34172        36864  media\audio\notifications\NotificationXylophone.ogg
+2009-01-01 08:00:00 .....        10183        12288  media\audio\notifications\Potion.ogg
+2009-01-01 08:00:00 .....        68272        69632  media\audio\notifications\Radar.ogg
+2009-01-01 08:00:00 .....         8706        12288  media\audio\notifications\Spring.ogg
+2009-01-01 08:00:00 .....        29663        32768  media\audio\notifications\Swoosh.ogg
+2009-01-01 08:00:00 .....        31422        32768  media\audio\notifications\WindChime.ogg
+2009-01-01 08:00:00 .....      1100484      1101824  media\audio\ringtones\AcousticGuitar.ogg
+2009-01-01 08:00:00 .....       587000       589824  media\audio\ringtones\Atlantis.ogg
+2009-01-01 08:00:00 .....       650160       651264  media\audio\ringtones\Candy.ogg
+2009-01-01 08:00:00 .....      1571460      1572864  media\audio\ringtones\Carousel.ogg
+2009-01-01 08:00:00 .....       362688       364544  media\audio\ringtones\Celesta.ogg
+2009-01-01 08:00:00 .....       803409       806912  media\audio\ringtones\Childhood.ogg
+2009-01-01 08:00:00 .....       264305       266240  media\audio\ringtones\Country.ogg
+2009-01-01 08:00:00 .....       174794       176128  media\audio\ringtones\Cowboy.ogg
+2009-01-01 08:00:00 .....       287271       290816  media\audio\ringtones\DigitalUniverse.ogg
+2009-01-01 08:00:00 .....       680705       684032  media\audio\ringtones\Fairyland.ogg
+2009-01-01 08:00:00 .....       196556       196608  media\audio\ringtones\Fantasy.ogg
+2009-01-01 08:00:00 .....       387260       389120  media\audio\ringtones\FieldTrip.ogg
+2009-01-01 08:00:00 .....       584933       585728  media\audio\ringtones\Glee.ogg
+2009-01-01 08:00:00 .....       753762       757760  media\audio\ringtones\IceLatte.ogg
+2009-01-01 08:00:00 .....       131748       135168  media\audio\ringtones\Kungfu.ogg
+2009-01-01 08:00:00 .....       503282       503808  media\audio\ringtones\Lollipop.ogg
+2009-01-01 08:00:00 .....       902050       905216  media\audio\ringtones\Mi.ogg
+2009-01-01 08:00:00 .....      1868884      1871872  media\audio\ringtones\MiHouse.ogg
+2009-01-01 08:00:00 .....      2421756      2424832  media\audio\ringtones\MiJazz.ogg
+2009-01-01 08:00:00 .....      1391178      1392640  media\audio\ringtones\MiRemix.ogg
+2009-01-01 08:00:00 .....       143132       143360  media\audio\ringtones\MountainSpring.ogg
+2009-01-01 08:00:00 .....       370061       372736  media\audio\ringtones\Orange.ogg
+2009-01-01 08:00:00 .....       242780       245760  media\audio\ringtones\Reveries.ogg
+2009-01-01 08:00:00 .....       677303       679936  media\audio\ringtones\SpaceAge.ogg
+2009-01-01 08:00:00 .....       859069       860160  media\audio\ringtones\ToyRobot.ogg
+2009-01-01 08:00:00 .....       512384       516096  media\audio\ringtones\Vigor.ogg
+2009-01-01 08:00:00 D....                            media\audio\ui\Africa
+2009-01-01 08:00:00 .....        16806        20480  media\audio\ui\AfricaAnimals_preview.ogg
+2009-01-01 08:00:00 D....                            media\audio\ui\Amazon
+2009-01-01 08:00:00 .....        10972        12288  media\audio\ui\AmazonAnimals_preview.ogg
+2009-01-01 08:00:00 .....        20711        24576  media\audio\ui\ArcticAnimals_preview.ogg
+2009-01-01 08:00:00 D....                            media\audio\ui\Australia
+2009-01-01 08:00:00 .....        17402        20480  media\audio\ui\AustraliaAnimals_preview.ogg
+2009-01-01 08:00:00 .....        14371        16384  media\audio\ui\BirdCicadaNotificationDay1.ogg
+2009-01-01 08:00:00 .....        17230        20480  media\audio\ui\BirdCicadaNotificationDay2.ogg
+2009-01-01 08:00:00 .....        17284        20480  media\audio\ui\BirdCicadaNotificationDay3.ogg
+2009-01-01 08:00:00 .....        14529        16384  media\audio\ui\BirdCicadaNotificationDay4.ogg
+2009-01-01 08:00:00 .....        14626        16384  media\audio\ui\BirdCicadaNotificationDay5.ogg
+2009-01-01 08:00:00 .....        18858        20480  media\audio\ui\BirdCicadaNotificationDay6.ogg
+2009-01-01 08:00:00 .....        19332        20480  media\audio\ui\BirdCicadaNotificationDay7.ogg
+2009-01-01 08:00:00 .....        19647        20480  media\audio\ui\BirdCicadaNotificationDay8.ogg
+2009-01-01 08:00:00 .....        18766        20480  media\audio\ui\BirdCicadaNotificationEvening1.ogg
+2009-01-01 08:00:00 .....        18602        20480  media\audio\ui\BirdCicadaNotificationEvening2.ogg
+2009-01-01 08:00:00 .....        14534        16384  media\audio\ui\BirdCicadaNotificationEvening3.ogg
+2009-01-01 08:00:00 .....        14503        16384  media\audio\ui\BirdCicadaNotificationEvening4.ogg
+2009-01-01 08:00:00 .....        15383        16384  media\audio\ui\BirdCicadaNotificationEvening5.ogg
+2009-01-01 08:00:00 .....        14371        16384  media\audio\ui\BirdCicadaNotificationMidday1.ogg
+2009-01-01 08:00:00 .....        14529        16384  media\audio\ui\BirdCicadaNotificationMidday2.ogg
+2009-01-01 08:00:00 .....        19332        20480  media\audio\ui\BirdCicadaNotificationMidday3.ogg
+2009-01-01 08:00:00 .....        13633        16384  media\audio\ui\BirdCicadaNotificationNight1.ogg
+2009-01-01 08:00:00 .....        14727        16384  media\audio\ui\BirdCicadaNotificationNight2.ogg
+2009-01-01 08:00:00 .....        23479        24576  media\audio\ui\BirdCicadaNotificationSeqDayNight1.ogg
+2009-01-01 08:00:00 .....        27334        28672  media\audio\ui\BirdCicadaNotificationSeqDayNight2.ogg
+2009-01-01 08:00:00 .....        23643        24576  media\audio\ui\BirdCicada_preview.ogg
+2009-01-01 08:00:00 .....        19277        20480  media\audio\ui\Bird_Notification_1.ogg
+2009-01-01 08:00:00 .....        14529        16384  media\audio\ui\Bird_Notification_2.ogg
+2009-01-01 08:00:00 .....        18766        20480  media\audio\ui\Cicada_Notification_1.ogg
+2009-01-01 08:00:00 .....        14503        16384  media\audio\ui\Cicada_Notification_2.ogg
+2009-01-01 08:00:00 .....        22869        24576  media\audio\ui\Delete.ogg
+2009-01-01 08:00:00 .....         7614         8192  media\audio\ui\Effect_Tick.ogg
+2009-01-01 08:00:00 D....                            media\audio\ui\Galapagos
+2009-01-01 08:00:00 .....        48808        49152  media\audio\ui\HeiHei.mp3
+2009-01-01 08:00:00 .....         6275         8192  media\audio\ui\InCallNotification.ogg
+2009-01-01 08:00:00 .....        59284        61440  media\audio\ui\IncomingMessage.ogg
+2009-01-01 08:00:00 .....         4633         8192  media\audio\ui\KeypressDelete.ogg
+2009-01-01 08:00:00 .....        19021        20480  media\audio\ui\KeypressReturn.ogg
+2009-01-01 08:00:00 .....         4833         8192  media\audio\ui\KeypressSpacebar.ogg
+2009-01-01 08:00:00 .....         4605         8192  media\audio\ui\KeypressStandard.ogg
+2009-01-01 08:00:00 .....         7439         8192  media\audio\ui\Lock.ogg
+2009-01-01 08:00:00 .....        18758        20480  media\audio\ui\LowBattery.ogg
+2009-01-01 08:00:00 .....       289076       290816  media\audio\ui\MIUI_Ringtone_Special_Service.ogg
+2009-01-01 08:00:00 .....        27748        28672  media\audio\ui\MessageSendOut.ogg
+2009-01-01 08:00:00 .....         6515         8192  media\audio\ui\MessageSending.ogg
+2009-01-01 08:00:00 .....        49789        53248  media\audio\ui\MessageSent.ogg
+2009-01-01 08:00:00 .....        28052        28672  media\audio\ui\MusicShake.ogg
+2009-01-01 08:00:00 .....         6445         8192  media\audio\ui\NumberPickerValueChange.ogg
+2009-01-01 08:00:00 D....                            media\audio\ui\PolarRegion
+2009-01-01 08:00:00 D....                            media\audio\ui\SouthWestMountain
+2009-01-01 08:00:00 .....        28295        28672  media\audio\ui\StoneSkimmingDay1.ogg
+2009-01-01 08:00:00 .....        25711        28672  media\audio\ui\StoneSkimmingDay2.ogg
+2009-01-01 08:00:00 .....        25543        28672  media\audio\ui\StoneSkimmingDay3.ogg
+2009-01-01 08:00:00 .....        26809        28672  media\audio\ui\StoneSkimmingDay4.ogg
+2009-01-01 08:00:00 .....        25711        28672  media\audio\ui\StoneSkimming_preview.ogg
+2009-01-01 08:00:00 .....         7298         8192  media\audio\ui\SystemDelete.ogg
+2009-01-01 08:00:00 .....        17932        20480  media\audio\ui\SystemError.ogg
+2009-01-01 08:00:00 .....         9179        12288  media\audio\ui\SystemTurnOff.ogg
+2009-01-01 08:00:00 .....         7000         8192  media\audio\ui\Unlock.ogg
+2009-01-01 08:00:00 .....         6045         8192  media\audio\ui\VideoRecord.ogg
+2009-01-01 08:00:00 .....         6045         8192  media\audio\ui\VideoStop.ogg
+2009-01-01 08:00:00 .....         8370        12288  media\audio\ui\WaterDropNotificationDay1.ogg
+2009-01-01 08:00:00 .....         8191         8192  media\audio\ui\WaterDropNotificationDay2.ogg
+2009-01-01 08:00:00 .....         7761         8192  media\audio\ui\WaterDropNotificationDay3.ogg
+2009-01-01 08:00:00 .....        10050        12288  media\audio\ui\WaterDropNotificationEvening1.ogg
+2009-01-01 08:00:00 .....        10704        12288  media\audio\ui\WaterDropNotificationEvening2.ogg
+2009-01-01 08:00:00 .....         9621        12288  media\audio\ui\WaterDropNotificationEvening3.ogg
+2009-01-01 08:00:00 .....         6791         8192  media\audio\ui\WaterDropNotificationMidday1.ogg
+2009-01-01 08:00:00 .....         6180         8192  media\audio\ui\WaterDropNotificationMidday2.ogg
+2009-01-01 08:00:00 .....         6199         8192  media\audio\ui\WaterDropNotificationMidday3.ogg
+2009-01-01 08:00:00 .....         6084         8192  media\audio\ui\WaterDropNotificationNight1.ogg
+2009-01-01 08:00:00 .....         5943         8192  media\audio\ui\WaterDropNotificationNight2.ogg
+2009-01-01 08:00:00 .....         5940         8192  media\audio\ui\WaterDropNotificationNight3.ogg
+2009-01-01 08:00:00 .....        11057        12288  media\audio\ui\WaterDropNotificationSeqAllDay1.ogg
+2009-01-01 08:00:00 .....        18454        20480  media\audio\ui\WaterDrop_preview.ogg
+2009-01-01 08:00:00 .....         8301         8192  media\audio\ui\Water_Notification_Day.ogg
+2009-01-01 08:00:00 .....         9107        12288  media\audio\ui\Water_Notification_Evening.ogg
+2009-01-01 08:00:00 .....         5436         8192  media\audio\ui\Water_Notification_Midday.ogg
+2009-01-01 08:00:00 .....         6136         8192  media\audio\ui\Water_Notification_Night.ogg
+2009-01-01 08:00:00 .....        11116        12288  media\audio\ui\camera_click.ogg
+2009-01-01 08:00:00 .....         5189         8192  media\audio\ui\camera_focus.ogg
+2009-01-01 08:00:00 .....        37444        40960  media\audio\ui\charge_wireless.ogg
+2009-01-01 08:00:00 .....        84444        86016  media\audio\ui\charging.ogg
+2009-01-01 08:00:00 .....         7589         8192  media\audio\ui\disconnect.ogg
+2009-01-01 08:00:00 .....       303304       307200  media\audio\ui\dynamic_alarm_speech.ogg
+2009-01-01 08:00:00 .....        21788        24576  media\audio\ui\flashlight.ogg
+2009-01-01 08:00:00 .....       711401       712704  media\audio\ui\miui_week_ringtone.ogg
+2009-01-01 08:00:00 .....        18454        20480  media\audio\ui\relieve.ogg
+2009-01-01 08:00:00 .....         7708         8192  media\audio\ui\screenshot.ogg
+2009-01-01 08:00:00 .....        22905        24576  media\audio\ui\screenshot_kr.ogg
+2009-01-01 08:00:00 .....        20651        24576  media\audio\ui\Africa\AfricanBushElephant.ogg
+2009-01-01 08:00:00 .....        21501        24576  media\audio\ui\Africa\AfricanWhite-backedVulture.ogg
+2009-01-01 08:00:00 .....        20236        20480  media\audio\ui\Africa\Black-BackedJackal.ogg
+2009-01-01 08:00:00 .....        20073        20480  media\audio\ui\Africa\Black-HeadedBulbul.ogg
+2009-01-01 08:00:00 .....        20350        20480  media\audio\ui\Africa\ChacmaBaboon.ogg
+2009-01-01 08:00:00 .....        20018        20480  media\audio\ui\Africa\Cheetah.ogg
+2009-01-01 08:00:00 .....        20024        20480  media\audio\ui\Africa\CommonOstrich.ogg
+2009-01-01 08:00:00 .....        20032        20480  media\audio\ui\Africa\CrownedHornbill.ogg
+2009-01-01 08:00:00 .....        20280        20480  media\audio\ui\Africa\EgyptianGoose.ogg
+2009-01-01 08:00:00 .....        16040        16384  media\audio\ui\Africa\Golden-rumpedTinkerbird.ogg
+2009-01-01 08:00:00 .....        20133        20480  media\audio\ui\Africa\HelmetedGuineafowl.ogg
+2009-01-01 08:00:00 .....        21261        24576  media\audio\ui\Africa\Hippopotamus.ogg
+2009-01-01 08:00:00 .....        20234        20480  media\audio\ui\Africa\Leopard.ogg
+2009-01-01 08:00:00 .....        20440        20480  media\audio\ui\Africa\Lion.ogg
+2009-01-01 08:00:00 .....        20262        20480  media\audio\ui\Africa\MarabouStork.ogg
+2009-01-01 08:00:00 .....        20016        20480  media\audio\ui\Africa\NorthWhiteRhinoceros.ogg
+2009-01-01 08:00:00 .....        13860        16384  media\audio\ui\Africa\OliveBaboon.ogg
+2009-01-01 08:00:00 .....        20258        20480  media\audio\ui\Africa\PiedCrow.ogg
+2009-01-01 08:00:00 .....        20027        20480  media\audio\ui\Africa\PlainsZebra.ogg
+2009-01-01 08:00:00 .....        20089        20480  media\audio\ui\Africa\Red-billedHornbill.ogg
+2009-01-01 08:00:00 .....        20335        20480  media\audio\ui\Africa\SacredIbis.ogg
+2009-01-01 08:00:00 .....        20236        20480  media\audio\ui\Africa\SouthernGroundHornbill.ogg
+2009-01-01 08:00:00 .....        20012        20480  media\audio\ui\Africa\SpottedHyaena.ogg
+2009-01-01 08:00:00 .....        31730        32768  media\audio\ui\Africa\Spur-wingedPlover.ogg
+2009-01-01 08:00:00 .....        20023        20480  media\audio\ui\Africa\SuperbStarling.ogg
+2009-01-01 08:00:00 .....        41098        45056  media\audio\ui\Africa\TreeHyrax.ogg
+2009-01-01 08:00:00 .....        20331        20480  media\audio\ui\Africa\VervetMonkey.ogg
+2009-01-01 08:00:00 .....        22257        24576  media\audio\ui\Africa\Yellow-neckedSpurfowl.ogg
+2009-01-01 08:00:00 .....        20069        20480  media\audio\ui\Amazon\BlackHowlerMonkey.ogg
+2009-01-01 08:00:00 .....        20307        20480  media\audio\ui\Amazon\BluePoisonDartFrog.ogg
+2009-01-01 08:00:00 .....        20251        20480  media\audio\ui\Amazon\Capybara.ogg
+2009-01-01 08:00:00 .....        20050        20480  media\audio\ui\Amazon\GiantOtter.ogg
+2009-01-01 08:00:00 .....        20250        20480  media\audio\ui\Amazon\Golden-HeadedLionTamarin.ogg
+2009-01-01 08:00:00 .....        20016        20480  media\audio\ui\Amazon\HarpyEagle.ogg
+2009-01-01 08:00:00 .....        20158        20480  media\audio\ui\Amazon\Jaguar.ogg
+2009-01-01 08:00:00 .....        20017        20480  media\audio\ui\Amazon\Kinkajou.ogg
+2009-01-01 08:00:00 .....        20023        20480  media\audio\ui\Amazon\Nine-BandedArmadillo.ogg
+2009-01-01 08:00:00 .....        20019        20480  media\audio\ui\Amazon\Ocelot.ogg
+2009-01-01 08:00:00 .....        20327        20480  media\audio\ui\Amazon\Orange-WingedAmazon.ogg
+2009-01-01 08:00:00 .....        21370        24576  media\audio\ui\Amazon\ScarletMacaw.ogg
+2009-01-01 08:00:00 .....        20149        20480  media\audio\ui\Amazon\TocoToucan.ogg
+2009-01-01 08:00:00 .....        20024        20480  media\audio\ui\Amazon\Two-ToedSloths.ogg
+2009-01-01 08:00:00 .....        20238        20480  media\audio\ui\Australia\BlackSwan.ogg
+2009-01-01 08:00:00 .....        23421        24576  media\audio\ui\Australia\Butcher.ogg
+2009-01-01 08:00:00 .....        16749        20480  media\audio\ui\Australia\CommonBrushtail.ogg
+2009-01-01 08:00:00 .....        21269        24576  media\audio\ui\Australia\EasternGreyKangaroo.ogg
+2009-01-01 08:00:00 .....        12745        16384  media\audio\ui\Australia\Emu.ogg
+2009-01-01 08:00:00 .....        32738        32768  media\audio\ui\Australia\FlyingFox.ogg
+2009-01-01 08:00:00 .....        17523        20480  media\audio\ui\Australia\Koala.ogg
+2009-01-01 08:00:00 .....        20017        20480  media\audio\ui\Australia\LaughingKookaburra.ogg
+2009-01-01 08:00:00 .....        29746        32768  media\audio\ui\Australia\Magpie.ogg
+2009-01-01 08:00:00 .....        20067        20480  media\audio\ui\Australia\PetaurusBreviceps.ogg
+2009-01-01 08:00:00 .....        20089        20480  media\audio\ui\Australia\Platypus.ogg
+2009-01-01 08:00:00 .....        20281        20480  media\audio\ui\Australia\TasmanianDevil.ogg
+2009-01-01 08:00:00 .....        20123        20480  media\audio\ui\Australia\TasmanianNativeHen.ogg
+2009-01-01 08:00:00 .....        14465        16384  media\audio\ui\Australia\Whipbird.ogg
+2009-01-01 08:00:00 .....        21173        24576  media\audio\ui\Australia\White-BelliedSeaEagle.ogg
+2009-01-01 08:00:00 .....        20020        20480  media\audio\ui\Australia\Wombat.ogg
+2009-01-01 08:00:00 .....        30873        32768  media\audio\ui\Galapagos\BrownPelican.ogg
+2009-01-01 08:00:00 .....        30919        32768  media\audio\ui\Galapagos\GalapagosCormorant.ogg
+2009-01-01 08:00:00 .....        31810        32768  media\audio\ui\Galapagos\GalapagosHawk.ogg
+2009-01-01 08:00:00 .....        24743        28672  media\audio\ui\Galapagos\GalapagosMockingbird.ogg
+2009-01-01 08:00:00 .....        39018        40960  media\audio\ui\Galapagos\GalapagosPenguin.ogg
+2009-01-01 08:00:00 .....        40186        40960  media\audio\ui\Galapagos\GeospizaConirostris.ogg
+2009-01-01 08:00:00 .....        43590        45056  media\audio\ui\Galapagos\GreatFrigatebird.ogg
+2009-01-01 08:00:00 .....        39772        40960  media\audio\ui\Galapagos\GreenWarbler-Finch.ogg
+2009-01-01 08:00:00 .....        30425        32768  media\audio\ui\Galapagos\LargeGround-Finch.ogg
+2009-01-01 08:00:00 .....        29230        32768  media\audio\ui\Galapagos\MagnificentFrigatebird.ogg
+2009-01-01 08:00:00 .....        32432        32768  media\audio\ui\Galapagos\MediumTree-Finch.ogg
+2009-01-01 08:00:00 .....        31037        32768  media\audio\ui\Galapagos\NazcaBooby.ogg
+2009-01-01 08:00:00 .....        50937        53248  media\audio\ui\Galapagos\Red-BilledTropicbird.ogg
+2009-01-01 08:00:00 .....        24171        24576  media\audio\ui\Galapagos\Short-EaredOwl.ogg
+2009-01-01 08:00:00 .....        22729        24576  media\audio\ui\Galapagos\SmallGround-Finch.ogg
+2009-01-01 08:00:00 .....        26527        28672  media\audio\ui\Galapagos\VampireFinch.ogg
+2009-01-01 08:00:00 .....        54548        57344  media\audio\ui\Galapagos\WavedAlbatross.ogg
+2009-01-01 08:00:00 .....        16629        20480  media\audio\ui\PolarRegion\AntarcticShag.ogg
+2009-01-01 08:00:00 .....        20113        20480  media\audio\ui\PolarRegion\ArcticFox.ogg
+2009-01-01 08:00:00 .....        20862        24576  media\audio\ui\PolarRegion\ArcticWolf.ogg
+2009-01-01 08:00:00 .....        20018        20480  media\audio\ui\PolarRegion\CanadaGoose.ogg
+2009-01-01 08:00:00 .....        11619        12288  media\audio\ui\PolarRegion\ChinstrapPenguin.ogg
+2009-01-01 08:00:00 .....        20229        20480  media\audio\ui\PolarRegion\DallSheep.ogg
+2009-01-01 08:00:00 .....        17494        20480  media\audio\ui\PolarRegion\ElephantSeal.ogg
+2009-01-01 08:00:00 .....        20884        24576  media\audio\ui\PolarRegion\Elk.ogg
+2009-01-01 08:00:00 .....        13990        16384  media\audio\ui\PolarRegion\EmperorPenguin.ogg
+2009-01-01 08:00:00 .....        20030        20480  media\audio\ui\PolarRegion\Ermine.ogg
+2009-01-01 08:00:00 .....        20799        24576  media\audio\ui\PolarRegion\HarpSeal.ogg
+2009-01-01 08:00:00 .....        20023        20480  media\audio\ui\PolarRegion\Long-TailedJaeger.ogg
+2009-01-01 08:00:00 .....        20019        20480  media\audio\ui\PolarRegion\Moose.ogg
+2009-01-01 08:00:00 .....        20961        24576  media\audio\ui\PolarRegion\MusOx.ogg
+2009-01-01 08:00:00 .....        20112        20480  media\audio\ui\PolarRegion\Narwhal.ogg
+2009-01-01 08:00:00 .....        20076        20480  media\audio\ui\PolarRegion\NorwayLemmings.ogg
+2009-01-01 08:00:00 .....        22021        24576  media\audio\ui\PolarRegion\Orca.ogg
+2009-01-01 08:00:00 .....        20034        20480  media\audio\ui\PolarRegion\ParasiticJaeger.ogg
+2009-01-01 08:00:00 .....        20361        20480  media\audio\ui\PolarRegion\PolarBear.ogg
+2009-01-01 08:00:00 .....        20334        20480  media\audio\ui\PolarRegion\PomarineJaeger.ogg
+2009-01-01 08:00:00 .....        20017        20480  media\audio\ui\PolarRegion\Puffin.ogg
+2009-01-01 08:00:00 .....        21959        24576  media\audio\ui\PolarRegion\Sanderling.ogg
+2009-01-01 08:00:00 .....        14696        16384  media\audio\ui\PolarRegion\SeaOtter.ogg
+2009-01-01 08:00:00 .....        20210        20480  media\audio\ui\PolarRegion\SnowyOwl.ogg
+2009-01-01 08:00:00 .....        20068        20480  media\audio\ui\PolarRegion\Walrus.ogg
+2009-01-01 08:00:00 .....        18332        20480  media\audio\ui\PolarRegion\WeddellSeal.ogg
+2009-01-01 08:00:00 .....        21296        24576  media\audio\ui\PolarRegion\WillowGrouse.ogg
+2009-01-01 08:00:00 .....        48191        49152  media\audio\ui\SouthWestMountain\AsianBadger.ogg
+2009-01-01 08:00:00 .....        15211        16384  media\audio\ui\SouthWestMountain\AsianBlackBear.ogg
+2009-01-01 08:00:00 .....        47547        49152  media\audio\ui\SouthWestMountain\Black-NeckedCrane.ogg
+2009-01-01 08:00:00 .....        24978        28672  media\audio\ui\SouthWestMountain\GoldenEagle.ogg
+2009-01-01 08:00:00 .....        32754        32768  media\audio\ui\SouthWestMountain\GreenPeacock.ogg
+2009-01-01 08:00:00 .....        25039        28672  media\audio\ui\SouthWestMountain\Lynx.ogg
+2009-01-01 08:00:00 .....        29617        32768  media\audio\ui\SouthWestMountain\MaskedPalmCivet.ogg
+2009-01-01 08:00:00 .....        34762        36864  media\audio\ui\SouthWestMountain\OtocolobusManul.ogg
+2009-01-01 08:00:00 .....        29697        32768  media\audio\ui\SouthWestMountain\Panda.ogg
+2009-01-01 08:00:00 .....        14119        16384  media\audio\ui\SouthWestMountain\RedFox.ogg
+2009-01-01 08:00:00 .....        28625        28672  media\audio\ui\SouthWestMountain\RedPanda.ogg
+2009-01-01 08:00:00 .....        19089        20480  media\audio\ui\SouthWestMountain\SilverPheasant.ogg
+2009-01-01 08:00:00 .....        30269        32768  media\audio\ui\SouthWestMountain\SkywalkerHoolockGibbon.ogg
+2009-01-01 08:00:00 .....        49576        53248  media\audio\ui\SouthWestMountain\SnowLeopard.ogg
+2009-01-01 08:00:00 .....        43841        45056  media\audio\ui\SouthWestMountain\WildBoar.ogg
+2009-01-01 08:00:00 .....        42836        45056  media\audio\ui\SouthWestMountain\Wolf.ogg
+2009-01-01 08:00:00 .....        31256        32768  media\audio\ui\SouthWestMountain\Yellow-throatedMarten.ogg
+2009-01-01 08:00:00 .....        21047        24576  media\audio\ui\SouthWestMountain\YunnanSnub-NosedMonkey.ogg
+2009-01-01 08:00:00 D....                            media\theme\.data
+2009-01-01 08:00:00 .....     15172111     15175680  media\theme\MILanProVF.mtz
+2009-01-01 08:00:00 .....          179         4096  media\theme\custom_online_ids.mrm
+2009-01-01 08:00:00 D....                            media\theme\default
+2009-01-01 08:00:00 .....           22         4096  media\theme\default.mtz
+2009-01-01 08:00:00 .....            0            0  media\theme\icons_version_1
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons
+2009-01-01 08:00:00 .....        12578        16384  media\theme\theme_compatibility.xml
+2009-01-01 08:00:00 D....                            media\theme\.data\content
+2009-01-01 08:00:00 D....                            media\theme\.data\meta
+2009-01-01 08:00:00 D....                            media\theme\.data\preview
+2009-01-01 08:00:00 D....                            media\theme\.data\rights
+2009-01-01 08:00:00 D....                            media\theme\.data\content\clock_1x2
+2009-01-01 08:00:00 D....                            media\theme\.data\content\clock_1x4
+2009-01-01 08:00:00 D....                            media\theme\.data\content\clock_2x2
+2009-01-01 08:00:00 D....                            media\theme\.data\content\clock_2x4
+2009-01-01 08:00:00 D....                            media\theme\.data\content\clock_3x4
+2009-01-01 08:00:00 D....                            media\theme\.data\content\dual_clock_2x4
+2009-01-01 08:00:00 D....                            media\theme\.data\content\dual_clock_3x4
+2009-01-01 08:00:00 D....                            media\theme\.data\content\photoframe_2x2
+2009-01-01 08:00:00 D....                            media\theme\.data\content\photoframe_2x4
+2009-01-01 08:00:00 D....                            media\theme\.data\content\photoframe_4x4
+2009-01-01 08:00:00 .....        76828        77824  media\theme\.data\content\clock_1x2\clock.mrc
+2009-01-01 08:00:00 .....         8200        12288  media\theme\.data\content\clock_1x4\clock.mrc
+2009-01-01 08:00:00 .....        53640        57344  media\theme\.data\content\clock_2x2\clock.mrc
+2009-01-01 08:00:00 .....        33094        36864  media\theme\.data\content\clock_2x2\simple_clock.mrc
+2009-01-01 08:00:00 .....         3769         4096  media\theme\.data\content\clock_2x4\classical_clock.mrc
+2009-01-01 08:00:00 .....        69127        69632  media\theme\.data\content\clock_2x4\clock.mrc
+2009-01-01 08:00:00 .....       156219       159744  media\theme\.data\content\clock_2x4\clock_2x4.mrc
+2009-01-01 08:00:00 .....         6214         8192  media\theme\.data\content\clock_3x4\clock.mrc
+2009-01-01 08:00:00 .....        33615        36864  media\theme\.data\content\dual_clock_2x4\dual_clock.mrc
+2009-01-01 08:00:00 .....        33615        36864  media\theme\.data\content\dual_clock_3x4\dual_clock.mrc
+2009-01-01 08:00:00 .....        52338        53248  media\theme\.data\content\photoframe_2x2\photoframe.mrc
+2009-01-01 08:00:00 .....        84799        86016  media\theme\.data\content\photoframe_2x4\photoframe.mrc
+2009-01-01 08:00:00 .....       183643       184320  media\theme\.data\content\photoframe_4x4\photoframe.mrc
+2009-01-01 08:00:00 D....                            media\theme\.data\meta\alarm
+2009-01-01 08:00:00 D....                            media\theme\.data\meta\bootanimation
+2009-01-01 08:00:00 D....                            media\theme\.data\meta\bootaudio
+2009-01-01 08:00:00 D....                            media\theme\.data\meta\clock_1x2
+2009-01-01 08:00:00 D....                            media\theme\.data\meta\clock_2x2
+2009-01-01 08:00:00 D....                            media\theme\.data\meta\clock_2x4
+2009-01-01 08:00:00 D....                            media\theme\.data\meta\contact
+2009-01-01 08:00:00 D....                            media\theme\.data\meta\fonts
+2009-01-01 08:00:00 D....                            media\theme\.data\meta\fonts_fallback
+2009-01-01 08:00:00 D....                            media\theme\.data\meta\icons
+2009-01-01 08:00:00 D....                            media\theme\.data\meta\launcher
+2009-01-01 08:00:00 D....                            media\theme\.data\meta\lockscreen
+2009-01-01 08:00:00 D....                            media\theme\.data\meta\lockstyle
+2009-01-01 08:00:00 D....                            media\theme\.data\meta\mms
+2009-01-01 08:00:00 D....                            media\theme\.data\meta\notification
+2009-01-01 08:00:00 D....                            media\theme\.data\meta\photoframe_2x2
+2009-01-01 08:00:00 D....                            media\theme\.data\meta\photoframe_2x4
+2009-01-01 08:00:00 D....                            media\theme\.data\meta\photoframe_4x4
+2009-01-01 08:00:00 D....                            media\theme\.data\meta\ringtone
+2009-01-01 08:00:00 D....                            media\theme\.data\meta\statusbar
+2009-01-01 08:00:00 D....                            media\theme\.data\meta\theme
+2009-01-01 08:00:00 D....                            media\theme\.data\meta\wallpaper
+2009-01-01 08:00:00 .....         4272         8192  media\theme\.data\meta\alarm\default.mrm
+2009-01-01 08:00:00 .....         4431         8192  media\theme\.data\meta\bootanimation\default.mrm
+2009-01-01 08:00:00 .....         4261         8192  media\theme\.data\meta\bootaudio\default.mrm
+2009-01-01 08:00:00 .....         4642         8192  media\theme\.data\meta\clock_1x2\clock.mrm
+2009-01-01 08:00:00 .....         4830         8192  media\theme\.data\meta\clock_2x2\clock.mrm
+2009-01-01 08:00:00 .....         4651         8192  media\theme\.data\meta\clock_2x2\simple_clock.mrm
+2009-01-01 08:00:00 .....         4590         8192  media\theme\.data\meta\clock_2x4\classical_clock.mrm
+2009-01-01 08:00:00 .....         5239         8192  media\theme\.data\meta\clock_2x4\clock.mrm
+2009-01-01 08:00:00 .....         4667         8192  media\theme\.data\meta\clock_2x4\clock_2x4.mrm
+2009-01-01 08:00:00 .....         4914         8192  media\theme\.data\meta\contact\default.mrm
+2009-01-01 08:00:00 .....         6224         8192  media\theme\.data\meta\fonts\default.mrm
+2009-01-01 08:00:00 .....         4688         8192  media\theme\.data\meta\fonts_fallback\default.mrm
+2009-01-01 08:00:00 .....         4588         8192  media\theme\.data\meta\icons\default.mrm
+2009-01-01 08:00:00 .....         5234         8192  media\theme\.data\meta\launcher\default.mrm
+2009-01-01 08:00:00 .....         4278         8192  media\theme\.data\meta\lockscreen\default.mrm
+2009-01-01 08:00:00 .....         4963         8192  media\theme\.data\meta\lockstyle\default.mrm
+2009-01-01 08:00:00 .....         5105         8192  media\theme\.data\meta\mms\default.mrm
+2009-01-01 08:00:00 .....         4281         8192  media\theme\.data\meta\notification\default.mrm
+2009-01-01 08:00:00 .....         4602         8192  media\theme\.data\meta\photoframe_2x2\photoframe.mrm
+2009-01-01 08:00:00 .....         4602         8192  media\theme\.data\meta\photoframe_2x4\photoframe.mrm
+2009-01-01 08:00:00 .....         4598         8192  media\theme\.data\meta\photoframe_4x4\photoframe.mrm
+2009-01-01 08:00:00 .....         4269         8192  media\theme\.data\meta\ringtone\default.mrm
+2009-01-01 08:00:00 .....         5210         8192  media\theme\.data\meta\statusbar\default.mrm
+2009-01-01 08:00:00 .....         7621         8192  media\theme\.data\meta\theme\default.mrm
+2009-01-01 08:00:00 .....         4275         8192  media\theme\.data\meta\wallpaper\default.mrm
+2009-01-01 08:00:00 D....                            media\theme\.data\preview\clock_1x2
+2009-01-01 08:00:00 D....                            media\theme\.data\preview\clock_2x2
+2009-01-01 08:00:00 D....                            media\theme\.data\preview\clock_2x4
+2009-01-01 08:00:00 D....                            media\theme\.data\preview\default
+2009-01-01 08:00:00 D....                            media\theme\.data\preview\miwallpaper
+2009-01-01 08:00:00 D....                            media\theme\.data\preview\photoframe_2x2
+2009-01-01 08:00:00 D....                            media\theme\.data\preview\photoframe_2x4
+2009-01-01 08:00:00 D....                            media\theme\.data\preview\photoframe_4x4
+2009-01-01 08:00:00 D....                            media\theme\.data\preview\clock_1x2\clock
+2009-01-01 08:00:00 .....         4966         8192  media\theme\.data\preview\clock_1x2\clock\preview_clock_0.png
+2009-01-01 08:00:00 D....                            media\theme\.data\preview\clock_2x2\clock
+2009-01-01 08:00:00 D....                            media\theme\.data\preview\clock_2x2\simple_clock
+2009-01-01 08:00:00 .....        29527        32768  media\theme\.data\preview\clock_2x2\clock\preview_clock_0.png
+2009-01-01 08:00:00 .....        20599        24576  media\theme\.data\preview\clock_2x2\simple_clock\preview_clock_0.png
+2009-01-01 08:00:00 D....                            media\theme\.data\preview\clock_2x4\classical_clock
+2009-01-01 08:00:00 D....                            media\theme\.data\preview\clock_2x4\clock
+2009-01-01 08:00:00 D....                            media\theme\.data\preview\clock_2x4\clock_2x4
+2009-01-01 08:00:00 .....        13809        16384  media\theme\.data\preview\clock_2x4\classical_clock\en_US_preview_clock_0.png
+2009-01-01 08:00:00 .....         7076         8192  media\theme\.data\preview\clock_2x4\classical_clock\preview_clock_0.png
+2009-01-01 08:00:00 .....        13809        16384  media\theme\.data\preview\clock_2x4\clock\en_US_preview_clock_0.png
+2009-01-01 08:00:00 .....         7076         8192  media\theme\.data\preview\clock_2x4\clock\preview_clock_0.png
+2009-01-01 08:00:00 .....        12565        16384  media\theme\.data\preview\clock_2x4\clock_2x4\preview_clock_0.png
+2009-01-01 08:00:00 .....       169175       172032  media\theme\.data\preview\default\en_US_contact_0.png
+2009-01-01 08:00:00 .....       169175       172032  media\theme\.data\preview\default\en_US_fonts_0.png
+2009-01-01 08:00:00 .....       387661       389120  media\theme\.data\preview\default\en_US_fonts_1.png
+2009-01-01 08:00:00 .....       198453       200704  media\theme\.data\preview\default\en_US_fonts_2.png
+2009-01-01 08:00:00 .....         3601         4096  media\theme\.data\preview\default\en_US_fonts_small_0.png
+2009-01-01 08:00:00 .....       338918       339968  media\theme\.data\preview\default\en_US_launcher_mask_0.png
+2009-01-01 08:00:00 .....       155954       159744  media\theme\.data\preview\default\en_US_launcher_mask_1.png
+2009-01-01 08:00:00 .....        58724        61440  media\theme\.data\preview\default\en_US_lockscreen_mask_0.png
+2009-01-01 08:00:00 .....       387661       389120  media\theme\.data\preview\default\en_US_mms_0.png
+2009-01-01 08:00:00 .....       198453       200704  media\theme\.data\preview\default\en_US_mms_1.png
+2009-01-01 08:00:00 .....       429223       430080  media\theme\.data\preview\default\en_US_statusbar_mask_0.png
+2009-01-01 08:00:00 .....       261862       262144  media\theme\.data\preview\default\en_US_statusbar_mask_1.png
+2009-01-01 08:00:00 .....       203117       204800  media\theme\.data\preview\default\en_US_statusbar_mask_2.png
+2009-01-01 08:00:00 .....       164794       167936  media\theme\.data\preview\default\preview_contact_0.png
+2009-01-01 08:00:00 .....       164794       167936  media\theme\.data\preview\default\preview_fonts_0.png
+2009-01-01 08:00:00 .....       402922       405504  media\theme\.data\preview\default\preview_fonts_1.png
+2009-01-01 08:00:00 .....       163071       163840  media\theme\.data\preview\default\preview_fonts_2.png
+2009-01-01 08:00:00 .....         3601         4096  media\theme\.data\preview\default\preview_fonts_small_0.png
+2009-01-01 08:00:00 .....       411389       413696  media\theme\.data\preview\default\preview_icons_mask_0.png
+2009-01-01 08:00:00 .....        86089        90112  media\theme\.data\preview\default\preview_icons_mask_1.png
+2009-01-01 08:00:00 .....        71934        73728  media\theme\.data\preview\default\preview_icons_small_mask_0.png
+2009-01-01 08:00:00 .....       335533       335872  media\theme\.data\preview\default\preview_launcher_mask_0.png
+2009-01-01 08:00:00 .....       156061       159744  media\theme\.data\preview\default\preview_launcher_mask_1.png
+2009-01-01 08:00:00 .....        58704        61440  media\theme\.data\preview\default\preview_lockscreen_mask_0.png
+2009-01-01 08:00:00 .....       402922       405504  media\theme\.data\preview\default\preview_mms_0.png
+2009-01-01 08:00:00 .....       163071       163840  media\theme\.data\preview\default\preview_mms_1.png
+2009-01-01 08:00:00 .....       429948       430080  media\theme\.data\preview\default\preview_statusbar_mask_0.png
+2009-01-01 08:00:00 .....       271491       274432  media\theme\.data\preview\default\preview_statusbar_mask_1.png
+2009-01-01 08:00:00 .....       212735       212992  media\theme\.data\preview\default\preview_statusbar_mask_2.png
+2009-01-01 08:00:00 .....       429736       430080  media\theme\.data\preview\miwallpaper\preview_miwallpaper_0.jpg
+2009-01-01 08:00:00 D....                            media\theme\.data\preview\photoframe_2x2\photoframe
+2009-01-01 08:00:00 .....        39651        40960  media\theme\.data\preview\photoframe_2x2\photoframe\preview_photoframe_0.png
+2009-01-01 08:00:00 D....                            media\theme\.data\preview\photoframe_2x4\photoframe
+2009-01-01 08:00:00 .....        70941        73728  media\theme\.data\preview\photoframe_2x4\photoframe\preview_photoframe_0.png
+2009-01-01 08:00:00 D....                            media\theme\.data\preview\photoframe_4x4\photoframe
+2009-01-01 08:00:00 .....       160232       163840  media\theme\.data\preview\photoframe_4x4\photoframe\preview_photoframe_0.png
+2009-01-01 08:00:00 .....         1092         4096  media\theme\.data\rights\default.mra
+2009-01-01 08:00:00 .....      4662250      4665344  media\theme\default\dynamicicons
+2009-01-01 08:00:00 D....                            media\theme\default\gadgets
+2009-01-01 08:00:00 .....          600         4096  media\theme\default\icons
+2009-01-01 08:00:00 .....        54532        57344  media\theme\default\keyguardmusicview
+2009-01-01 08:00:00 .....      1173035      1175552  media\theme\default\lock_wallpaper
+2009-01-01 08:00:00 D....                            media\theme\default\maml
+2009-01-01 08:00:00 .....        78731        81920  media\theme\default\powermenu
+2009-01-01 08:00:00 .....        32688        32768  media\theme\default\recentspanelmusiccontrol
+2009-01-01 08:00:00 .....        26106        28672  media\theme\default\virtuallockscreen
+2009-01-01 08:00:00 .....        54258        57344  media\theme\default\gadgets\calculator.mtz
+2009-01-01 08:00:00 .....        20412        20480  media\theme\default\gadgets\clock_classical.mrc
+2009-01-01 08:00:00 .....        69696        73728  media\theme\default\gadgets\clock_classical.mtz
+2009-01-01 08:00:00 .....        33986        36864  media\theme\default\gadgets\notes.mtz
+2009-01-01 08:00:00 .....        87000        90112  media\theme\default\gadgets\weather_4x1.mtz
+2009-01-01 08:00:00 .....       600513       602112  media\theme\default\gadgets\weather_4x4.mtz
+2009-01-01 08:00:00 .....     10760228     10764288  media\theme\default\maml\maml_clock_4x2_new.mtz
+2009-01-01 08:00:00 .....        56707        57344  media\theme\default\maml\maml_clock_4x2_v3.mtz
+2009-01-01 08:00:00 .....       694299       696320  media\theme\default\maml\maml_weather_2x2.mtz
+2009-01-01 08:00:00 .....       708657       712704  media\theme\default\maml\maml_weather_2x2_new.mtz
+2009-01-01 08:00:00 .....            0            0  media\theme\miui_mod_icons\.nomedia
+2009-01-01 08:00:00 .....        34880        36864  media\theme\miui_mod_icons\android.png
+2009-01-01 08:00:00 .....        29596        32768  media\theme\miui_mod_icons\com.android.bluetooth.png
+2009-01-01 08:00:00 .....        31135        32768  media\theme\miui_mod_icons\com.android.browser.png
+2009-01-01 08:00:00 .....        48679        49152  media\theme\miui_mod_icons\com.android.calendar.png
+2009-01-01 08:00:00 .....        33571        36864  media\theme\miui_mod_icons\com.android.camera.png
+2009-01-01 08:00:00 .....        38342        40960  media\theme\miui_mod_icons\com.android.contacts.activities.TwelveKeyDialer.png
+2009-01-01 08:00:00 .....        29764        32768  media\theme\miui_mod_icons\com.android.contacts.png
+2009-01-01 08:00:00 .....        42621        45056  media\theme\miui_mod_icons\com.android.deskclock.png
+2009-01-01 08:00:00 .....        49778        53248  media\theme\miui_mod_icons\com.android.documentsui.png
+2009-01-01 08:00:00 .....        36933        40960  media\theme\miui_mod_icons\com.android.email.png
+2009-01-01 08:00:00 .....        24678        28672  media\theme\miui_mod_icons\com.android.fileexplorer.png
+2009-01-01 08:00:00 .....        32933        36864  media\theme\miui_mod_icons\com.android.mms.png
+2009-01-01 08:00:00 .....        40832        40960  media\theme\miui_mod_icons\com.android.music.png
+2009-01-01 08:00:00 .....        38342        40960  media\theme\miui_mod_icons\com.android.phone.png
+2009-01-01 08:00:00 .....        27985        28672  media\theme\miui_mod_icons\com.android.providers.calendar.png
+2009-01-01 08:00:00 .....        38342        40960  media\theme\miui_mod_icons\com.android.providers.contacts.CallLogProvider.png
+2009-01-01 08:00:00 .....        29764        32768  media\theme\miui_mod_icons\com.android.providers.contacts.png
+2009-01-01 08:00:00 .....        49668        53248  media\theme\miui_mod_icons\com.android.providers.downloads.png
+2009-01-01 08:00:00 .....        49668        53248  media\theme\miui_mod_icons\com.android.providers.downloads.ui.png
+2009-01-01 08:00:00 .....        29156        32768  media\theme\miui_mod_icons\com.android.quicksearchbox.png
+2009-01-01 08:00:00 .....        44375        45056  media\theme\miui_mod_icons\com.android.settings.png
+2009-01-01 08:00:00 .....        29018        32768  media\theme\miui_mod_icons\com.android.settings.wifi.WifiProvider.png
+2009-01-01 08:00:00 .....        22195        24576  media\theme\miui_mod_icons\com.android.soundrecorder.png
+2009-01-01 08:00:00 .....        48463        49152  media\theme\miui_mod_icons\com.android.systemui.png
+2009-01-01 08:00:00 .....        59677        61440  media\theme\miui_mod_icons\com.android.thememanager.png
+2009-01-01 08:00:00 .....        30024        32768  media\theme\miui_mod_icons\com.android.updater.png
+2009-01-01 08:00:00 .....        46342        49152  media\theme\miui_mod_icons\com.android.voicedialer.png
+2009-01-01 08:00:00 .....        36503        36864  media\theme\miui_mod_icons\com.duokan.phone.remotecontroller.png
+2009-01-01 08:00:00 .....        24678        28672  media\theme\miui_mod_icons\com.mi.android.globalFileexplorer.png
+2009-01-01 08:00:00 .....        31135        32768  media\theme\miui_mod_icons\com.mi.globalbrowser.png
+2009-01-01 08:00:00 .....        30594        32768  media\theme\miui_mod_icons\com.mipay.wallet.png
+2009-01-01 08:00:00 .....        34630        36864  media\theme\miui_mod_icons\com.miui.barcodescanner.png
+2009-01-01 08:00:00 .....        38660        40960  media\theme\miui_mod_icons\com.miui.bugreport.png
+2009-01-01 08:00:00 .....        36299        36864  media\theme\miui_mod_icons\com.miui.calculator.png
+2009-01-01 08:00:00 .....        35135        36864  media\theme\miui_mod_icons\com.miui.cloudservice.png
+2009-01-01 08:00:00 .....        29529        32768  media\theme\miui_mod_icons\com.miui.compass.png
+2009-01-01 08:00:00 .....         6896         8192  media\theme\miui_mod_icons\com.miui.fmradio.png
+2009-01-01 08:00:00 .....        38972        40960  media\theme\miui_mod_icons\com.miui.gallery.png
+2009-01-01 08:00:00 .....        36182        36864  media\theme\miui_mod_icons\com.miui.home.toggle_bg.png
+2009-01-01 08:00:00 .....         8916        12288  media\theme\miui_mod_icons\com.miui.hybrid.png
+2009-01-01 08:00:00 .....        40370        40960  media\theme\miui_mod_icons\com.miui.miservice.png
+2009-01-01 08:00:00 .....        36862        36864  media\theme\miui_mod_icons\com.miui.notes.png
+2009-01-01 08:00:00 .....        17472        20480  media\theme\miui_mod_icons\com.miui.player.png
+2009-01-01 08:00:00 .....        29857        32768  media\theme\miui_mod_icons\com.miui.screenrecorder.png
+2009-01-01 08:00:00 .....        38126        40960  media\theme\miui_mod_icons\com.miui.securitycenter.png
+2009-01-01 08:00:00 .....        40725        40960  media\theme\miui_mod_icons\com.miui.supermarket.png
+2009-01-01 08:00:00 .....        31397        32768  media\theme\miui_mod_icons\com.miui.video.png
+2009-01-01 08:00:00 .....        34708        36864  media\theme\miui_mod_icons\com.miui.virtualsim.png
+2009-01-01 08:00:00 .....        46342        49152  media\theme\miui_mod_icons\com.miui.voiceassist.png
+2009-01-01 08:00:00 .....        32830        36864  media\theme\miui_mod_icons\com.miui.weather2.png
+2009-01-01 08:00:00 .....        28129        28672  media\theme\miui_mod_icons\com.xiaomi.calendar.png
+2009-01-01 08:00:00 .....        58972        61440  media\theme\miui_mod_icons\com.xiaomi.gamecenter.png
+2009-01-01 08:00:00 .....        50150        53248  media\theme\miui_mod_icons\com.xiaomi.smarthome.png
+2009-01-01 08:00:00 .....         3039         4096  media\theme\miui_mod_icons\com.xiaomi.tag.png
+2009-01-01 08:00:00 .....        52406        53248  media\theme\miui_mod_icons\com.xiaomi.xmsf.FindDevice.png
+2009-01-01 08:00:00 .....        35135        36864  media\theme\miui_mod_icons\com.xiaomi.xmsf.account.ui.MiCloudSettingsActivity.png
+2009-01-01 08:00:00 .....        18128        20480  media\theme\miui_mod_icons\com.yidian.xiaomi.png
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic
+2009-01-01 08:00:00 .....         1239         4096  media\theme\miui_mod_icons\icon_background.png
+2009-01-01 08:00:00 .....         1239         4096  media\theme\miui_mod_icons\icon_border.png
+2009-01-01 08:00:00 .....         4249         8192  media\theme\miui_mod_icons\icon_folder.png
+2009-01-01 08:00:00 .....         4249         8192  media\theme\miui_mod_icons\icon_folder_light.png
+2009-01-01 08:00:00 .....         1501         4096  media\theme\miui_mod_icons\icon_mask.png
+2009-01-01 08:00:00 .....         2795         4096  media\theme\miui_mod_icons\icon_pattern.png
+2009-01-01 08:00:00 .....         6130         8192  media\theme\miui_mod_icons\status_bar_toggle_bluetooth_off.png
+2009-01-01 08:00:00 .....         5934         8192  media\theme\miui_mod_icons\status_bar_toggle_bluetooth_on.png
+2009-01-01 08:00:00 .....         4333         8192  media\theme\miui_mod_icons\status_bar_toggle_data_off.png
+2009-01-01 08:00:00 .....         4402         8192  media\theme\miui_mod_icons\status_bar_toggle_data_on.png
+2009-01-01 08:00:00 .....         5826         8192  media\theme\miui_mod_icons\status_bar_toggle_flight_mode_off.png
+2009-01-01 08:00:00 .....         5470         8192  media\theme\miui_mod_icons\status_bar_toggle_flight_mode_on.png
+2009-01-01 08:00:00 .....         5510         8192  media\theme\miui_mod_icons\status_bar_toggle_lock.png
+2009-01-01 08:00:00 .....         5155         8192  media\theme\miui_mod_icons\status_bar_toggle_lock_on.png
+2009-01-01 08:00:00 .....         4870         8192  media\theme\miui_mod_icons\status_bar_toggle_torch_off.png
+2009-01-01 08:00:00 .....         4737         8192  media\theme\miui_mod_icons\status_bar_toggle_torch_on.png
+2009-01-01 08:00:00 .....         7585         8192  media\theme\miui_mod_icons\status_bar_toggle_wifi_ap_off.png
+2009-01-01 08:00:00 .....         6744         8192  media\theme\miui_mod_icons\status_bar_toggle_wifi_ap_on.png
+2009-01-01 08:00:00 .....         7219         8192  media\theme\miui_mod_icons\status_bar_toggle_wifi_off.png
+2009-01-01 08:00:00 .....         6436         8192  media\theme\miui_mod_icons\status_bar_toggle_wifi_on.png
+2009-01-01 08:00:00 .....         6962         8192  media\theme\miui_mod_icons\sym_def_app_icon.png
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.android.browser
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.android.calendar
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.android.camera
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.android.contacts
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.android.deskclock
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.android.email
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.android.fileexplorer
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.android.mms
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.android.phone
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.android.providers.contacts
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.android.providers.downloads.ui
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.android.settings
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.android.soundrecorder
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.android.thememanager
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.duokan.phone.remotecontroller
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.mi.android.globalFileexplorer
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.mi.globalbrowser
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.mipay.wallet
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.miui.barcodescanner
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.miui.calculator
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.miui.compass
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.miui.gallery
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.miui.miservice
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.miui.notes
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.miui.player
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.miui.securitycenter
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.miui.supermarket
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.miui.video
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.miui.virtualsim
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.miui.voiceassist
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.miui.weather2
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.xiaomi.calendar
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.xiaomi.gamecenter
+2009-01-01 08:00:00 D....                            media\theme\miui_mod_icons\dynamic\com.xiaomi.smarthome
+2009-01-01 08:00:00 .....        82515        86016  media\theme\miui_mod_icons\dynamic\com.android.browser\0.png
+2009-01-01 08:00:00 .....        17681        20480  media\theme\miui_mod_icons\dynamic\com.android.browser\1.png
+2009-01-01 08:00:00 .....        81746        81920  media\theme\miui_mod_icons\dynamic\com.android.calendar\0.png
+2009-01-01 08:00:00 .....         6122         8192  media\theme\miui_mod_icons\dynamic\com.android.calendar\1.png
+2009-01-01 08:00:00 .....        83596        86016  media\theme\miui_mod_icons\dynamic\com.android.camera\0.png
+2009-01-01 08:00:00 .....        21194        24576  media\theme\miui_mod_icons\dynamic\com.android.camera\1.png
+2009-01-01 08:00:00 .....        82518        86016  media\theme\miui_mod_icons\dynamic\com.android.contacts\0.png
+2009-01-01 08:00:00 .....         6981         8192  media\theme\miui_mod_icons\dynamic\com.android.contacts\1.png
+2009-01-01 08:00:00 .....        83510        86016  media\theme\miui_mod_icons\dynamic\com.android.deskclock\0.png
+2009-01-01 08:00:00 .....        21171        24576  media\theme\miui_mod_icons\dynamic\com.android.deskclock\1.png
+2009-01-01 08:00:00 .....        82517        86016  media\theme\miui_mod_icons\dynamic\com.android.email\0.png
+2009-01-01 08:00:00 .....        22949        24576  media\theme\miui_mod_icons\dynamic\com.android.email\1.png
+2009-01-01 08:00:00 .....        80724        81920  media\theme\miui_mod_icons\dynamic\com.android.fileexplorer\0.png
+2009-01-01 08:00:00 .....        12993        16384  media\theme\miui_mod_icons\dynamic\com.android.fileexplorer\1.png
+2009-01-01 08:00:00 .....        93694        94208  media\theme\miui_mod_icons\dynamic\com.android.mms\0.png
+2009-01-01 08:00:00 .....        14822        16384  media\theme\miui_mod_icons\dynamic\com.android.mms\1.png
+2009-01-01 08:00:00 .....        95844        98304  media\theme\miui_mod_icons\dynamic\com.android.phone\0.png
+2009-01-01 08:00:00 .....         7516         8192  media\theme\miui_mod_icons\dynamic\com.android.phone\1.png
+2009-01-01 08:00:00 .....        82518        86016  media\theme\miui_mod_icons\dynamic\com.android.providers.contacts\0.png
+2009-01-01 08:00:00 .....         6981         8192  media\theme\miui_mod_icons\dynamic\com.android.providers.contacts\1.png
+2009-01-01 08:00:00 .....        95860        98304  media\theme\miui_mod_icons\dynamic\com.android.providers.downloads.ui\0.png
+2009-01-01 08:00:00 .....         4897         8192  media\theme\miui_mod_icons\dynamic\com.android.providers.downloads.ui\1.png
+2009-01-01 08:00:00 .....        95390        98304  media\theme\miui_mod_icons\dynamic\com.android.settings\0.png
+2009-01-01 08:00:00 .....        26194        28672  media\theme\miui_mod_icons\dynamic\com.android.settings\1.png
+2009-01-01 08:00:00 .....        59741        61440  media\theme\miui_mod_icons\dynamic\com.android.soundrecorder\0.png
+2009-01-01 08:00:00 .....         8545        12288  media\theme\miui_mod_icons\dynamic\com.android.soundrecorder\1.png
+2009-01-01 08:00:00 .....       120408       122880  media\theme\miui_mod_icons\dynamic\com.android.thememanager\0.png
+2009-01-01 08:00:00 .....        16760        20480  media\theme\miui_mod_icons\dynamic\com.android.thememanager\1.png
+2009-01-01 08:00:00 .....        59741        61440  media\theme\miui_mod_icons\dynamic\com.duokan.phone.remotecontroller\0.png
+2009-01-01 08:00:00 .....        29009        32768  media\theme\miui_mod_icons\dynamic\com.duokan.phone.remotecontroller\1.png
+2009-01-01 08:00:00 .....        80724        81920  media\theme\miui_mod_icons\dynamic\com.mi.android.globalFileexplorer\0.png
+2009-01-01 08:00:00 .....        12993        16384  media\theme\miui_mod_icons\dynamic\com.mi.android.globalFileexplorer\1.png
+2009-01-01 08:00:00 .....        82515        86016  media\theme\miui_mod_icons\dynamic\com.mi.globalbrowser\0.png
+2009-01-01 08:00:00 .....        17681        20480  media\theme\miui_mod_icons\dynamic\com.mi.globalbrowser\1.png
+2009-01-01 08:00:00 .....        82518        86016  media\theme\miui_mod_icons\dynamic\com.mipay.wallet\0.png
+2009-01-01 08:00:00 .....        15477        16384  media\theme\miui_mod_icons\dynamic\com.mipay.wallet\1.png
+2009-01-01 08:00:00 .....        59741        61440  media\theme\miui_mod_icons\dynamic\com.miui.barcodescanner\0.png
+2009-01-01 08:00:00 .....        63728        65536  media\theme\miui_mod_icons\dynamic\com.miui.barcodescanner\1.png
+2009-01-01 08:00:00 .....        81379        81920  media\theme\miui_mod_icons\dynamic\com.miui.calculator\0.png
+2009-01-01 08:00:00 .....        20474        20480  media\theme\miui_mod_icons\dynamic\com.miui.calculator\1.png
+2009-01-01 08:00:00 .....        59436        61440  media\theme\miui_mod_icons\dynamic\com.miui.compass\0.png
+2009-01-01 08:00:00 .....        14747        16384  media\theme\miui_mod_icons\dynamic\com.miui.compass\1.png
+2009-01-01 08:00:00 .....        83965        86016  media\theme\miui_mod_icons\dynamic\com.miui.gallery\0.png
+2009-01-01 08:00:00 .....        30009        32768  media\theme\miui_mod_icons\dynamic\com.miui.gallery\1.png
+2009-01-01 08:00:00 .....        81746        81920  media\theme\miui_mod_icons\dynamic\com.miui.miservice\0.png
+2009-01-01 08:00:00 .....        20379        20480  media\theme\miui_mod_icons\dynamic\com.miui.miservice\1.png
+2009-01-01 08:00:00 .....        93680        94208  media\theme\miui_mod_icons\dynamic\com.miui.notes\0.png
+2009-01-01 08:00:00 .....        26859        28672  media\theme\miui_mod_icons\dynamic\com.miui.notes\1.png
+2009-01-01 08:00:00 .....         1329         4096  media\theme\miui_mod_icons\dynamic\com.miui.player\0.png
+2009-01-01 08:00:00 .....        26082        28672  media\theme\miui_mod_icons\dynamic\com.miui.player\1.png
+2009-01-01 08:00:00 .....        95868        98304  media\theme\miui_mod_icons\dynamic\com.miui.securitycenter\0.png
+2009-01-01 08:00:00 .....        18204        20480  media\theme\miui_mod_icons\dynamic\com.miui.securitycenter\1.png
+2009-01-01 08:00:00 .....        88928        90112  media\theme\miui_mod_icons\dynamic\com.miui.supermarket\0.png
+2009-01-01 08:00:00 .....        19304        20480  media\theme\miui_mod_icons\dynamic\com.miui.supermarket\1.png
+2009-01-01 08:00:00 .....        78392        81920  media\theme\miui_mod_icons\dynamic\com.miui.video\0.png
+2009-01-01 08:00:00 .....        19274        20480  media\theme\miui_mod_icons\dynamic\com.miui.video\1.png
+2009-01-01 08:00:00 .....        82518        86016  media\theme\miui_mod_icons\dynamic\com.miui.virtualsim\0.png
+2009-01-01 08:00:00 .....        16846        20480  media\theme\miui_mod_icons\dynamic\com.miui.virtualsim\1.png
+2009-01-01 08:00:00 .....        81746        81920  media\theme\miui_mod_icons\dynamic\com.miui.voiceassist\0.png
+2009-01-01 08:00:00 .....        19412        20480  media\theme\miui_mod_icons\dynamic\com.miui.voiceassist\1.png
+2009-01-01 08:00:00 .....        82041        86016  media\theme\miui_mod_icons\dynamic\com.miui.weather2\0.png
+2009-01-01 08:00:00 .....        44276        45056  media\theme\miui_mod_icons\dynamic\com.miui.weather2\1.png
+2009-01-01 08:00:00 .....        81746        81920  media\theme\miui_mod_icons\dynamic\com.xiaomi.calendar\0.png
+2009-01-01 08:00:00 .....         5193         8192  media\theme\miui_mod_icons\dynamic\com.xiaomi.calendar\1.png
+2009-01-01 08:00:00 .....       129484       131072  media\theme\miui_mod_icons\dynamic\com.xiaomi.gamecenter\0.png
+2009-01-01 08:00:00 .....        21396        24576  media\theme\miui_mod_icons\dynamic\com.xiaomi.gamecenter\1.png
+2009-01-01 08:00:00 .....        97103        98304  media\theme\miui_mod_icons\dynamic\com.xiaomi.smarthome\0.png
+2009-01-01 08:00:00 .....         7212         8192  media\theme\miui_mod_icons\dynamic\com.xiaomi.smarthome\1.png
+2009-01-01 08:00:00 D....                            media\wallpaper\sysui_editor_wallpaper_group
+2009-01-01 08:00:00 D....                            media\wallpaper\wallpaper_group
+2009-01-01 08:00:00 D....                            media\wallpaper\sysui_editor_wallpaper_group\00_rhombus
+2009-01-01 08:00:00 D....                            media\wallpaper\sysui_editor_wallpaper_group\01_magazine
+2009-01-01 08:00:00 .....      2019721      2023424  media\wallpaper\sysui_editor_wallpaper_group\00_rhombus\rhombus01.jpg
+2009-01-01 08:00:00 .....       367430       368640  media\wallpaper\sysui_editor_wallpaper_group\00_rhombus\rhombus02.jpg
+2009-01-01 08:00:00 .....      1560943      1564672  media\wallpaper\sysui_editor_wallpaper_group\00_rhombus\rhombus03.jpg
+2009-01-01 08:00:00 .....       527162       528384  media\wallpaper\sysui_editor_wallpaper_group\00_rhombus\rhombus03_with_magic.jpg
+2009-01-01 08:00:00 .....       938868       942080  media\wallpaper\sysui_editor_wallpaper_group\00_rhombus\rhombus04.jpg
+2009-01-01 08:00:00 .....       909637       913408  media\wallpaper\sysui_editor_wallpaper_group\00_rhombus\rhombus05.jpg
+2009-01-01 08:00:00 .....       831290       831488  media\wallpaper\sysui_editor_wallpaper_group\00_rhombus\rhombus06.jpg
+2009-01-01 08:00:00 .....      1374410      1376256  media\wallpaper\sysui_editor_wallpaper_group\00_rhombus\rhombus07.jpg
+2009-01-01 08:00:00 .....          960         4096  media\wallpaper\sysui_editor_wallpaper_group\00_rhombus\wallpaper_config.json
+2009-01-01 08:00:00 .....      1201906      1204224  media\wallpaper\sysui_editor_wallpaper_group\01_magazine\magazine01.jpg
+2009-01-01 08:00:00 .....        71392        73728  media\wallpaper\sysui_editor_wallpaper_group\01_magazine\magazine01_mask.jpg
+2009-01-01 08:00:00 .....      1088107      1089536  media\wallpaper\sysui_editor_wallpaper_group\01_magazine\magazine02.jpg
+2009-01-01 08:00:00 .....        95361        98304  media\wallpaper\sysui_editor_wallpaper_group\01_magazine\magazine02_mask.jpg
+2009-01-01 08:00:00 .....       798529       798720  media\wallpaper\sysui_editor_wallpaper_group\01_magazine\magazine03.jpg
+2009-01-01 08:00:00 .....        32904        36864  media\wallpaper\sysui_editor_wallpaper_group\01_magazine\magazine03_mask.jpg
+2009-01-01 08:00:00 .....      1490582      1490944  media\wallpaper\sysui_editor_wallpaper_group\01_magazine\magazine04.jpg
+2009-01-01 08:00:00 .....        54121        57344  media\wallpaper\sysui_editor_wallpaper_group\01_magazine\magazine04_mask.jpg
+2009-01-01 08:00:00 .....       479224       479232  media\wallpaper\sysui_editor_wallpaper_group\01_magazine\magazine05.jpg
+2009-01-01 08:00:00 .....        37040        40960  media\wallpaper\sysui_editor_wallpaper_group\01_magazine\magazine05_mask.jpg
+2009-01-01 08:00:00 .....       344557       348160  media\wallpaper\sysui_editor_wallpaper_group\01_magazine\magazine06.jpg
+2009-01-01 08:00:00 .....       108251       110592  media\wallpaper\sysui_editor_wallpaper_group\01_magazine\magazine06_mask.jpg
+2009-01-01 08:00:00 .....      1229660      1232896  media\wallpaper\sysui_editor_wallpaper_group\01_magazine\magazine07.jpg
+2009-01-01 08:00:00 .....       105303       106496  media\wallpaper\sysui_editor_wallpaper_group\01_magazine\magazine07_mask.jpg
+2009-01-01 08:00:00 .....       253957       258048  media\wallpaper\sysui_editor_wallpaper_group\01_magazine\magazine08.jpg
+2009-01-01 08:00:00 .....         1507         4096  media\wallpaper\sysui_editor_wallpaper_group\01_magazine\wallpaper_config.json
+2009-01-01 08:00:00 D....                            media\wallpaper\wallpaper_group\00_Space
+2009-01-01 08:00:00 D....                            media\wallpaper\wallpaper_group\01_FlowerTexture
+2009-01-01 08:00:00 D....                            media\wallpaper\wallpaper_group\02_NaturalTexture
+2009-01-01 08:00:00 D....                            media\wallpaper\wallpaper_group\03_TsubasaTexture
+2009-01-01 08:00:00 D....                            media\wallpaper\wallpaper_group\04_Crystallization
+2009-01-01 08:00:00 .....      1173035      1175552  media\wallpaper\wallpaper_group\00_Space\Space01.jpg
+2009-01-01 08:00:00 .....      1192149      1196032  media\wallpaper\wallpaper_group\00_Space\Space02.jpg
+2009-01-01 08:00:00 .....      1164096      1167360  media\wallpaper\wallpaper_group\00_Space\Space03.jpg
+2009-01-01 08:00:00 .....      1028921      1032192  media\wallpaper\wallpaper_group\00_Space\Space04.jpg
+2009-01-01 08:00:00 .....      1047763      1048576  media\wallpaper\wallpaper_group\00_Space\Space05.jpg
+2009-01-01 08:00:00 .....      1008500      1011712  media\wallpaper\wallpaper_group\00_Space\Space06.jpg
+2009-01-01 08:00:00 .....      1132956      1134592  media\wallpaper\wallpaper_group\00_Space\Space07.jpg
+2009-01-01 08:00:00 .....       964511       966656  media\wallpaper\wallpaper_group\00_Space\Space08.jpg
+2009-01-01 08:00:00 .....      1042651      1044480  media\wallpaper\wallpaper_group\00_Space\Space09.jpg
+2009-01-01 08:00:00 .....         1215         4096  media\wallpaper\wallpaper_group\00_Space\wallpaper_config.json
+2009-01-01 08:00:00 .....       636031       638976  media\wallpaper\wallpaper_group\01_FlowerTexture\FlowerTexture001.jpg
+2009-01-01 08:00:00 .....       128553       131072  media\wallpaper\wallpaper_group\01_FlowerTexture\FlowerTexture001_MASK.jpg
+2009-01-01 08:00:00 .....       774386       778240  media\wallpaper\wallpaper_group\01_FlowerTexture\FlowerTexture002.jpg
+2009-01-01 08:00:00 .....       178412       180224  media\wallpaper\wallpaper_group\01_FlowerTexture\FlowerTexture002_MASK.jpg
+2009-01-01 08:00:00 .....      1155164      1159168  media\wallpaper\wallpaper_group\01_FlowerTexture\FlowerTexture003.jpg
+2009-01-01 08:00:00 .....       199414       200704  media\wallpaper\wallpaper_group\01_FlowerTexture\FlowerTexture003_MASK.jpg
+2009-01-01 08:00:00 .....       563073       565248  media\wallpaper\wallpaper_group\01_FlowerTexture\FlowerTexture004.jpg
+2009-01-01 08:00:00 .....       130254       131072  media\wallpaper\wallpaper_group\01_FlowerTexture\FlowerTexture004_MASK.jpg
+2009-01-01 08:00:00 .....       779882       782336  media\wallpaper\wallpaper_group\01_FlowerTexture\FlowerTexture005.jpg
+2009-01-01 08:00:00 .....       169008       172032  media\wallpaper\wallpaper_group\01_FlowerTexture\FlowerTexture005_MASK.jpg
+2009-01-01 08:00:00 .....       554284       557056  media\wallpaper\wallpaper_group\01_FlowerTexture\FlowerTexture006.jpg
+2009-01-01 08:00:00 .....       350613       352256  media\wallpaper\wallpaper_group\01_FlowerTexture\FlowerTexture006_MASK.jpg
+2009-01-01 08:00:00 .....       734506       737280  media\wallpaper\wallpaper_group\01_FlowerTexture\FlowerTexture007.jpg
+2009-01-01 08:00:00 .....       216128       217088  media\wallpaper\wallpaper_group\01_FlowerTexture\FlowerTexture007_MASK.jpg
+2009-01-01 08:00:00 .....       485838       487424  media\wallpaper\wallpaper_group\01_FlowerTexture\FlowerTexture008.jpg
+2009-01-01 08:00:00 .....       137753       139264  media\wallpaper\wallpaper_group\01_FlowerTexture\FlowerTexture008_MASK.jpg
+2009-01-01 08:00:00 .....       740116       741376  media\wallpaper\wallpaper_group\01_FlowerTexture\FlowerTexture009.jpg
+2009-01-01 08:00:00 .....       136504       139264  media\wallpaper\wallpaper_group\01_FlowerTexture\FlowerTexture009_MASK.jpg
+2009-01-01 08:00:00 .....         1978         4096  media\wallpaper\wallpaper_group\01_FlowerTexture\wallpaper_config.json
+2009-01-01 08:00:00 .....      3408650      3411968  media\wallpaper\wallpaper_group\02_NaturalTexture\NaturalTexture001.jpg
+2009-01-01 08:00:00 .....       126423       126976  media\wallpaper\wallpaper_group\02_NaturalTexture\NaturalTexture001_MASK.jpg
+2009-01-01 08:00:00 .....      2235211      2236416  media\wallpaper\wallpaper_group\02_NaturalTexture\NaturalTexture002.jpg
+2009-01-01 08:00:00 .....        86688        90112  media\wallpaper\wallpaper_group\02_NaturalTexture\NaturalTexture002_MASK.jpg
+2009-01-01 08:00:00 .....      2804484      2805760  media\wallpaper\wallpaper_group\02_NaturalTexture\NaturalTexture003.jpg
+2009-01-01 08:00:00 .....        88142        90112  media\wallpaper\wallpaper_group\02_NaturalTexture\NaturalTexture003_MASK.jpg
+2009-01-01 08:00:00 .....      2081001      2084864  media\wallpaper\wallpaper_group\02_NaturalTexture\NaturalTexture004.jpg
+2009-01-01 08:00:00 .....        78250        81920  media\wallpaper\wallpaper_group\02_NaturalTexture\NaturalTexture004_MASK.jpg
+2009-01-01 08:00:00 .....      2529269      2531328  media\wallpaper\wallpaper_group\02_NaturalTexture\NaturalTexture005.jpg
+2009-01-01 08:00:00 .....        70584        73728  media\wallpaper\wallpaper_group\02_NaturalTexture\NaturalTexture005_MASK.jpg
+2009-01-01 08:00:00 .....      2944288      2945024  media\wallpaper\wallpaper_group\02_NaturalTexture\NaturalTexture006.jpg
+2009-01-01 08:00:00 .....        67335        69632  media\wallpaper\wallpaper_group\02_NaturalTexture\NaturalTexture006_MASK.jpg
+2009-01-01 08:00:00 .....      3195995      3198976  media\wallpaper\wallpaper_group\02_NaturalTexture\NaturalTexture007.jpg
+2009-01-01 08:00:00 .....        80289        81920  media\wallpaper\wallpaper_group\02_NaturalTexture\NaturalTexture007_MASK.jpg
+2009-01-01 08:00:00 .....         1601         4096  media\wallpaper\wallpaper_group\02_NaturalTexture\wallpaper_config.json
+2009-01-01 08:00:00 .....       725143       729088  media\wallpaper\wallpaper_group\03_TsubasaTexture\TsubasaTexture001.jpg
+2009-01-01 08:00:00 .....      1020560      1024000  media\wallpaper\wallpaper_group\03_TsubasaTexture\TsubasaTexture002.jpg
+2009-01-01 08:00:00 .....       716402       716800  media\wallpaper\wallpaper_group\03_TsubasaTexture\TsubasaTexture003.jpg
+2009-01-01 08:00:00 .....       635887       638976  media\wallpaper\wallpaper_group\03_TsubasaTexture\TsubasaTexture004.jpg
+2009-01-01 08:00:00 .....       667116       667648  media\wallpaper\wallpaper_group\03_TsubasaTexture\TsubasaTexture005.jpg
+2009-01-01 08:00:00 .....       708685       712704  media\wallpaper\wallpaper_group\03_TsubasaTexture\TsubasaTexture006.jpg
+2009-01-01 08:00:00 .....       797046       798720  media\wallpaper\wallpaper_group\03_TsubasaTexture\TsubasaTexture007.jpg
+2009-01-01 08:00:00 .....         1129         4096  media\wallpaper\wallpaper_group\03_TsubasaTexture\wallpaper_config.json
+2009-01-01 08:00:00 .....       262372       266240  media\wallpaper\wallpaper_group\04_Crystallization\Crystallization01.webp
+2009-01-01 08:00:00 .....       104168       106496  media\wallpaper\wallpaper_group\04_Crystallization\Crystallization02.webp
+2009-01-01 08:00:00 .....       203760       204800  media\wallpaper\wallpaper_group\04_Crystallization\Crystallization03.webp
+2009-01-01 08:00:00 .....       121098       122880  media\wallpaper\wallpaper_group\04_Crystallization\Crystallization04.webp
+2009-01-01 08:00:00 .....       110372       110592  media\wallpaper\wallpaper_group\04_Crystallization\Crystallization05.webp
+2009-01-01 08:00:00 .....       206182       208896  media\wallpaper\wallpaper_group\04_Crystallization\Crystallization06.webp
+2009-01-01 08:00:00 .....       195676       196608  media\wallpaper\wallpaper_group\04_Crystallization\Crystallization07.webp
+2009-01-01 08:00:00 .....       324242       327680  media\wallpaper\wallpaper_group\04_Crystallization\Crystallization08.webp
+2009-01-01 08:00:00 .....       236012       237568  media\wallpaper\wallpaper_group\04_Crystallization\Crystallization09.webp
+2009-01-01 08:00:00 .....         5093         8192  media\wallpaper\wallpaper_group\04_Crystallization\wallpaper_config.json
+2009-01-01 08:00:00 .....         8542        12288  overlay\AospBluetoothResOverlay.apk
+2009-01-01 08:00:00 .....        16734        20480  overlay\AospFrameworkResOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\AospWifiResOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\DeviceConfig.apk
+2009-01-01 08:00:00 .....        16892        20480  overlay\DevicesAndroidOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\DevicesOverlay.apk
+2009-01-01 08:00:00 D....                            overlay\DisplayCutoutEmulationCorner
+2009-01-01 08:00:00 D....                            overlay\DisplayCutoutEmulationDouble
+2009-01-01 08:00:00 D....                            overlay\DisplayCutoutEmulationHole
+2009-01-01 08:00:00 D....                            overlay\DisplayCutoutEmulationTall
+2009-01-01 08:00:00 D....                            overlay\DisplayCutoutEmulationWaterfall
+2009-01-01 08:00:00 .....         8542        12288  overlay\ElderlyNavigationBarOverlay.apk
+2009-01-01 08:00:00 D....                            overlay\FontNotoSerifSource
+2009-01-01 08:00:00 .....        12638        16384  overlay\GestureLineOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\GoogleExtServicesConfigOverlayCn.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\InCallUIResOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\ManagedProvisioningResOverlay.apk
+2009-01-01 08:00:00 .....        45406        49152  overlay\MccMncOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\MiuiBiometricResOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\MiuiBtRRODeviceConfigOverlay.apk
+2009-01-01 08:00:00 .....        12709        16384  overlay\MiuiCarrierConfigOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\MiuiCellBroadcastReceiverOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\MiuiCellBroadcastServiceOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\MiuiCustomizeLockscreenOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\MiuiCustomizeWallpaperOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\MiuiDefaultLockscreenOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\MiuiDefaultWallpaperOverlay.apk
+2009-01-01 08:00:00 .....        12638        16384  overlay\MiuiFrameworkResOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\MiuiHomeLauncherResOverlay.apk
+2009-01-01 08:00:00 .....       619262       622592  overlay\MiuiInputSettingsOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\MiuiLundunLockscreenOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\MiuiLundunWallpaperOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\MiuiPOCOLockscreenOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\MiuiPOCOWallpaperOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\MiuiPocoLauncherResOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\MiuiProcessResOverlay.apk
+2009-01-01 08:00:00 D....                            overlay\MiuiServiceOverlay
+2009-01-01 08:00:00 .....         8542        12288  overlay\MiuiSettingsResOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\MiuiStkResOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\MiuiSystemSdkResOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\MiuiSystemUIResOverlay.apk
+2009-01-01 08:00:00 .....        25395        28672  overlay\MiuiTelecomOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\MiuiTelephonyResOverlay.apk
+2009-01-01 08:00:00 D....                            overlay\NavigationBarMode3Button
+2009-01-01 08:00:00 D....                            overlay\NavigationBarModeGestural
+2009-01-01 08:00:00 D....                            overlay\NavigationBarModeGesturalExtraWideBack
+2009-01-01 08:00:00 D....                            overlay\NavigationBarModeGesturalNarrowBack
+2009-01-01 08:00:00 D....                            overlay\NavigationBarModeGesturalWideBack
+2009-01-01 08:00:00 .....         8542        12288  overlay\NetworkStackOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\SettingsProviderCustResOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\SettingsRroDeviceConfigOverlay.apk
+2009-01-01 08:00:00 .....        50308        53248  overlay\SettingsRroDeviceHideStatusBarOverlay.apk
+2009-01-01 08:00:00 .....       345788       348160  overlay\SettingsRroDeviceTypeOverlay.apk
+2009-01-01 08:00:00 D....                            overlay\VoiceAssistAndroidOverlay
+2009-01-01 08:00:00 D....                            overlay\WifiSystemResMainlineOverlay
+2009-01-01 08:00:00 D....                            overlay\WifiSystemResOverlay
+2009-01-01 08:00:00 .....        20830        24576  overlay\DisplayCutoutEmulationCorner\DisplayCutoutEmulationCornerOverlay.apk
+2009-01-01 08:00:00 .....        24926        28672  overlay\DisplayCutoutEmulationDouble\DisplayCutoutEmulationDoubleOverlay.apk
+2009-01-01 08:00:00 .....        24926        28672  overlay\DisplayCutoutEmulationHole\DisplayCutoutEmulationHoleOverlay.apk
+2009-01-01 08:00:00 .....        20830        24576  overlay\DisplayCutoutEmulationTall\DisplayCutoutEmulationTallOverlay.apk
+2009-01-01 08:00:00 .....        24926        28672  overlay\DisplayCutoutEmulationWaterfall\DisplayCutoutEmulationWaterfallOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\FontNotoSerifSource\FontNotoSerifSourceOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\MiuiServiceOverlay\MiuiServiceOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\NavigationBarMode3Button\NavigationBarMode3ButtonOverlay.apk
+2009-01-01 08:00:00 .....        12638        16384  overlay\NavigationBarModeGestural\NavigationBarModeGesturalOverlay.apk
+2009-01-01 08:00:00 .....        12638        16384  overlay\NavigationBarModeGesturalExtraWideBack\NavigationBarModeGesturalOverlayExtraWideBack.apk
+2009-01-01 08:00:00 .....        12638        16384  overlay\NavigationBarModeGesturalNarrowBack\NavigationBarModeGesturalOverlayNarrowBack.apk
+2009-01-01 08:00:00 .....        12638        16384  overlay\NavigationBarModeGesturalWideBack\NavigationBarModeGesturalOverlayWideBack.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\VoiceAssistAndroidOverlay\VoiceAssistAndroidOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\WifiSystemResMainlineOverlay\WifiSystemResMainlineOverlay.apk
+2009-01-01 08:00:00 .....         8542        12288  overlay\WifiSystemResOverlay\WifiSystemResOverlay.apk
+2009-01-01 08:00:00 D....                            pangu\system
+2009-01-01 08:00:00 D....                            pangu\system\app
+2009-01-01 08:00:00 D....                            pangu\system\etc
+2009-01-01 08:00:00 D....                            pangu\system\framework
+2009-01-01 08:00:00 D....                            pangu\system\lib
+2009-01-01 08:00:00 D....                            pangu\system\lib64
+2009-01-01 08:00:00 D....                            pangu\system\priv-app
+2009-01-01 08:00:00 D....                            pangu\system\app\FM_MTK
+2009-01-01 08:00:00 D....                            pangu\system\app\GeofenceService
+2009-01-01 08:00:00 D....                            pangu\system\app\GoodixTest
+2009-01-01 08:00:00 D....                            pangu\system\app\Joyose
+2009-01-01 08:00:00 D....                            pangu\system\app\MMIGroup
+2009-01-01 08:00:00 D....                            pangu\system\app\WtAutoTest
+2009-01-01 08:00:00 D....                            pangu\system\app\WtSecretCode
+2009-01-01 08:00:00 .....     10438280     10440704  pangu\system\app\FM_MTK\FM_MTK.apk
+2009-01-01 08:00:00 D....                            pangu\system\app\FM_MTK\oat
+2009-01-01 08:00:00 D....                            pangu\system\app\FM_MTK\oat\arm64
+2009-01-01 08:00:00 .....        54192        57344  pangu\system\app\FM_MTK\oat\arm64\FM_MTK.odex
+2009-01-01 08:00:00 .....        99104       102400  pangu\system\app\FM_MTK\oat\arm64\FM_MTK.vdex
+2009-01-01 08:00:00 .....        20894        24576  pangu\system\app\GeofenceService\GeofenceService.apk
+2009-01-01 08:00:00 D....                            pangu\system\app\GeofenceService\oat
+2009-01-01 08:00:00 D....                            pangu\system\app\GeofenceService\oat\arm64
+2009-01-01 08:00:00 .....        17328        20480  pangu\system\app\GeofenceService\oat\arm64\GeofenceService.odex
+2009-01-01 08:00:00 .....          224         4096  pangu\system\app\GeofenceService\oat\arm64\GeofenceService.vdex
+2009-01-01 08:00:00 .....       831237       831488  pangu\system\app\GoodixTest\GoodixTest.apk
+2009-01-01 08:00:00 D....                            pangu\system\app\GoodixTest\oat
+2009-01-01 08:00:00 D....                            pangu\system\app\GoodixTest\oat\arm64
+2009-01-01 08:00:00 .....        21424        24576  pangu\system\app\GoodixTest\oat\arm64\GoodixTest.odex
+2009-01-01 08:00:00 .....         8616        12288  pangu\system\app\GoodixTest\oat\arm64\GoodixTest.vdex
+2009-01-01 08:00:00 .....      1899546      1900544  pangu\system\app\Joyose\Joyose.apk
+2009-01-01 08:00:00 .....     20313494     20316160  pangu\system\app\MMIGroup\MMIGroup.apk
+2009-01-01 08:00:00 D....                            pangu\system\app\MMIGroup\oat
+2009-01-01 08:00:00 D....                            pangu\system\app\MMIGroup\oat\arm64
+2009-01-01 08:00:00 .....        54192        57344  pangu\system\app\MMIGroup\oat\arm64\MMIGroup.odex
+2009-01-01 08:00:00 .....        91736        94208  pangu\system\app\MMIGroup\oat\arm64\MMIGroup.vdex
+2009-01-01 08:00:00 .....        58214        61440  pangu\system\app\WtAutoTest\WtAutoTest.apk
+2009-01-01 08:00:00 D....                            pangu\system\app\WtAutoTest\oat
+2009-01-01 08:00:00 D....                            pangu\system\app\WtAutoTest\oat\arm64
+2009-01-01 08:00:00 .....        17328        20480  pangu\system\app\WtAutoTest\oat\arm64\WtAutoTest.odex
+2009-01-01 08:00:00 .....          156         4096  pangu\system\app\WtAutoTest\oat\arm64\WtAutoTest.vdex
+2009-01-01 08:00:00 .....        16878        20480  pangu\system\app\WtSecretCode\WtSecretCode.apk
+2009-01-01 08:00:00 D....                            pangu\system\app\WtSecretCode\oat
+2009-01-01 08:00:00 D....                            pangu\system\app\WtSecretCode\oat\arm64
+2009-01-01 08:00:00 .....        17328        20480  pangu\system\app\WtSecretCode\oat\arm64\WtSecretCode.odex
+2009-01-01 08:00:00 .....          144         4096  pangu\system\app\WtSecretCode\oat\arm64\WtSecretCode.vdex
+2009-01-01 08:00:00 .....          628         4096  pangu\system\etc\ota_skip_apps
+2009-01-01 08:00:00 D....                            pangu\system\etc\permissions
+2009-01-01 08:00:00 .....         1239         4096  pangu\system\etc\permissions\factoryInterface.xml
+2009-01-01 08:00:00 .....           68         4096  pangu\system\etc\permissions\privapp-permissions-pangu.xml
+2009-01-01 08:00:00 .....          480         4096  pangu\system\etc\permissions\privapp-permissions-systemhelper.xml
+2009-01-01 08:00:00 .....        79895        81920  pangu\system\framework\factoryInterface.jar
+2009-01-01 08:00:00 .....        35198        36864  pangu\system\framework\interfaces.customNvService-V1.0-java-shallow.jar
+2009-01-01 08:00:00 .....       140962       143360  pangu\system\framework\interfaces.customNvService-V1.0-java.jar
+2009-01-01 08:00:00 .....        21890        24576  pangu\system\framework\interfaces.factoryAta-V1.0-java-shallow.jar
+2009-01-01 08:00:00 .....        29038        32768  pangu\system\framework\interfaces.factoryAta-V1.0-java.jar
+2009-01-01 08:00:00 .....       105770       106496  pangu\system\framework\interfaces.factoryInterface-V1.0-java-shallow.jar
+2009-01-01 08:00:00 .....       112766       114688  pangu\system\framework\interfaces.factoryInterface-V1.0-java.jar
+2009-01-01 08:00:00 .....        22567        24576  pangu\system\framework\jar_ftplet-api.jar
+2009-01-01 08:00:00 .....       302786       303104  pangu\system\framework\jar_ftpserver-core.jar
+2009-01-01 08:00:00 .....       651339       655360  pangu\system\framework\jar_mina-core.jar
+2009-01-01 08:00:00 D....                            pangu\system\framework\oat
+2009-01-01 08:00:00 .....       539901       540672  pangu\system\framework\zxing-core.jar
+2009-01-01 08:00:00 D....                            pangu\system\framework\oat\arm
+2009-01-01 08:00:00 D....                            pangu\system\framework\oat\arm64
+2009-01-01 08:00:00 .....        17056        20480  pangu\system\framework\oat\arm\interfaces.customNvService-V1.0-java-shallow.odex
+2009-01-01 08:00:00 .....          336         4096  pangu\system\framework\oat\arm\interfaces.customNvService-V1.0-java-shallow.vdex
+2009-01-01 08:00:00 .....        17060        20480  pangu\system\framework\oat\arm\interfaces.customNvService-V1.0-java.odex
+2009-01-01 08:00:00 .....         1540         4096  pangu\system\framework\oat\arm\interfaces.customNvService-V1.0-java.vdex
+2009-01-01 08:00:00 .....        17056        20480  pangu\system\framework\oat\arm\interfaces.factoryAta-V1.0-java-shallow.odex
+2009-01-01 08:00:00 .....          300         4096  pangu\system\framework\oat\arm\interfaces.factoryAta-V1.0-java-shallow.vdex
+2009-01-01 08:00:00 .....        17056        20480  pangu\system\framework\oat\arm\interfaces.factoryAta-V1.0-java.odex
+2009-01-01 08:00:00 .....          328         4096  pangu\system\framework\oat\arm\interfaces.factoryAta-V1.0-java.vdex
+2009-01-01 08:00:00 .....        17060        20480  pangu\system\framework\oat\arm\interfaces.factoryInterface-V1.0-java-shallow.odex
+2009-01-01 08:00:00 .....          888         4096  pangu\system\framework\oat\arm\interfaces.factoryInterface-V1.0-java-shallow.vdex
+2009-01-01 08:00:00 .....        17060        20480  pangu\system\framework\oat\arm\interfaces.factoryInterface-V1.0-java.odex
+2009-01-01 08:00:00 .....         1432         4096  pangu\system\framework\oat\arm\interfaces.factoryInterface-V1.0-java.vdex
+2009-01-01 08:00:00 .....        17328        20480  pangu\system\framework\oat\arm64\interfaces.customNvService-V1.0-java-shallow.odex
+2009-01-01 08:00:00 .....          336         4096  pangu\system\framework\oat\arm64\interfaces.customNvService-V1.0-java-shallow.vdex
+2009-01-01 08:00:00 .....        17328        20480  pangu\system\framework\oat\arm64\interfaces.customNvService-V1.0-java.odex
+2009-01-01 08:00:00 .....         1540         4096  pangu\system\framework\oat\arm64\interfaces.customNvService-V1.0-java.vdex
+2009-01-01 08:00:00 .....        17328        20480  pangu\system\framework\oat\arm64\interfaces.factoryAta-V1.0-java-shallow.odex
+2009-01-01 08:00:00 .....          300         4096  pangu\system\framework\oat\arm64\interfaces.factoryAta-V1.0-java-shallow.vdex
+2009-01-01 08:00:00 .....        17328        20480  pangu\system\framework\oat\arm64\interfaces.factoryAta-V1.0-java.odex
+2009-01-01 08:00:00 .....          328         4096  pangu\system\framework\oat\arm64\interfaces.factoryAta-V1.0-java.vdex
+2009-01-01 08:00:00 .....        17328        20480  pangu\system\framework\oat\arm64\interfaces.factoryInterface-V1.0-java-shallow.odex
+2009-01-01 08:00:00 .....          888         4096  pangu\system\framework\oat\arm64\interfaces.factoryInterface-V1.0-java-shallow.vdex
+2009-01-01 08:00:00 .....        17328        20480  pangu\system\framework\oat\arm64\interfaces.factoryInterface-V1.0-java.odex
+2009-01-01 08:00:00 .....         1432         4096  pangu\system\framework\oat\arm64\interfaces.factoryInterface-V1.0-java.vdex
+2009-01-01 08:00:00 .....        39156        40960  pangu\system\lib\libfactoryfmjni.so
+2009-01-01 08:00:00 .....        61272        61440  pangu\system\lib64\libfactoryfmjni.so
+2009-01-01 08:00:00 D....                            pangu\system\priv-app\ChargingInfo
+2009-01-01 08:00:00 D....                            pangu\system\priv-app\SystemHelper
+2009-01-01 08:00:00 .....        29403        32768  pangu\system\priv-app\ChargingInfo\ChargingInfo.apk
+2009-01-01 08:00:00 D....                            pangu\system\priv-app\ChargingInfo\oat
+2009-01-01 08:00:00 D....                            pangu\system\priv-app\ChargingInfo\oat\arm64
+2009-01-01 08:00:00 .....        17328        20480  pangu\system\priv-app\ChargingInfo\oat\arm64\ChargingInfo.odex
+2009-01-01 08:00:00 .....          344         4096  pangu\system\priv-app\ChargingInfo\oat\arm64\ChargingInfo.vdex
+2009-01-01 08:00:00 .....      3169211      3158016  pangu\system\priv-app\SystemHelper\SystemHelper.apk
+2009-01-01 08:00:00 D....                            pangu\system\priv-app\SystemHelper\oat
+2009-01-01 08:00:00 D....                            pangu\system\priv-app\SystemHelper\oat\arm64
+2009-01-01 08:00:00 .....        25576        28672  pangu\system\priv-app\SystemHelper\oat\arm64\SystemHelper.odex
+2009-01-01 08:00:00 .....      1436324      1437696  pangu\system\priv-app\SystemHelper\oat\arm64\SystemHelper.vdex
+2009-01-01 08:00:00 D....                            prebuilts\com.android.deskclocklib.res20190812
+2009-01-01 08:00:00 .....     33823302     33824768  prebuilts\com.android.deskclocklib.res20190812\com.android.deskclocklib.res20190812.apk
+2009-01-01 08:00:00 D....                            priv-app\Backup
+2009-01-01 08:00:00 D....                            priv-app\DownloadProviderUi
+2009-01-01 08:00:00 D....                            priv-app\ImsServiceEntitlement
+2009-01-01 08:00:00 D....                            priv-app\InCallUI
+2009-01-01 08:00:00 D....                            priv-app\MIService
+2009-01-01 08:00:00 D....                            priv-app\MISettings
+2009-01-01 08:00:00 D....                            priv-app\MIUIAICR
+2009-01-01 08:00:00 D....                            priv-app\MIUIAod
+2009-01-01 08:00:00 D....                            priv-app\MIUIBarrageV2
+2009-01-01 08:00:00 D....                            priv-app\MIUIBrowser
+2009-01-01 08:00:00 D....                            priv-app\MIUICalendar
+2009-01-01 08:00:00 D....                            priv-app\MIUICloudBackup
+2009-01-01 08:00:00 D....                            priv-app\MIUIContactsT
+2009-01-01 08:00:00 D....                            priv-app\MIUIContentExtension
+2009-01-01 08:00:00 D....                            priv-app\MIUIGallery
+2009-01-01 08:00:00 D....                            priv-app\MIUIMusicT
+2009-01-01 08:00:00 D....                            priv-app\MIUIPackageInstaller
+2009-01-01 08:00:00 D....                            priv-app\MIUIPersonalAssistantPhoneMIUI15
+2009-01-01 08:00:00 D....                            priv-app\MIUIQuickSearchBox
+2009-01-01 08:00:00 D....                            priv-app\MIUISecurityCenter
+2009-01-01 08:00:00 D....                            priv-app\MIUIVideo
+2009-01-01 08:00:00 D....                            priv-app\MIUIYellowPage
+2009-01-01 08:00:00 D....                            priv-app\MiGameCenterSDKService
+2009-01-01 08:00:00 D....                            priv-app\MiLauncherGlobal
+2009-01-01 08:00:00 D....                            priv-app\MiuiCamera
+2009-01-01 08:00:00 D....                            priv-app\MiuiExtraPhoto
+2009-01-01 08:00:00 D....                            priv-app\MiuiHomeT
+2009-01-01 08:00:00 D....                            priv-app\MiuiMms
+2009-01-01 08:00:00 D....                            priv-app\OneTimeInitializer
+2009-01-01 08:00:00 D....                            priv-app\SettingsIntelligence
+2009-01-01 08:00:00 .....     26463061     26460160  priv-app\Backup\Backup.apk
+2009-01-01 08:00:00 D....                            priv-app\Backup\oat
+2009-01-01 08:00:00 D....                            priv-app\Backup\oat\arm64
+2009-01-01 08:00:00 .....       115632       118784  priv-app\Backup\oat\arm64\Backup.odex
+2009-01-01 08:00:00 .....       263964       266240  priv-app\Backup\oat\arm64\Backup.vdex
+2009-01-01 08:00:00 .....     18045614     18046976  priv-app\DownloadProviderUi\DownloadProviderUi.apk
+2009-01-01 08:00:00 D....                            priv-app\DownloadProviderUi\oat
+2009-01-01 08:00:00 D....                            priv-app\DownloadProviderUi\oat\arm64
+2009-01-01 08:00:00 .....        66480        69632  priv-app\DownloadProviderUi\oat\arm64\DownloadProviderUi.odex
+2009-01-01 08:00:00 .....       124260       126976  priv-app\DownloadProviderUi\oat\arm64\DownloadProviderUi.vdex
+2009-01-01 08:00:00 .....      4010143      4014080  priv-app\ImsServiceEntitlement\ImsServiceEntitlement.apk
+2009-01-01 08:00:00 D....                            priv-app\ImsServiceEntitlement\oat
+2009-01-01 08:00:00 D....                            priv-app\ImsServiceEntitlement\oat\arm64
+2009-01-01 08:00:00 .....        41904        45056  priv-app\ImsServiceEntitlement\oat\arm64\ImsServiceEntitlement.odex
+2009-01-01 08:00:00 .....        59100        61440  priv-app\ImsServiceEntitlement\oat\arm64\ImsServiceEntitlement.vdex
+2009-01-01 08:00:00 .....     13152365     13156352  priv-app\InCallUI\InCallUI.apk
+2009-01-01 08:00:00 .....      6891195      6893568  priv-app\MIService\MIService.apk
+2009-01-01 08:00:00 .....     26460382     26419200  priv-app\MISettings\MISettings.apk
+2009-01-01 08:00:00 D....                            priv-app\MISettings\oat
+2009-01-01 08:00:00 D....                            priv-app\MISettings\oat\arm64
+2009-01-01 08:00:00 .....        86968        90112  priv-app\MISettings\oat\arm64\MISettings.odex
+2009-01-01 08:00:00 .....       226176       229376  priv-app\MISettings\oat\arm64\MISettings.vdex
+2009-01-01 08:00:00 .....     74394772     74395648  priv-app\MIUIAICR\MIUIAICR.apk
+2009-01-01 08:00:00 D....                            priv-app\MIUIAICR\oat
+2009-01-01 08:00:00 D....                            priv-app\MIUIAICR\oat\arm64
+2009-01-01 08:00:00 .....        62384        65536  priv-app\MIUIAICR\oat\arm64\MIUIAICR.odex
+2009-01-01 08:00:00 .....       118832       122880  priv-app\MIUIAICR\oat\arm64\MIUIAICR.vdex
+2009-01-01 08:00:00 .....     26237322     26226688  priv-app\MIUIAod\MIUIAod.apk
+2009-01-01 08:00:00 D....                            priv-app\MIUIAod\oat
+2009-01-01 08:00:00 D....                            priv-app\MIUIAod\oat\arm64
+2009-01-01 08:00:00 .....       140208       143360  priv-app\MIUIAod\oat\arm64\MIUIAod.odex
+2009-01-01 08:00:00 .....       337260       339968  priv-app\MIUIAod\oat\arm64\MIUIAod.vdex
+2009-01-01 08:00:00 .....      2981747      2981888  priv-app\MIUIBarrageV2\MIUIBarrageV2.apk
+2009-01-01 08:00:00 D....                            priv-app\MIUIBarrageV2\oat
+2009-01-01 08:00:00 D....                            priv-app\MIUIBarrageV2\oat\arm64
+2009-01-01 08:00:00 .....        29616        32768  priv-app\MIUIBarrageV2\oat\arm64\MIUIBarrageV2.odex
+2009-01-01 08:00:00 .....        33504        36864  priv-app\MIUIBarrageV2\oat\arm64\MIUIBarrageV2.vdex
+2009-01-01 08:00:00 .....    214399571    214114304  priv-app\MIUIBrowser\MIUIBrowser.apk
+2009-01-01 08:00:00 .....     24011277     24006656  priv-app\MIUICalendar\MIUICalendar.apk
+2009-01-01 08:00:00 D....                            priv-app\MIUICalendar\oat
+2009-01-01 08:00:00 D....                            priv-app\MIUICalendar\oat\arm64
+2009-01-01 08:00:00 .....       148408       151552  priv-app\MIUICalendar\oat\arm64\MIUICalendar.odex
+2009-01-01 08:00:00 .....       377152       380928  priv-app\MIUICalendar\oat\arm64\MIUICalendar.vdex
+2009-01-01 08:00:00 .....      7373582      7376896  priv-app\MIUICloudBackup\MIUICloudBackup.apk
+2009-01-01 08:00:00 D....                            priv-app\MIUICloudBackup\oat
+2009-01-01 08:00:00 D....                            priv-app\MIUICloudBackup\oat\arm64
+2009-01-01 08:00:00 .....        54192        57344  priv-app\MIUICloudBackup\oat\arm64\MIUICloudBackup.odex
+2009-01-01 08:00:00 .....       112132       114688  priv-app\MIUICloudBackup\oat\arm64\MIUICloudBackup.vdex
+2009-01-01 08:00:00 .....     35016542     35012608  priv-app\MIUIContactsT\MIUIContactsT.apk
+2009-01-01 08:00:00 D....                            priv-app\MIUIContactsT\oat
+2009-01-01 08:00:00 D....                            priv-app\MIUIContactsT\oat\arm64
+2009-01-01 08:00:00 .....       164792       167936  priv-app\MIUIContactsT\oat\arm64\MIUIContactsT.odex
+2009-01-01 08:00:00 .....       434160       434176  priv-app\MIUIContactsT\oat\arm64\MIUIContactsT.vdex
+2009-01-01 08:00:00 .....     32676568     32677888  priv-app\MIUIContentExtension\MIUIContentExtension.apk
+2009-01-01 08:00:00 .....     77979629     77959168  priv-app\MIUIGallery\MIUIGallery.apk
+2009-01-01 08:00:00 .....    198047942    197869568  priv-app\MIUIMusicT\MIUIMusicT.apk
+2009-01-01 08:00:00 .....     15599631     15593472  priv-app\MIUIPackageInstaller\MIUIPackageInstaller.apk
+2009-01-01 08:00:00 D....                            priv-app\MIUIPackageInstaller\oat
+2009-01-01 08:00:00 D....                            priv-app\MIUIPackageInstaller\oat\arm64
+2009-01-01 08:00:00 .....        86960        90112  priv-app\MIUIPackageInstaller\oat\arm64\MIUIPackageInstaller.odex
+2009-01-01 08:00:00 .....       218404       221184  priv-app\MIUIPackageInstaller\oat\arm64\MIUIPackageInstaller.vdex
+2009-01-01 08:00:00 .....     17622144     17616896  priv-app\MIUIPersonalAssistantPhoneMIUI15\MIUIPersonalAssistantPhoneMIUI15.apk
+2009-01-01 08:00:00 D....                            priv-app\MIUIPersonalAssistantPhoneMIUI15\oat
+2009-01-01 08:00:00 D....                            priv-app\MIUIPersonalAssistantPhoneMIUI15\oat\arm64
+2009-01-01 08:00:00 .....       115640       118784  priv-app\MIUIPersonalAssistantPhoneMIUI15\oat\arm64\MIUIPersonalAssistantPhoneMIUI15.odex
+2009-01-01 08:00:00 .....       291324       294912  priv-app\MIUIPersonalAssistantPhoneMIUI15\oat\arm64\MIUIPersonalAssistantPhoneMIUI15.vdex
+2009-01-01 08:00:00 .....     12236530     12234752  priv-app\MIUIQuickSearchBox\MIUIQuickSearchBox.apk
+2009-01-01 08:00:00 D....                            priv-app\MIUIQuickSearchBox\oat
+2009-01-01 08:00:00 D....                            priv-app\MIUIQuickSearchBox\oat\arm64
+2009-01-01 08:00:00 .....        70576        73728  priv-app\MIUIQuickSearchBox\oat\arm64\MIUIQuickSearchBox.odex
+2009-01-01 08:00:00 .....       134048       135168  priv-app\MIUIQuickSearchBox\oat\arm64\MIUIQuickSearchBox.vdex
+2009-01-01 08:00:00 .....     70258369     70238208  priv-app\MIUISecurityCenter\MIUISecurityCenter.apk
+2009-01-01 08:00:00 D....                            priv-app\MIUISecurityCenter\oat
+2009-01-01 08:00:00 D....                            priv-app\MIUISecurityCenter\oat\arm64
+2009-01-01 08:00:00 .....       205744       208896  priv-app\MIUISecurityCenter\oat\arm64\MIUISecurityCenter.odex
+2009-01-01 08:00:00 .....       513156       516096  priv-app\MIUISecurityCenter\oat\arm64\MIUISecurityCenter.vdex
+2009-01-01 08:00:00 .....    134216495    134176768  priv-app\MIUIVideo\MIUIVideo.apk
+2009-01-01 08:00:00 .....      7421759      7417856  priv-app\MIUIYellowPage\MIUIYellowPage.apk
+2009-01-01 08:00:00 D....                            priv-app\MIUIYellowPage\oat
+2009-01-01 08:00:00 D....                            priv-app\MIUIYellowPage\oat\arm64
+2009-01-01 08:00:00 .....        46000        49152  priv-app\MIUIYellowPage\oat\arm64\MIUIYellowPage.odex
+2009-01-01 08:00:00 .....        69988        73728  priv-app\MIUIYellowPage\oat\arm64\MIUIYellowPage.vdex
+2009-01-01 08:00:00 .....     26966460     26959872  priv-app\MiGameCenterSDKService\MiGameCenterSDKService.apk
+2009-01-01 08:00:00 D....                            priv-app\MiGameCenterSDKService\lib
+2009-01-01 08:00:00 D....                            priv-app\MiGameCenterSDKService\lib\arm64
+2009-01-01 08:00:00 .....       756056       757760  priv-app\MiGameCenterSDKService\lib\arm64\libYTCommonLiveness.so
+2009-01-01 08:00:00 .....      1960568      1961984  priv-app\MiGameCenterSDKService\lib\arm64\libYTLiveness.so
+2009-01-01 08:00:00 .....      1014768      1011712  priv-app\MiGameCenterSDKService\lib\arm64\libc++_shared.so
+2009-01-01 08:00:00 .....       177624       180224  priv-app\MiGameCenterSDKService\lib\arm64\libentryexpro.so
+2009-01-01 08:00:00 .....        13832        16384  priv-app\MiGameCenterSDKService\lib\arm64\libkoom-java.so
+2009-01-01 08:00:00 .....       152624       155648  priv-app\MiGameCenterSDKService\lib\arm64\libkwai-android-base.so
+2009-01-01 08:00:00 .....        76152        77824  priv-app\MiGameCenterSDKService\lib\arm64\libmicrash.so
+2009-01-01 08:00:00 .....       113664       114688  priv-app\MiGameCenterSDKService\lib\arm64\libmicrash_dumper.so
+2009-01-01 08:00:00 .....       206992       208896  priv-app\MiGameCenterSDKService\lib\arm64\libmistr.so
+2009-01-01 08:00:00 .....       421888       212992  priv-app\MiGameCenterSDKService\lib\arm64\libmsaoaidauth.so
+2009-01-01 08:00:00 .....       634880       425984  priv-app\MiGameCenterSDKService\lib\arm64\libmsaoaidsec.so
+2009-01-01 08:00:00 .....       620448       622592  priv-app\MiGameCenterSDKService\lib\arm64\libsmsdk.so
+2009-01-01 08:00:00 .....       240448       241664  priv-app\MiGameCenterSDKService\lib\arm64\libturingmfa.so
+2009-01-01 08:00:00 .....       776992       778240  priv-app\MiGameCenterSDKService\lib\arm64\libuptsmaddon.so
+2009-01-01 08:00:00 .....       776992       778240  priv-app\MiGameCenterSDKService\lib\arm64\libuptsmaddonmi.so
+2009-01-01 08:00:00 .....         9904        12288  priv-app\MiGameCenterSDKService\lib\arm64\libweconvert.so
+2009-01-01 08:00:00 .....        26136        28672  priv-app\MiGameCenterSDKService\lib\arm64\libweibosdkcore.so
+2009-01-01 08:00:00 .....       264056       266240  priv-app\MiGameCenterSDKService\lib\arm64\libweyuv.so
+2009-01-01 08:00:00 .....        84184        86016  priv-app\MiGameCenterSDKService\lib\arm64\libxcrash.so
+2009-01-01 08:00:00 .....       125168       126976  priv-app\MiGameCenterSDKService\lib\arm64\libxcrash_dumper.so
+2009-01-01 08:00:00 .....        30800        32768  priv-app\MiGameCenterSDKService\lib\arm64\libxhook_lib.so
+2009-01-01 08:00:00 .....     34204127     34197504  priv-app\MiLauncherGlobal\MiLauncherGlobal.apk
+2009-01-01 08:00:00 D....                            priv-app\MiLauncherGlobal\oat
+2009-01-01 08:00:00 D....                            priv-app\MiLauncherGlobal\oat\arm64
+2009-01-01 08:00:00 .....       140208       143360  priv-app\MiLauncherGlobal\oat\arm64\MiLauncherGlobal.odex
+2009-01-01 08:00:00 .....       295784       299008  priv-app\MiLauncherGlobal\oat\arm64\MiLauncherGlobal.vdex
+2009-01-01 08:00:00 .....    114523145    114229248  priv-app\MiuiCamera\MiuiCamera.apk
+2009-01-01 08:00:00 D....                            priv-app\MiuiCamera\oat
+2009-01-01 08:00:00 D....                            priv-app\MiuiCamera\oat\arm64
+2009-01-01 08:00:00 .....       172984       176128  priv-app\MiuiCamera\oat\arm64\MiuiCamera.odex
+2009-01-01 08:00:00 .....       385500       389120  priv-app\MiuiCamera\oat\arm64\MiuiCamera.vdex
+2009-01-01 08:00:00 .....    224970125    219090944  priv-app\MiuiExtraPhoto\MiuiExtraPhoto.apk
+2009-01-01 08:00:00 D....                            priv-app\MiuiExtraPhoto\oat
+2009-01-01 08:00:00 D....                            priv-app\MiuiExtraPhoto\oat\arm64
+2009-01-01 08:00:00 .....        46000        49152  priv-app\MiuiExtraPhoto\oat\arm64\MiuiExtraPhoto.odex
+2009-01-01 08:00:00 .....        66064        69632  priv-app\MiuiExtraPhoto\oat\arm64\MiuiExtraPhoto.vdex
+2009-01-01 08:00:00 .....     34277739     34275328  priv-app\MiuiHomeT\MiuiHomeT.apk
+2009-01-01 08:00:00 D....                            priv-app\MiuiHomeT\oat
+2009-01-01 08:00:00 D....                            priv-app\MiuiHomeT\oat\arm64
+2009-01-01 08:00:00 .....       140208       143360  priv-app\MiuiHomeT\oat\arm64\MiuiHomeT.odex
+2009-01-01 08:00:00 .....       288144       290816  priv-app\MiuiHomeT\oat\arm64\MiuiHomeT.vdex
+2009-01-01 08:00:00 .....     18971495     18972672  priv-app\MiuiMms\MiuiMms.apk
+2009-01-01 08:00:00 D....                            priv-app\MiuiMms\oat
+2009-01-01 08:00:00 D....                            priv-app\MiuiMms\oat\arm64
+2009-01-01 08:00:00 .....        91056        94208  priv-app\MiuiMms\oat\arm64\MiuiMms.odex
+2009-01-01 08:00:00 .....       236520       237568  priv-app\MiuiMms\oat\arm64\MiuiMms.vdex
+2009-01-01 08:00:00 .....        16798        20480  priv-app\OneTimeInitializer\OneTimeInitializer.apk
+2009-01-01 08:00:00 D....                            priv-app\OneTimeInitializer\oat
+2009-01-01 08:00:00 D....                            priv-app\OneTimeInitializer\oat\arm64
+2009-01-01 08:00:00 .....        17328        20480  priv-app\OneTimeInitializer\oat\arm64\OneTimeInitializer.odex
+2009-01-01 08:00:00 .....          172         4096  priv-app\OneTimeInitializer\oat\arm64\OneTimeInitializer.vdex
+2009-01-01 08:00:00 .....      2087105      2088960  priv-app\SettingsIntelligence\SettingsIntelligence.apk
+2009-01-01 08:00:00 D....                            priv-app\SettingsIntelligence\oat
+2009-01-01 08:00:00 D....                            priv-app\SettingsIntelligence\oat\arm64
+2009-01-01 08:00:00 .....        29616        32768  priv-app\SettingsIntelligence\oat\arm64\SettingsIntelligence.odex
+2009-01-01 08:00:00 .....        29440        32768  priv-app\SettingsIntelligence\oat\arm64\SettingsIntelligence.vdex
+------------------- ----- ------------ ------------  ------------------------
+2009-01-01 08:00:00         4598917254   4590256128  1100 files, 469 folders
+
+Warnings: 1

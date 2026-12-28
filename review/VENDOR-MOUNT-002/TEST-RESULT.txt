@@ -1,0 +1,32 @@
+blockdev --getsize64 /dev/block/by-name/super
+dmsetup create --readonly evergo-product_a --table 0 9141976 linear /dev/block/by-name/super 2048
+blockdev --getsize64 /dev/mapper/evergo-product_a
+dmsetup create --readonly evergo-system_a --table 0 2495408 linear /dev/block/by-name/super 9144320
+blockdev --getsize64 /dev/mapper/evergo-system_a
+dmsetup create --readonly evergo-system_ext_a --table 0 1232648 linear /dev/block/by-name/super 11892736
+blockdev --getsize64 /dev/mapper/evergo-system_ext_a
+dmsetup create --readonly evergo-vendor_a --table 0 1518968 linear /dev/block/by-name/super 13125632
+blockdev --getsize64 /dev/mapper/evergo-vendor_a
+dmsetup create --readonly evergo-mi_ext_a --table 0 552 linear /dev/block/by-name/super 14645248
+blockdev --getsize64 /dev/mapper/evergo-mi_ext_a
+mkdir -p /product
+mount -o ro,nosuid,nodev /dev/mapper/evergo-product_a /product
+mkdir -p /system
+mount -o ro,nosuid,nodev /dev/mapper/evergo-system_a /system
+mkdir -p /system_ext
+mount -o ro,nosuid,nodev /dev/mapper/evergo-system_ext_a /system_ext
+mkdir -p /vendor
+mount -o ro,nosuid,nodev /dev/mapper/evergo-vendor_a /vendor
+mkdir -p /mi_ext
+mount -o ro,nosuid,nodev /dev/mapper/evergo-mi_ext_a /mi_ext
+umount /mi_ext
+umount /vendor
+umount /system_ext
+umount /system
+umount /product
+dmsetup remove evergo-mi_ext_a
+dmsetup remove evergo-vendor_a
+dmsetup remove evergo-system_ext_a
+dmsetup remove evergo-system_a
+dmsetup remove evergo-product_a
+exit_code: 0

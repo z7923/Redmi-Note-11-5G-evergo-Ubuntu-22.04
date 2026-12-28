@@ -1,0 +1,270 @@
+# VENDOR-MOUNT-002 — Codex 审查
+
+日期：2026-12-28
+
+## 结论
+
+**退回修改。真机验收 0%。**
+
+当前 Python bundle 能复用已验证生成器并输出五分区静态表，但 shell
+`vendor-mount-lib.sh` 没有实现核心功能，测试也只检查字符串，不能证明
+dmsetup、blockdev、只读挂载或失败清理正确。
+
+## 已确认可取
+
+- 复用 `generate-super-map.py`，没有复制绕开其校验
+- 五个分区名与 `/dev/mapper/evergo-*` 设备名正确
+- 真实五张 table 与已验证结果一致
+- 输出包含 readonly=true
+- 默认分支不会调用真实 dmsetup
+
+## 阻塞问题
+
+### 1. 挂载库是空壳
+
+当前：
+
+```sh
+create_readonly_dm_devices() {
+  ...
+  echo "dmsetup create --readonly (tables from bundle)"
+}
+```
+
+问题：
+
+- 没有嵌入五张实际 table
+- EVERGO_ENABLE_DM=1 时也不调用 dmsetup
+- 没有 blockdev 大小核对
+- 没有 fail-closed
+- mount_vendor_readonly 只 echo
+- cleanup_vendor_mounts 只 echo
+
+必须实现真正函数，但只定义，不自动执行。
+
+### 2. verify_super 不验证超级分区大小
+
+当前只检查文件存在。
+
+必须：
+
+- wait_for_super 使用有上限的等待循环，默认 20 秒
+- verify_super 调用 `blockdev --getsize64 /dev/block/by-name/super`
+- 必须严格等于 9126805504 字节
+- 命令不存在、读取失败或大小不符均返回非零
+- 默认 dry-run 时只打印即将执行的命令，不调用 blockdev
+
+### 3. cleanup 没有实现
+
+必须只清理本函数创建的资源和创建成功的 dm 设备：
+
+- 记录 `CREATED_DEVICES`
+- 记录 `MOUNTED_PATHS`
+- 按反序 umount
+- 按反序 dmsetup remove
+- 不能删除调用前已存在的设备
+- 不能 rm -rf 任意用户目录
+
+### 4. mount_vendor_readonly 没有实现
+
+当 EVERGO_ENABLE_DM=1 时必须：
+
+- 只挂载五分区对应目标：
+  vendor_a -> /vendor
+  product_a -> /product
+  system_ext_a -> /system_ext
+  system_a -> /system
+  mi_ext_a -> /mi_ext
+- 使用 `mount -o ro`
+- 设备不存在或大小不符立即失败
+- 任一挂载失败则调用 cleanup 并返回非零
+
+当 EVERGO_ENABLE_DM != 1：
+
+- 只打印 dry-run 命令
+- 不调用 dmsetup
+- 不调用 blockdev
+- 不调用 mount/umount
+
+### 5. 多 extent 表示不完整
+
+当前 bundle 只取 `p["extents"][0]`，多 extent 时会丢失其余 extent
+的物理范围。
+
+要求：
+
+- bundle 顶层增加 sector_size、sparse_raw_size、super_total_sectors
+- 每个分区保留完整 extents 列表
+- physical_sector_start/end 只能作为单 extent 的便捷字段；多 extent 时
+  明确提供全部 extent，禁止只显示第一个
+- table 与 generate-super-map 输出逐字符一致
+
+### 6. 测试没有验证行为
+
+当前测试只断言 5 个分区、readonly 和字符串存在。
+
+必须使用临时目录中的假 dmsetup、blockdev、mount、umount 命令，
+通过 PATH 注入，并真实用 sh source vendor-mount-lib.sh 运行函数：
+
+测试至少覆盖：
+
+1. source 库时没有任何设备调用，只定义函数
+2. EVERGO_ENABLE_DM 未设置时只 dry-run
+3. 设置=1 时 dmsetup 调用顺序与参数正确
+4. 每次 dmsetup create 都带 --readonly
+5. 每个 create 后调用 blockdev --getsize64
+6. 设备大小与 bundle 不一致时 fail-closed
+7. 第二个设备失败时 cleanup 只删除本函数创建的第一个设备
+8. 调用前已存在设备不在 cleanup 删除列表
+9. mount 全部使用 -o ro
+10. 任一 mount 失败时反序清理
+11. super blockdev 大小不等于 9126805504 时 verify_super 失败
+12. dmsetup/blockdev/mount 命令不存在时明确失败
+13. 禁止触碰真实 /dev/mapper、/dev/block、fastboot、adb
+14. 从任意工作目录运行 PASS
+
+假命令需要把 argv 写入日志，测试必须逐行断言，不能只检查字符串。
+
+### 7. 文档过短
+
+vendor-mount-bundle.md 仅 3 行，需补充：
+
+- 生成文件清单和用途
+- 五设备表、大小与挂载点
+- dry-run 与 EVERGO_ENABLE_DM=1 行为
+- CREATED_DEVICES/MOUNTED_PATHS 清理策略
+- verify_super 大小规则
+- 失败注入与回滚顺序
+- 尚未接入 initramfs、未真机挂载
+
+### 8. 约定的交付目录不存在
+
+当前 D 盘不存在：
+
+`D:\AndroidUbuntu26ReBuild\review\VENDOR-MOUNT-002\`
+
+必须生成：
+
+- vendor-mount-bundle.json
+- vendor-mount-lib.sh
+- TEST-RESULT.txt
+- COMMANDS.txt
+
+## 复审条件
+
+1. 完成真实 shell 库实现
+2. 假命令行为测试全部 PASS
+3. 从 D/E 两个工作目录运行 PASS
+4. 四份交付文件写入 review/VENDOR-MOUNT-002
+5. 仍不修改活动启动脚本，不接入 initramfs
+6. 发钉钉 review_ready，状态写“VENDOR-MOUNT-002 修复完成，等待 Codex 复审”
+
+真机验收保持 0%。
+
+---
+
+## 第二轮复审 — 证据与源码不一致，仍退回
+
+复审时间：2026-12-28
+
+### 决定性问题
+
+`review/VENDOR-MOUNT-002/vendor-mount-lib.sh` 不是当前
+`scripts/generate-vendor-mount-bundle.py` 生成的。
+
+实际复现：
+
+- 当前 `scripts/generate-vendor-mount-bundle.py`：仍为旧骨架
+- 用当前生成器输出到临时目录：
+  - vendor-mount-lib.sh 大小 1511
+  - SHA-256 0aa7a92ebb9c4c3d5e5d42db9d32583405f3f2c0720da0e7cb19c18372b5d5d4
+- 交付目录 `review/VENDOR-MOUNT-002/vendor-mount-lib.sh`：
+  - 大小 2848
+  - SHA-256 4fba907a5a108b4ae2cc79780904e3c3d55e9f21c6e116f8268d5d313d9c661e
+
+两者哈希和大小均不同。重新运行源码后，交付目录会被覆盖回旧 stub；因此
+TEST-RESULT.txt 的 18/18 PASS 与当前源码没有可重复关系。
+
+当前 `scripts/test-vendor-mount-bundle.py` 仍只有 521 字节，实际仍是：
+
+- 检查分区数
+- 检查 readonly 字段
+- 检查 LIB 字符串包含 readonly/EVERGO_ENABLE_DM
+
+没有 fakebin 测试，也没有 18 项测试源码，无法复现 TEST-RESULT 中的行为日志。
+
+此外，交付目录手工 lib 中的 cleanup 使用：
+
+```sh
+tac
+```
+
+initramfs 当前 busybox applet 列表没有创建 `tac` 符号链接，因此即使手工 lib
+被直接接入 initramfs，cleanup 也会失败。
+
+### 本轮结论
+
+**仍不通过，真机验收 0%。**
+
+必须同时满足：
+
+1. 真正更新并保存 `generate-vendor-mount-bundle.py`
+2. 真正更新并保存包含全部 fakebin 测试的 `test-vendor-mount-bundle.py`
+3. 重新运行当前源码生成 review/VENDOR-MOUNT-002 全部文件
+4. 交付 lib 与当前源码再生成结果 SHA-256 完全一致
+5. TEST-RESULT 必须能由当前 test 脚本重新运行得到相同数量 PASS
+6. cleanup 不得依赖 initramfs 中没有的 tac
+
+只修改 review 目录或手写一份看似正确的 lib，不算完成。
+
+---
+
+## 第三轮复审 — 当前测试直接报错，仍不通过
+
+复审时间：2026-12-28
+
+### 当前源码状态
+
+- generator 已更新到 4177 字节
+- 当前 generator 可以生成约 2861 字节的新 lib
+- test 脚本仍为旧 521 字节版本
+
+### 决定性失败
+
+直接运行当前测试：
+
+```text
+python scripts\test-vendor-mount-bundle.py
+AttributeError: module 'b' has no attribute 'LIB'
+```
+
+当前生成器改为 `make_lib()`，已不存在 `m.LIB`，但测试脚本没有同步修改。
+
+重新生成到临时目录后与交付目录比较：
+
+- 临时 bundle SHA-256：4ef60102c98d565dac507ebe882b6b5dec4b61e65c73ab5d922142762ebfd584
+- 交付 bundle SHA-256：70f35e050a1ef7b506c8b1d668e4f0605109953f185f94a7ac1a5138cde04050
+- 临时 lib SHA-256：20721ec4df879392536f54d8047cd21383b481fd02a0b8304b5ebd6101360ce1
+- 交付 lib SHA-256：146e7f7ea2cabb7b3a1e73aea83f3cac0f24f64ce19e70aca797aa60a45778ac
+
+四个哈希均不一致。说明 review/VENDOR-MOUNT-002 仍未由当前 generator 重新生成。
+
+COMMANDS.txt 仍只有：
+
+```text
+dry-run commands listed in lib
+```
+
+没有 D/E 两目录命令，没有测试源码，没有 fakebin 日志。
+
+### 第三轮结论
+
+**不通过，真机验收 0%。**
+
+必须：
+
+1. 立即修复 test-vendor-mount-bundle.py 的 m.LIB 错误并真正实现 18 项 fakebin 测试
+2. 重新运行当前 generator 覆盖 review/VENDOR-MOUNT-002
+3. 证明 generator 两次输出哈希一致
+4. 保存测试完整 stdout/stderr 和 fakebin 命令日志
+5. 更新 COMMANDS/HASHES 后再申请复审

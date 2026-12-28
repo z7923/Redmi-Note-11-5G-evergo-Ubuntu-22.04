@@ -1,0 +1,87 @@
+{
+  "sparse": {
+    "raw_size": 9126805504,
+    "block_size": 4096,
+    "chunk_count": 5706
+  },
+  "metadata": {
+    "metadata_major": 10,
+    "metadata_minor": 2,
+    "partition_count": 10,
+    "extent_count": 6,
+    "group_count": 3,
+    "block_device_count": 1
+  },
+  "partitions": [
+    {
+      "name": "product_a",
+      "size_bytes": 4680691712,
+      "extent_count": 1,
+      "group_index": 1,
+      "attributes": "0x00000001"
+    },
+    {
+      "name": "product_b",
+      "size_bytes": 0,
+      "extent_count": 0,
+      "group_index": 2,
+      "attributes": "0x00000001"
+    },
+    {
+      "name": "system_a",
+      "size_bytes": 1277648896,
+      "extent_count": 1,
+      "group_index": 1,
+      "attributes": "0x00000001"
+    },
+    {
+      "name": "system_b",
+      "size_bytes": 128110592,
+      "extent_count": 1,
+      "group_index": 2,
+      "attributes": "0x00000001"
+    },
+    {
+      "name": "system_ext_a",
+      "size_bytes": 631115776,
+      "extent_count": 1,
+      "group_index": 1,
+      "attributes": "0x00000001"
+    },
+    {
+      "name": "system_ext_b",
+      "size_bytes": 0,
+      "extent_count": 0,
+      "group_index": 2,
+      "attributes": "0x00000001"
+    },
+    {
+      "name": "vendor_a",
+      "size_bytes": 777711616,
+      "extent_count": 1,
+      "group_index": 1,
+      "attributes": "0x00000001"
+    },
+    {
+      "name": "vendor_b",
+      "size_bytes": 0,
+      "extent_count": 0,
+      "group_index": 2,
+      "attributes": "0x00000001"
+    },
+    {
+      "name": "mi_ext_a",
+      "size_bytes": 282624,
+      "extent_count": 1,
+      "group_index": 1,
+      "attributes": "0x00000001"
+    },
+    {
+      "name": "mi_ext_b",
+      "size_bytes": 0,
+      "extent_count": 0,
+      "group_index": 2,
+      "attributes": "0x00000001"
+    }
+  ]
+}

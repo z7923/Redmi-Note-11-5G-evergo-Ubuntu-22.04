@@ -6,4 +6,8 @@ PASS manifest-old-reject
 PASS manifest-hash-reject
 PASS hybrid-ok
 PASS hybrid-hash-reject
-TOTAL 5 PASS 5 FAIL 0
+PASS notartifact-reject
+PASS trailing-reject
+PASS unknown-reject
+PASS dup-artifact-reject
+TOTAL 9 PASS 9 FAIL 0

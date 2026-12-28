@@ -36,6 +36,8 @@ mount -t devtmpfs none /dev 2>/dev/null
 mkdir -p /newroot /tmp
 
 log "init start"
+# Runtime-only file assembled into the CPIO archive.
+# shellcheck disable=SC1091
 . /gadget-setup.sh
 setup_usb_gadget
 if ifconfig usb0 >/dev/null 2>&1; then

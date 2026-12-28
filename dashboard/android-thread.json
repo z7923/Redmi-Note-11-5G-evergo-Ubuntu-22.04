@@ -1,10 +1,10 @@
 {
   "name": "安卓真机线程",
   "status": "running",
-  "label": "Root 已取得 · 全分区转存中",
+  "label": "Root 已取得 · 67/68 已校验",
   "task": "Ubuntu 22.04 桌面启动链 + OEM 内核/基带运行环境侦查",
-  "current": "Magisk v31.1 root 与 Shell su 授权已验证；全量分区转存 66/68 完成，正在 cust，随后 super；敏感 raw 仅写本机 private",
-  "updated_at": "2026-12-28T17:55:04Z",
+  "current": "Magisk root 有效；67 个分区已校验；cust 分块重读后设备与本地哈希一致；super 因 0xF7/NVIDIA 驱动线索暂停读取，改用官方 ROM 恢复素材",
+  "updated_at": "2026-12-28T18:10:00Z",
   "items": [
     "手机已恢复官方 HyperOS Android，ADB 在线，槽位 _a，BL 解锁",
     "OEM 内核 4.14.186-perf-g75f5627fcaea；用户态未发现 /dev/watchdog",
@@ -14,7 +14,9 @@
     "Magisk 31.1 + algorithm NONE boot_a 已持久启动，su -c id = uid=0(root)",
     "boot_b 保持官方；Tianma/CSOT 22.04 产物与离线混合 boot 候选均已生成",
     "CCCI/modem 实测完成 md_state 2→3→4 ready，RILD/AGPS/音频/日志链路存在",
-    "已转存 66/68 分区，cust 2GB 与 super 9.1GB 正在顺序读取"
+    "67/68 分区已验证，cust 2GB 重读后哈希一致",
+    "super 9.1GB 因 0xF7 崩溃点暂停，标记为跳过，不伪装成功",
+    "崩溃前 nvlddmkm 连续报错；按安全策略不再连续大流量转存"
   ],
   "next": [
     "完成 cust/super 转存和本机私有 SHA256 清单",

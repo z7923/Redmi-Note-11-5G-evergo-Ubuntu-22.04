@@ -63,10 +63,10 @@
 
 ## TASK-0015 最新复审
 
-- `muse/TASK-0015-ubuntu2204` @ `72d8d8f22552214d72799a2af7ffa0513f4962b4` **第三轮 Codex 复审仍未通过**，不得合并。
+- `muse/TASK-0015-ubuntu2204` @ `13acf7609baa50b93f7a01f17a538d4adf6bb97d` **第四轮复审仍不能按 TASK-0015 通过**：代码行为已通过，但完整测试矩阵、双目录运行和逐用例证据未补齐，不得合并。
 - 复审报告：`review/TASK-0015-CODEX-REVIEW.md`。
-- 已修复：`output_size/output_sha256`、`notartifact=`、无 `TRAILER!!!`、stock 缺必需条目、`./` 重复路径、`HASHES.txt` 自引用。
-- 仍阻断：manifest 仍接受 artifact 尾随垃圾、重复 artifact、未知字段；CPIO 仍接受 `a/../system/bin/init` 与 `system/bin/init`；测试和证据仍只有原 5 项；真实 run fixture 已通过。
+- 已验证：manifest 尾随垃圾、重复/未知字段、CPIO `..`、无 trailer、stock 缺必需项全部正确拒绝；真实 run `52339966993` fixture 通过；`HASHES.txt` 与 Git blob 一致。
+- 仍阻断：测试只有 9 项；缺完整失败矩阵、仓库根与临时第二目录双跑、逐用例命令/退出码/stdout/stderr，`REPORT.md` 未更新。
 - 必须扩充每项失败用例，保存完整命令/退出码/stdout/stderr，并从仓库根与临时第二目录各跑一遍后再推同一 `muse/TASK-0015-ubuntu2204` 分支。
 
 ## 审查前最新提交/真实修改门禁

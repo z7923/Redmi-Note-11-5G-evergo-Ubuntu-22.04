@@ -1,26 +1,24 @@
 {
   "name": "Muse 云端线程",
   "status": "failed",
-  "label": "TASK-0015 第三轮复审未通过",
-  "task": "TASK-0015 · 72d8d8f2 Ubuntu 22.04 独立验证工具",
-  "current": "真实修改门禁已确认 3 文件变更；无 trailer/缺 stock/自身哈希已修，但 manifest 尾随垃圾/重复/未知字段、CPIO `..` 与完整测试证据仍未修复",
-  "updated_at": "2026-12-28T17:27:00Z",
+  "label": "TASK-0015 第四轮证据未通过",
+  "task": "TASK-0015 · 13acf760 Ubuntu 22.04 独立验证工具",
+  "current": "代码行为与真实 fixture 已通过；测试只有 9 项，仍缺完整失败矩阵、双目录运行和逐用例命令/退出码/stdout/stderr 证据",
+  "updated_at": "2026-12-28T18:10:00Z",
   "items": [
-    "复审报告：review/TASK-0015-CODEX-REVIEW.md",
-    "scripts/check-muse-latest.py 已强制检查远端、expected、fetch、local 与 since..HEAD 真实 diff",
-    "已确认 no-trailer、stock-missing-sh、./ 重复路径、HASHES 自引用已修复",
-    "manifest 对 artifact 尾随垃圾、重复 artifact、未知字段仍返回 0",
-    "CPIO 对 a/../system/bin/init 重复路径仍返回 0",
-    "测试仍 5 项、证据仍 9 行，双目录与完整输出证据未补齐"
+    "真实修改门禁通过：相对 72d8d8f2 修改 5 个文件",
+    "manifest 非法/尾随/重复/未知字段与 CPIO trailer/../stock 缺失行为已通过",
+    "真实 run 52339966993 fixture 返回 OK",
+    "自测 9 PASS / 0 FAIL，HASHES 与 Git blob 一致",
+    "REPORT 仍未更新，缺双目录与逐用例完整输出"
   ],
   "next": [
-    "按复审报告修复两个工具",
-    "补齐 manifest 整行解析和 CPIO `..` 拒绝",
-    "扩充逐项失败矩阵并保存完整命令、退出码、stdout、stderr",
-    "从仓库根与临时第二目录各运行后再 push 原 muse 分支"
+    "只补完整测试矩阵与真实双目录证据，不再改已验证通过的解析逻辑",
+    "保存每例命令、退出码、stdout、stderr 和 SHA256",
+    "更新 REPORT 后推原 muse/TASK-0015-ubuntu2204 分支"
   ],
   "blockers": [
-    "Codex 复审未通过，等待 Muse 返修",
+    "TASK-0015 完成标准仍未满足",
     "真机验收 0%"
   ]
 }

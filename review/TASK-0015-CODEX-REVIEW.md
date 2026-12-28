@@ -221,3 +221,43 @@ stdout、stderr。
 4. 保存双目录完整证据并更新 REPORT。
 5. 再次推送原 `muse/TASK-0015-ubuntu2204` 分支；Codex 下次审查前将重新
    运行 `--since 72d8d8f2` 检查是否确有修改。
+
+---
+
+# 第四轮复审：13acf7609baa50b93f7a01f17a538d4adf6bb97d
+
+## 最新提交门禁
+
+`scripts/check-muse-latest.py --since 72d8d8f2 --expected 13acf760 --clone ...
+--checkout` 返回 `all_match` 且工作树干净。相对上次审查真实改动文件：
+
+- `review/TASK-0015/HASHES.txt`
+- `review/TASK-0015/TEST-RESULT.txt`
+- `review/TASK-0015/test-synthetic.py`
+- `scripts/verify-hybrid-ramdisk-muse.py`
+- `scripts/verify-ubuntu2204-manifest-muse.py`
+
+## 已通过的行为复验
+
+- manifest：空 artifact、普通畸形行、重复字段、`249.junk/42.junk`、
+  `notartifact=`、artifact 行尾随垃圾、未知字段、重复 artifact 均非零拒绝。
+- CPIO：无 `TRAILER!!!`、`a/../system/bin/init` 语义重复、stock 缺
+  `system/bin/sh` 均非零拒绝。
+- 真实 run `52339966993` 混合产物返回 `OK hybrid verified`，退出码 0。
+- Muse 自测当前输出 `9 PASS / 0 FAIL`；`HASHES.txt` 中 5 个 Git blob 哈希
+  全部匹配。
+
+## 仍未通过的原因
+
+代码行为已基本达到要求，但 TASK-0015 明确要求的交付证据仍未完成：
+
+- 测试只有 9 个 check，仍缺 systemd 非 249、GNOME 非 42、必需字段缺失、
+  非法 SHA/flag、错误文件大小、路径越界、CPIO 截断、缺少注入工具、错误
+  init/init.android、路径含空格等要求用例；
+- 没有从仓库根与临时第二目录各完整运行的真实记录；
+- 没有逐用例保存命令、退出码、stdout、stderr；
+- `REPORT.md` 仍是原来的 5 行，未列出各测试、真实 fixture、已运行项和
+  未运行项；`TEST-RESULT.txt` 仍只有若干最终行，不是完整证据。
+
+本轮因此仍不能按 TASK-0015 的完成标准通过。只需补齐测试与完整证据，
+不再需要改已验证通过的解析逻辑；推回原分支后即可进入最终复审。

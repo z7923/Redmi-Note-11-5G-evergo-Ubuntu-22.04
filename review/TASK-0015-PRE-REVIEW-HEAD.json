@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "repo": "z7923/evergo-ubuntu2604",
+  "branch": "muse/TASK-0015-ubuntu2204",
+  "since": "f18033350edcebf1a9aecc7d3b0d241d8f4f5b00",
+  "since_head": "f18033350edcebf1a9aecc7d3b0d241d8f4f5b00",
+  "expected": "72d8d8f22552214d72799a2af7ffa0513f4962b4",
+  "remote_head": "72d8d8f22552214d72799a2af7ffa0513f4962b4",
+  "changed_files": [
+    "review/TASK-0015/HASHES.txt",
+    "scripts/verify-hybrid-ramdisk-muse.py",
+    "scripts/verify-ubuntu2204-manifest-muse.py"
+  ],
+  "has_changes": true,
+  "local_head_before": "72d8d8f22552214d72799a2af7ffa0513f4962b4",
+  "local_head_after": "72d8d8f22552214d72799a2af7ffa0513f4962b4",
+  "dirty": false,
+  "fetched_head": "72d8d8f22552214d72799a2af7ffa0513f4962b4",
+  "comparison": "all_match"
+}

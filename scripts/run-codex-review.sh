@@ -52,7 +52,8 @@ for p in list((root/"deliverables").rglob("*")) + list((root/"review").rglob("*"
         if re.search(r"(api[_-]?key|password|secret)\s*[:=]\s*(?!<|\$|\"\"|'')[A-Za-z0-9_\-]{8,}", t, re.I):
             hits.append(str(p.relative_to(root)))
 check("no-sensitive-secrets", not hits, hits[:5])
-check("artifacts-honest-none", "NONE" in (root/"artifacts/README.md").read_text(encoding="utf-8"))
+artifact_status = (root/"artifacts/README.md").read_text(encoding="utf-8")
+check("artifacts-honest-status", "Ubuntu 22.04" in artifact_status and "真机验收 0%" in artifact_status and "未刷写" in artifact_status)
 result = {"ok": all(c["ok"] for c in checks), "checks": checks}
 out = root/"review/test-results/codex-review-result.json"
 out.write_text(json.dumps(result, ensure_ascii=False, indent=2))

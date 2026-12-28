@@ -13,6 +13,13 @@
 - 22.04 使用 systemd 249；systemd v249 最低内核 3.13，是现有 OEM 内核最稳妥目标。
 - 24.04/26.04 均不再作为主线；24.04 只用于 GitHub Actions 构建机。
 
+## 当前唯一工作顺序（冻结项）
+
+1. **先完成 Ubuntu 22.04 桌面启动全套闭环**：构建产物、混合 boot、严格校验工具、恢复链、受控安装和真机启动。
+2. 在桌面完整启动并稳定前，冻结内核配置分析、内核移植、vendor HAL、基带、RIL/CCCI、NVRAM、相机等后续工作。
+3. 不再读取或扩展 `rom-analysis/vendor-romfs`、`vendor-kernel.config`、`md1img`、modem/基带资料；已有历史结论只保留，不继续推进。
+4. Muse 当前仍只返修 TASK-0015，为 22.04 启动链提供严格验证；不得以手机功能/基带为由跳过本阶段。
+
 ## 手机当前状态
 
 - Redmi Note 11 5G，代号 `evergo`，MT6833P / 天玑 810，8+128 GiB。

@@ -15,9 +15,10 @@
     "本机混合 boot 保留 990 个 OEM 非 init 条目，动态库闭包和 AVB NONE 摘要通过"
   ],
   "next": [
+    "继续完成 22.04 桌面启动全套闭环，冻结内核/基带/vendor 分析",
     "把混合 boot 候选和 22.04 userdata 作为独立 SHA256 套装审查",
     "真机测试前再次确认 BootOnly/BootAndUserdata 恢复链可用",
-    "受控验证 boot_a 与 userdata，再决定是否继续"
+    "受控验证 boot_a 与 userdata，再进入手机原功能阶段"
   ],
   "blockers": [
     "22.04 混合 boot 尚未刷写，桌面尚未真机启动",

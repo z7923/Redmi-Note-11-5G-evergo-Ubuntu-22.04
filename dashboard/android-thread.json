@@ -1,21 +1,24 @@
 {
   "name": "安卓真机线程",
   "status": "running",
-  "label": "22.04 候选已生成，待真机门禁",
-  "task": "Ubuntu 22.04 LTS + GNOME 42 + OEM 4.14 内核",
-  "current": "Actions 52339966993 双面板 success；实包 systemd 249.11 / GNOME 42.9；本机混合 boot 候选已生成并通过离线校验，尚未刷写",
-  "updated_at": "2026-12-28T17:03:38Z",
+  "label": "Root 已取得 · 全分区转存中",
+  "task": "Ubuntu 22.04 桌面启动链 + OEM 内核/基带运行环境侦查",
+  "current": "Magisk v31.1 root 与 Shell su 授权已验证；全量分区转存 66/68 完成，正在 cust，随后 super；敏感 raw 仅写本机 private",
+  "updated_at": "2026-12-28T17:55:04Z",
   "items": [
     "手机已恢复官方 HyperOS Android，ADB 在线，槽位 _a，BL 解锁",
     "OEM 内核 4.14.186-perf-g75f5627fcaea；用户态未发现 /dev/watchdog",
     "26.04 systemd 259.9 明确高于该内核支持范围，不再作为目标",
     "22.04 使用 systemd 249，官方最低内核 3.13",
     "混合 init 只在 blkid 确认 LABEL=evergo-ubuntu 时挂载/扩容，否则回 Android",
-    "Tianma/CSOT rootfs、userdata、initramfs 与 SHA256 已生成",
-    "本机混合 boot 保留 990 个 OEM 非 init 条目，动态库闭包和 AVB NONE 摘要通过"
+    "Magisk 31.1 + algorithm NONE boot_a 已持久启动，su -c id = uid=0(root)",
+    "boot_b 保持官方；Tianma/CSOT 22.04 产物与离线混合 boot 候选均已生成",
+    "CCCI/modem 实测完成 md_state 2→3→4 ready，RILD/AGPS/音频/日志链路存在",
+    "已转存 66/68 分区，cust 2GB 与 super 9.1GB 正在顺序读取"
   ],
   "next": [
-    "继续完成 22.04 桌面启动全套闭环，冻结内核/基带/vendor 分析",
+    "完成 cust/super 转存和本机私有 SHA256 清单",
+    "基于已备份分区实现 22.04 的 Halium/vendor/RIL 兼容环境",
     "把混合 boot 候选和 22.04 userdata 作为独立 SHA256 套装审查",
     "真机测试前再次确认 BootOnly/BootAndUserdata 恢复链可用",
     "受控验证 boot_a 与 userdata，再进入手机原功能阶段"

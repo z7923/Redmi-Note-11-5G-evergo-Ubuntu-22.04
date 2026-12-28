@@ -109,6 +109,7 @@ apt-get clean
 CHROOT
 # shellcheck disable=SC2016 # ${Version} is dpkg-query's format, not shell expansion.
 GNOME_VERSION="$(chroot rootfs dpkg-query -W -f='${Version}' gnome-shell 2>/dev/null || echo unknown)"
+# shellcheck disable=SC2016 # dpkg-query format string is intentionally literal.
 SYSTEMD_VERSION="$(chroot rootfs dpkg-query -W -f='${Version}' systemd 2>/dev/null || echo unknown)"
 
 BOOT_IMG="boot-ubuntu2204-desktop-${RAM_GIB}gib-${PANEL_NAME}-unsigned.img"

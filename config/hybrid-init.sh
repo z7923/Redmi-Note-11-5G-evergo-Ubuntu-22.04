@@ -139,7 +139,7 @@ log "switching to Ubuntu 22.04 systemd"
 "$TOOLS/mount" --move /proc /newroot/proc 2>/dev/null || log "could not move /proc"
 "$TOOLS/mount" --move /sys /newroot/sys 2>/dev/null || log "could not move /sys"
 disarm_watchdog
-exec "$TOOLS/switch_root" /newroot /usr/lib/systemd/systemd
+"$TOOLS/switch_root" /newroot /usr/lib/systemd/systemd
 
 # switch_root only returns when it fails. The mounts may already have moved, so
 # preserve the diagnostic and continue into the Android binary as a last resort.

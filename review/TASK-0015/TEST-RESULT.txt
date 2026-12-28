@@ -17,4 +17,7 @@ PASS bad-sha-reject
 PASS bad-flag-reject
 PASS empty-artifact-reject
 PASS path-escape-reject
-TOTAL 16 PASS 16 FAIL 0
+PASS no-trailer-reject EXPECTED_REJECT
+PASS missing-busybox-reject EXPECTED_REJECT
+PASS missing-e2fsck-reject EXPECTED_REJECT
+TOTAL 19 PASS 19 FAIL 0

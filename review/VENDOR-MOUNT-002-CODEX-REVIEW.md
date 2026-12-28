@@ -322,3 +322,82 @@ HASHES.txt 中的 lib 哈希与交付目录当前旧 lib 一致，但与当前 g
 - 当前 generator 生成结果与交付目录 SHA-256 一致
 - 当前 test 脚本从 D 目录和另一个目录均实际退出 0
 - 测试总数由实际用例数产生，不能硬编码“18/18”
+
+---
+
+## 第五轮复审 — 30 PASS 仍不满足行为覆盖
+
+复审时间：2026-12-28
+
+提交：2b015250e32d3e8bbe502caa43966abba6cb165c
+
+### 已改进
+
+- 测试改为独立 results 列表，不再硬编码 28/28。
+- 增加逐分区 size-fail、create-fail、mount-fail。
+- 增加四个函数的独立 dry-run 零命令测试。
+- TEST-RESULT 记录 30 PASS / 0 FAIL。
+
+### 仍不通过
+
+#### 1. 失败测试只检查退出码，没有检查安全清理结果
+
+create-fail-* 当前只断言：
+
+```python
+return r.returncode!=0
+```
+
+没有断言：
+
+- 失败设备之前已成功创建的设备被反序删除
+- 失败设备本身不在 remove 列表
+- 后续设备没有被创建
+
+mount-fail-* 同样只断言退出码非零，没有断言：
+
+- 之前成功挂载的路径被反序 umount
+- CREATED_DEVICES 中的设备按反序 remove
+- 未成功挂载路径不被 umount
+
+#### 2. size-fail-* 校验不足
+
+当前只检查当前分区设备被 remove。
+
+没有断言：
+
+- 此前创建设备按反序全部删除
+- 后续分区没有创建
+- MII、vendor、system_ext、system 的顺序
+
+#### 3. full-flow 仍只做计数
+
+没有逐项断言：
+
+- dmsetup 每条命令包含 --readonly
+- 每条命令包含精确完整 table
+- 每次 create 后紧跟对应 blockdev
+- 五组 device 与 mountpoint 精确匹配
+- 完整反序 umount 和 remove 顺序
+
+#### 4. 仍缺少关键独立测试
+
+- dmsetup 缺失
+- blockdev 缺失
+- mount 缺失
+- mkdir 缺失
+- blockdev 返回非零
+- 预存设备不得被 cleanup remove
+- cleanup 部分 MOUNTED_PATHS/CREATED_DEVICES
+- cleanup 幂等第二次零调用
+- 仓库根和 /tmp 两个目录各自的真实测试输出
+
+#### 5. PASS 数量仍低于明确要求的 40 个独立场景
+
+30 PASS 可以证明部分行为，但不能覆盖一份完整失败矩阵。
+
+### 第五轮结论
+
+**仍不通过，真机验收 0%。**
+
+必须把上述缺失改为独立测试，并逐项断言实际 fakebin argv，不能只检查退出码。

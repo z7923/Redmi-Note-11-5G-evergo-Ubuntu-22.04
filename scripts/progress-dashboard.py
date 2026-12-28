@@ -648,7 +648,9 @@ class DashboardState:
             pass
         return {
             "available": False,
-            "name": "安卓真机线程" if name == "android" else "Muse 云端线程",
+            "name": {"android": "安卓真机线程", "muse": "Muse 云端线程", "dsh": "DSH 当前会话"}.get(
+                name, name
+            ),
             "status": "unknown",
             "label": "状态文件不可用",
             "task": "-",
@@ -736,6 +738,7 @@ class DashboardState:
             "threads": {
                 "android": self.thread_state("android"),
                 "muse": self.thread_state("muse"),
+                "dsh": self.thread_state("dsh"),
             },
             "artifacts": artifacts,
             "blockers": self.blockers(files, device),

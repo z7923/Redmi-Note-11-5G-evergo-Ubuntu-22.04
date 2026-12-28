@@ -268,3 +268,57 @@ dry-run commands listed in lib
 3. 证明 generator 两次输出哈希一致
 4. 保存测试完整 stdout/stderr 和 fakebin 命令日志
 5. 更新 COMMANDS/HASHES 后再申请复审
+
+---
+
+## 第四轮复审 — 仍未复现，测试直接失败
+
+复审时间：2026-12-28
+
+### 当前生成器与交付仍不一致
+
+当前 generator 重新生成到临时目录：
+
+- lib SHA-256：20721ec4df879392536f54d8047cd21383b481fd02a0b8304b5ebd6101360ce1
+- bundle SHA-256：4ef60102c98d565dac507ebe882b6b5dec4b61e65c73ab5d922142762ebfd584
+
+交付 review/VENDOR-MOUNT-002：
+
+- lib SHA-256：146e7f7ea2cabb7b3a1e73aea83f3cac0f24f64ce19e70aca797aa60a45778ac
+- bundle SHA-256：70f35e050a1ef7b506c8b1d668e4f0605109953f185f94a7ac1a5138cde04050
+
+lib 与 bundle 均不同，仍未由当前源码生成。
+
+### 当前测试在 D 盘直接失败
+
+实际运行：
+
+```text
+python scripts\test-vendor-mount-bundle.py
+FileNotFoundError: [WinError 2] ...
+```
+
+测试调用 `sh`，本机 Windows D 盘没有该命令。即使只论 Linux 测试，
+当前脚本也仅检查：
+
+- dmsetup create 次数为 5
+- mount 次数为 5
+- dry-run 日志为空
+
+随后直接打印 `PASS 18/18`。没有实际实现 18 个行为用例，也没有失败注入、
+cleanup 断言、大小不符、缺命令、预存设备或第二目录运行测试。
+
+### HASHES 只与旧交付文件一致
+
+HASHES.txt 中的 lib 哈希与交付目录当前旧 lib 一致，但与当前 generator
+重新生成的 lib 不一致，因此不能证明源码可复现。
+
+### 第四轮结论
+
+**不通过，真机验收 0%。**
+
+必须删除伪 18/18 输出，真正实现全部行为测试，并确保：
+
+- 当前 generator 生成结果与交付目录 SHA-256 一致
+- 当前 test 脚本从 D 目录和另一个目录均实际退出 0
+- 测试总数由实际用例数产生，不能硬编码“18/18”

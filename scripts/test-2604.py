@@ -50,6 +50,7 @@ assert 'USERDATA_LABEL="evergo-ubuntu"' in script
 assert "mke2fs -t ext4" in script and "img2simg" in script
 assert "none,ext_attr,resize_inode,dir_index,filetype,extent" in script
 assert "orphan_file" in script
+assert 'build-initramfs.sh' in script and '[ -s "$INITRAMFS_GZ" ]' in script
 ok("userdata uses 4.14-compatible conservative ext4 features")
 
 # Jammy must not be a default/recommended path in the current script.

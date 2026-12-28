@@ -6,6 +6,8 @@ ROOTFS="${1:?usage: build-initramfs.sh <rootfs-dir> <output.cpio.gz> <work-dir>}
 OUTPUT="${2:?usage: build-initramfs.sh <rootfs-dir> <output.cpio.gz> <work-dir>}"
 WORK="${3:?usage: build-initramfs.sh <rootfs-dir> <output.cpio.gz> <work-dir>}"
 [ "$(id -u)" -eq 0 ] || { echo "error: initramfs devices require root" >&2; exit 2; }
+OUTPUT_DIR="$(cd "$(dirname "$OUTPUT")" && pwd)"
+OUTPUT_ABS="$OUTPUT_DIR/$(basename "$OUTPUT")"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 IR="$WORK/initramfs-tree"
 rm -rf "$IR"
@@ -53,9 +55,9 @@ done
 
 install -m 755 "$HERE/../config/initramfs-init.sh" "$IR/init"
 install -m 644 "$HERE/../config/gadget-setup.sh" "$IR/gadget-setup.sh"
-mkdir -p "$(dirname "$OUTPUT")"
 (
   cd "$IR"
-  find . -print0 | cpio --null --format=newc -o --owner 0:0 2>/dev/null | gzip -9n > "$OUTPUT"
+  find . -print0 | cpio --null --format=newc -o --owner 0:0 2>/dev/null | gzip -9n > "$OUTPUT_ABS"
 )
-echo "initramfs: $OUTPUT ($(stat -c%s "$OUTPUT") bytes)"
+[ -s "$OUTPUT_ABS" ] || { echo "error: initramfs output is missing or empty: $OUTPUT_ABS" >&2; exit 4; }
+echo "initramfs: $OUTPUT_ABS ($(stat -c%s "$OUTPUT_ABS") bytes)"

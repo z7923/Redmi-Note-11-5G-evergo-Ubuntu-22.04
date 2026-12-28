@@ -135,6 +135,7 @@ rm -f "$USERDATA_RAW"
 
 echo "== build Ubuntu initramfs =="
 bash "$SCRIPT_DIR/build-initramfs.sh" "$BUILD_ROOT" "$INITRAMFS_GZ" "$WORK"
+[ -s "$INITRAMFS_GZ" ] || { echo "error: initramfs artifact missing: $INITRAMFS_GZ" >&2; exit 4; }
 
 if [ -n "${KERNEL_IMG:-}" ] && [ -n "${DTB_IMG:-}" ] && [ -f "$KERNEL_IMG" ] && [ -f "$DTB_IMG" ]; then
   echo "== pack unsigned candidate boot image =="

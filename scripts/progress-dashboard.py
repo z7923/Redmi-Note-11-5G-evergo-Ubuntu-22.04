@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local, read-only live dashboard for the evergo Ubuntu 26.04 project."""
+"""Local, read-only live dashboard for the evergo Ubuntu 22.04 project."""
 
 from __future__ import annotations
 
@@ -275,7 +275,7 @@ class DashboardState:
                 return {"available": False, "from_cache": False, "workflows": []}
 
             workflows = []
-            for wanted in ("build-ubuntu2604", "ci-offline"):
+            for wanted in ("build-ubuntu2204", "ci-offline"):
                 candidates = [
                     run
                     for run in runs_payload.get("workflow_runs", [])
@@ -431,8 +431,8 @@ class DashboardState:
 
             rootfs_paths = []
             for pattern in (
-                "actions-artifacts-*/*/*/rootfs-ubuntu2604-desktop-*.tar.gz",
-                "actions-artifacts-*/*/*/*/rootfs-ubuntu2604-desktop-*.tar.gz",
+                "actions-artifacts-*/*/*/rootfs-ubuntu2204-desktop-*.tar.gz",
+                "actions-artifacts-*/*/*/*/rootfs-ubuntu2204-desktop-*.tar.gz",
             ):
                 rootfs_paths.extend(self.work_root.glob(pattern))
             for path in sorted(set(rootfs_paths)):
@@ -476,8 +476,8 @@ class DashboardState:
             rom = self.delivery_root / "rom-analysis"
             work = self.work_root
             rootfs_patterns = [
-                "actions-artifacts-*/*/*/rootfs-ubuntu2604-desktop-*.tar.gz",
-                "actions-artifacts-*/*/*/*/rootfs-ubuntu2604-desktop-*.tar.gz",
+                "actions-artifacts-*/*/*/rootfs-ubuntu2204-desktop-*.tar.gz",
+                "actions-artifacts-*/*/*/*/rootfs-ubuntu2204-desktop-*.tar.gz",
             ]
             rootfs = []
             for pattern in rootfs_patterns:
@@ -505,17 +505,18 @@ class DashboardState:
                 "rootfs_tianma": any("tianma" in name for name in names),
                 "rootfs_csot": any("csot" in name for name in names),
                 "boot_packer": (self.git_root / "scripts" / "mkbootimg_v2.py").exists(),
-                "ext4_builder": (self.git_root / "scripts" / "build-ubuntu2604.sh").exists(),
+                "ext4_builder": (self.git_root / "scripts" / "build-ubuntu2204.sh").exists(),
                 "initramfs_builder": (self.git_root / "scripts" / "build-initramfs.sh").exists(),
+                "hybrid_ramdisk_builder": (self.git_root / "scripts" / "build-hybrid-ramdisk.py").exists(),
                 "release_boot": has_glob(
-                    "boot-ubuntu2604-*-unsigned.img",
-                    "actions-artifacts-*/*/*/boot-ubuntu2604-*-unsigned.img",
-                    "actions-artifacts-*/*/*/*/boot-ubuntu2604-*-unsigned.img",
+                    "boot-ubuntu2204-*-unsigned.img",
+                    "actions-artifacts-*/*/*/boot-ubuntu2204-*-unsigned.img",
+                    "actions-artifacts-*/*/*/*/boot-ubuntu2204-*-unsigned.img",
                 ),
                 "release_userdata": has_glob(
-                    "userdata-ubuntu2604-*.simg",
-                    "actions-artifacts-*/*/*/userdata-ubuntu2604-*.simg",
-                    "actions-artifacts-*/*/*/*/userdata-ubuntu2604-*.simg",
+                    "userdata-ubuntu2204-*.simg",
+                    "actions-artifacts-*/*/*/userdata-ubuntu2204-*.simg",
+                    "actions-artifacts-*/*/*/*/userdata-ubuntu2204-*.simg",
                 ),
                 "recovery_verified": False,
                 "avb_verified": False,
@@ -545,7 +546,7 @@ class DashboardState:
                 ],
             },
             {
-                "name": "Ubuntu 26.04 桌面 rootfs",
+                "name": "Ubuntu 22.04 桌面 rootfs",
                 "units": [
                     ("Tianma rootfs", files.get("rootfs_tianma")),
                     ("CSOT rootfs", files.get("rootfs_csot")),
@@ -556,7 +557,7 @@ class DashboardState:
                 "units": [
                     ("boot v2 打包器与官方逐字节回归", files.get("boot_packer") and files.get("implementation_report")),
                     ("保守 ext4 userdata 生成代码", files.get("ext4_builder") and files.get("implementation_report")),
-                    ("静态 busybox initramfs", files.get("initramfs_builder") and files.get("implementation_report")),
+                    ("完整 OEM ramdisk 混合注入器", files.get("hybrid_ramdisk_builder")),
                     ("离线 CI 全部通过", offline_ok),
                     ("ARM64 真实 userdata / initramfs 产物", real_build),
                 ],

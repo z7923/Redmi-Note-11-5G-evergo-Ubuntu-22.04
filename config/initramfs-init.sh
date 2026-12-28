@@ -148,8 +148,10 @@ if [ -x /system/bin/init ]; then
     cleanup_usb_gadget
     if [ -e /dev/watchdog ]; then
         echo V >&3 2>/dev/null
-        [ -n "$WDT_PID" ] && kill "$WDT_PID" 2>/dev/null
-        [ -n "$WDT_PID" ] && wait "$WDT_PID" 2>/dev/null
+        if [ -n "$WDT_PID" ]; then
+            kill "$WDT_PID" 2>/dev/null
+            wait "$WDT_PID" 2>/dev/null
+        fi
         exec 3>&- 2>/dev/null
     fi
     exec /system/bin/init

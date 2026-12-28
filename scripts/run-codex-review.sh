@@ -17,6 +17,7 @@ check("no-resolute-active", all("legacy" in l.lower() or "error" in l.lower()
 check("official-sources", "cdimage.ubuntu.com" in build and "ports.ubuntu.com" in build)
 check("panel-explicit", 'PANEL="${PANEL:-}"' in build)
 for cmd, name in [([sys.executable,"scripts/test-2204.py"],"test-2204"),
+                  ([sys.executable,"scripts/test-hybrid-tools.py"],"test-hybrid-tools"),
                   ([sys.executable,"scripts/test-device.py"],"test-device"),
                   ([sys.executable,"scripts/test-progress.py"],"test-progress"),
                   ([sys.executable,"scripts/test-presence.py"],"test-presence"),
@@ -24,8 +25,10 @@ for cmd, name in [([sys.executable,"scripts/test-2204.py"],"test-2204"),
                   ([sys.executable,"scripts/test-report-progress.py"],"test-report-progress"),
                   (["bash","scripts/run-selftests.sh"],"run-selftests"),
                   (["bash","-n","scripts/build-ubuntu2204.sh"],"bash-syntax-build"),
+                  (["bash","-n","scripts/build-hybrid-boot.sh"],"bash-syntax-hybrid-boot"),
                   (["bash","-n","scripts/build-initramfs.sh"],"bash-syntax-initramfs"),
                   (["bash","-n","config/initramfs-init.sh"],"bash-syntax-init"),
+                  (["bash","-n","config/hybrid-init.sh"],"bash-syntax-hybrid-init"),
                   (["bash","-n","config/gadget-setup.sh"],"bash-syntax-gadget")]:
     r = subprocess.run(cmd, capture_output=True, text=True)
     check(name, r.returncode == 0, (r.stdout + r.stderr).strip().splitlines()[-1] if (r.stdout+r.stderr).strip() else r.returncode)

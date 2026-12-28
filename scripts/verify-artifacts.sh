@@ -6,8 +6,8 @@ dir="${1:?usage: verify-artifacts.sh <dir>}"
 cd "$dir"
 fail=0
 shopt -s nullglob
-for f in rootfs-*.tar.gz userdata-*.simg initramfs-*.cpio.gz boot-*.img evergo-*.img; do
-  if [[ ! "$f" =~ ^(rootfs-ubuntu2204-desktop-8gib-(tianma|csot)\.tar\.gz|userdata-ubuntu2204-desktop-8gib-(tianma|csot)\.simg|initramfs-ubuntu2204-desktop-(tianma|csot)\.cpio\.gz|boot-ubuntu2204-desktop-8gib-(tianma|csot)-unsigned\.img)$ ]]; then
+for f in rootfs-*.tar.gz userdata-*.simg initramfs-*.cpio.gz ramdisk-*.cpio.gz boot-*.img evergo-*.img; do
+  if [[ ! "$f" =~ ^(rootfs-ubuntu2204-desktop-8gib-(tianma|csot)\.tar\.gz|userdata-ubuntu2204-desktop-8gib-(tianma|csot)\.simg|initramfs-ubuntu2204-desktop-(tianma|csot)\.cpio\.gz|ramdisk-ubuntu2204-hybrid-(tianma|csot)\.cpio\.gz|boot-ubuntu2204-desktop-8gib-(tianma|csot)-unsigned(-nofooter)?\.img)$ ]]; then
     echo "BAD NAME: $f (must carry version/edition/RAM/panel)"; fail=1
   fi
   [ -s "$f" ] || { echo "EMPTY: $f"; fail=1; }

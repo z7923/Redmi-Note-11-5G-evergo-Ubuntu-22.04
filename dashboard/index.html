@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>evergo Ubuntu 26.04 实时进度</title>
+  <title>evergo Ubuntu 22.04 实时进度</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -129,8 +129,8 @@
   <div class="shell">
     <header>
       <div class="brand">
-        <div class="brand-mark">26</div>
-        <div><h1>evergo Ubuntu 26.04 实时进度</h1><div class="subtitle">Redmi Note 11 5G · MT6833P · GNOME 50 · 本地只读面板</div></div>
+        <div class="brand-mark">22</div>
+        <div><h1>evergo Ubuntu 22.04 实时进度</h1><div class="subtitle">Redmi Note 11 5G · MT6833P · GNOME 42 · 本地只读面板</div></div>
       </div>
       <div id="connection" class="connection"><span class="dot"></span><span id="connectionText">正在连接…</span></div>
     </header>
@@ -213,7 +213,7 @@
       }).join("");
     }
     function renderMetrics(state) {
-      var build = (state.ci.workflows || []).find(function (w) { return w.name === "build-ubuntu2604"; }) || {};
+      var build = (state.ci.workflows || []).find(function (w) { return w.name === "build-ubuntu2204"; }) || {};
       var d = state.device;
       var metrics = [
         ["工程执行单元", pct(state.progress.execution_percent), state.progress.executed_units + '/' + state.progress.total_units + ' 个明确工作单元'],

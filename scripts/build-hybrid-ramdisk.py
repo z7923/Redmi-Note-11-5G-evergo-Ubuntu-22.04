@@ -305,7 +305,7 @@ def main() -> None:
     add_dir("evergo-tools")
     add_dir("evergo-tools/bin")
     add_file("evergo-tools/bin/busybox", busybox)
-    applets = "blkid cat chmod cp dd df echo find grep head ifconfig kill ln ls mkdir mount mountpoint od printf ps pwd rm rmdir sed sh sleep stat sync tail touch tr umount usleep".split()
+    applets = "blkid cat chmod cp dd df echo find grep head ifconfig kill ln ls mkdir mount mountpoint od printf ps pwd rm rmdir sed sh sleep stat switch_root sync tail touch tr umount usleep".split()
     for applet in applets:
         name = f"evergo-tools/bin/{applet}"
         if name not in present:

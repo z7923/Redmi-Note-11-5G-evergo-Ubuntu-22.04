@@ -32,8 +32,10 @@ has_ubuntu_label() {
 disarm_watchdog() {
     [ -e /dev/watchdog ] || return 0
     echo V >&3 2>/dev/null || true
-    [ -n "$WDT_PID" ] && kill "$WDT_PID" 2>/dev/null || true
-    [ -n "$WDT_PID" ] && wait "$WDT_PID" 2>/dev/null || true
+    if [ -n "$WDT_PID" ]; then
+        kill "$WDT_PID" 2>/dev/null || true
+        wait "$WDT_PID" 2>/dev/null || true
+    fi
     WDT_PID=
     exec 3>&- 2>/dev/null || true
 }
@@ -41,7 +43,9 @@ disarm_watchdog() {
 fallback_android() {
     log "$1; returning to Android"
     cleanup_usb_gadget
-    [ "$MOUNTED" = 1 ] && "$TOOLS/umount" /newroot 2>/dev/null || true
+    if [ "$MOUNTED" = 1 ]; then
+        "$TOOLS/umount" /newroot 2>/dev/null || true
+    fi
     disarm_watchdog
     export PATH=/system/bin:/vendor/bin:/sbin:/bin
     exec /system/bin/init
@@ -120,7 +124,9 @@ if [ ! -e /newroot/.evergo-grown ]; then
         fallback_android "failed to remount Ubuntu userdata"
     fi
     MOUNTED=1
-    [ "$FSCK_OK" = 1 ] && "$TOOLS/touch" /newroot/.evergo-grown 2>/dev/null || true
+    if [ "$FSCK_OK" = 1 ]; then
+        "$TOOLS/touch" /newroot/.evergo-grown 2>/dev/null || true
+    fi
 fi
 
 SYSTEMD=/newroot/usr/lib/systemd/systemd

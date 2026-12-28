@@ -1,0 +1,37 @@
+import hashlib,pathlib,subprocess,sys,tempfile,json,gzip
+passed=failed=0
+def check(name,cond):
+    global passed,failed
+    print(("PASS " if cond else "FAIL ")+name); passed+=bool(cond); failed+=not cond
+with tempfile.TemporaryDirectory() as d:
+    d=pathlib.Path(d)/"dir with space"; d.mkdir()
+    art=d/"rootfs.tar"; art.write_bytes(b"hello")
+    sha=hashlib.sha256(b"hello").hexdigest()
+    good=f"os_version=22.04\ncodename=jammy\nsystemd_version=249.11\ngnome_shell_version=42.9\nubuntu_base_sha256={'a'*64}\nboot_avb_signed=false\nboot_requires_unlocked_device=true\nartifact=rootfs.tar sha256={sha} size=5\n"
+    (d/"manifest.txt").write_text(good)
+    r=subprocess.run([sys.executable,"scripts/verify-ubuntu2204-manifest-muse.py",str(d)],capture_output=True,text=True)
+    check("manifest-ok",r.returncode==0)
+    (d/"manifest.txt").write_text(good.replace("22.04","26.04"))
+    check("manifest-old-reject",subprocess.run([sys.executable,"scripts/verify-ubuntu2204-manifest-muse.py",str(d)]).returncode!=0)
+    (d/"manifest.txt").write_text(good.replace(sha,"b"*64))
+    check("manifest-hash-reject",subprocess.run([sys.executable,"scripts/verify-ubuntu2204-manifest-muse.py",str(d)]).returncode!=0)
+def cpio(entries):
+    out=b""
+    for name,data in entries+[("TRAILER!!!",b"")]:
+        nb=name.encode()+b"\0"; hdr=b"070701"+b"".join(f"{v:08x}".encode() for v in [1,0o100755,0,0,1,0,len(data),0,0,0,0,len(nb),0])
+        out+=hdr+nb; out+=b"\0"*((4-len(out)%4)%4); out+=data; out+=b"\0"*((4-len(out)%4)%4)
+    return gzip.compress(out)
+with tempfile.TemporaryDirectory() as d:
+    d=pathlib.Path(d); initsh=d/"hybrid-init.sh"; initsh.write_bytes(b"#!/bin/sh\n")
+    stock=cpio([("init",b"OEMINIT"),("system/bin/init",b"INIT"),("system/bin/sh",b"SH")])
+    hybrid=cpio([("init",b"#!/bin/sh\n"),("init.android",b"OEMINIT"),("system/bin/init",b"INIT"),("system/bin/sh",b"SH"),
+      ("evergo-tools/bin/busybox",b"B"),("evergo-tools/bin/mount",b"M"),("evergo-tools/bin/switch_root",b"S"),("evergo-tools/bin/blkid",b"K"),
+      ("usr/sbin/e2fsck",b"E"),("usr/sbin/resize2fs",b"R")])
+    (d/"stock.gz").write_bytes(stock); (d/"hybrid.gz").write_bytes(hybrid)
+    (d/"m.json").write_text(json.dumps({"size":len(hybrid),"sha256":hashlib.sha256(hybrid).hexdigest()}))
+    r=subprocess.run([sys.executable,"scripts/verify-hybrid-ramdisk-muse.py",str(d/"stock.gz"),str(d/"hybrid.gz"),str(d/"m.json"),str(initsh)],capture_output=True,text=True)
+    check("hybrid-ok",r.returncode==0)
+    (d/"m.json").write_text(json.dumps({"size":1,"sha256":"b"*64}))
+    check("hybrid-hash-reject",subprocess.run([sys.executable,"scripts/verify-hybrid-ramdisk-muse.py",str(d/"stock.gz"),str(d/"hybrid.gz"),str(d/"m.json"),str(initsh)]).returncode!=0)
+print(f"TOTAL {passed+failed} PASS {passed} FAIL {failed}")
+sys.exit(1 if failed else 0)

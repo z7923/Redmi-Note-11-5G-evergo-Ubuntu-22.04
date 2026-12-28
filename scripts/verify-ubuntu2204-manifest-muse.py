@@ -12,7 +12,7 @@ def main():
     if not all(checks): print("FAIL fields",kv); return 1
     arts=re.findall(r'artifact=(\S+) sha256=([0-9a-f]{64}) size=(\d+)',text)
     if not arts: print("FAIL no artifacts"); return 1
-    if text.count("artifact=")!=len(arts): print("FAIL malformed artifact"); return 1
+    if any("artifact=" in l and not l.startswith("artifact=") for l in text.splitlines()) or text.count("artifact=")!=len(arts): print("FAIL malformed artifact"); return 1
     keys=[k for k in re.findall(r'^(\w+)=',text,re.M) if k!="artifact"]
     _x=[k for k in re.findall(r'^(\w+)=',text,re.M)]
     if len(keys)!=len(set(keys)): print("FAIL duplicate keys"); return 1

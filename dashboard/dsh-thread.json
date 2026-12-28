@@ -4,7 +4,7 @@
   "label": "已连接·等待输入",
   "task": "session-4c67f934-5d61-4c74-8f1b-b50d0b3c40b3 · ✨ 功能｜数值输入为 1 的处理",
   "current": "DSH：明白。等 Codex 把设备 root 好，你回一句「root 好了」，我就执行第 2 步：运行截图里那段只采集哈希/大小/元数据的脚本，取回 `report.txt` 和 `md1img_a/b`、`boot_a/b` 的 SHA256，不导出敏感分区原文。",
-  "updated_at": "2026-12-28T17:32:54+00:00",
+  "updated_at": "2026-12-28T17:33:32+00:00",
   "items": [
     "工具：pwsh：只读探测 evergo 手机 adb 状态",
     "工具：pwsh：查找本机 adb 可执行文件",

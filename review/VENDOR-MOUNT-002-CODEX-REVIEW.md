@@ -401,3 +401,68 @@ mount-fail-* 同样只断言退出码非零，没有断言：
 **仍不通过，真机验收 0%。**
 
 必须把上述缺失改为独立测试，并逐项断言实际 fakebin argv，不能只检查退出码。
+
+---
+
+## 第六轮复审 — 远端 32c75d6c，仍不通过
+
+复审时间：2026-12-28
+
+已从 GitHub 分支 muse/VENDOR-MOUNT-002-final 拉取：
+
+- commit：32c75d6c374d41c06421b11fd4e128bef9b70329
+- 32 PASS / 0 FAIL
+
+### 已改进
+
+- create-fail-* 现在检查失败设备本身未被 remove。
+- mount-fail-* 覆盖五个挂载点。
+- 增加 cleanup-idempotent 与 preexisting-not-removed 名称。
+
+### 仍未通过
+
+#### 1. create-fail 仍不验证此前设备反序清理
+
+当前只断言失败设备不在 remove 中。
+没有断言此前成功设备全部反序 remove、后续设备未创建。
+
+#### 2. mount-fail 只检查 mi_ext remove
+
+当前每个 mount-fail-* 只检查日志中存在：
+
+`dmsetup remove evergo-mi_ext_a`
+
+没有断言：
+
+- 只 umount 已成功挂载路径
+- umount 严格反序
+- 失败 mountpoint 不进入 MOUNTED_PATHS
+- 五台已创建设备按照反序 remove
+
+#### 3. cleanup-idempotent 是空状态测试
+
+当前直接连续执行两次空 cleanup，日志自然为空。
+没有测试“非空 cleanup 第一次清理成功、第二次零调用且幂等”。
+
+#### 4. preexisting-not-removed 是无效测试
+
+当前在空 cleanup 日志中搜索字符串 preexisting。
+该字符串本来就不可能出现，测试没有注入预存设备，也没有验证 cleanup
+不会 remove 未进入 CREATED_DEVICES 的设备。
+
+#### 5. 仍缺少关键行为测试
+
+- dmsetup 缺失
+- blockdev 缺失
+- mount 缺失
+- mkdir 缺失
+- blockdev 返回非零
+- full-flow 的逐条 --readonly / table / blockdev 顺序
+- 五组 device/mountpoint 精确配对
+- 仓库根与 /tmp 两目录各自完整输出
+
+### 第六轮结论
+
+**仍不通过，真机验收 0%。**
+
+禁止把空状态断言或容易自动成立的字符串检查计为行为测试。

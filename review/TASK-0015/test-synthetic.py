@@ -66,5 +66,15 @@ for label,entries in [("no-trailer",None),("missing-busybox","evergo-tools/bin/b
         (dd/"stock.gz").write_bytes(stock); (dd/"hybrid.gz").write_bytes(hybrid)
         (dd/"m.json").write_text(json.dumps({"output_size":len(hybrid),"output_sha256":hashlib.sha256(hybrid).hexdigest()}))
         check(label+"-reject EXPECTED_REJECT",subprocess.run([sys.executable,"scripts/verify-hybrid-ramdisk-muse.py",str(dd/"stock.gz"),str(dd/"hybrid.gz"),str(dd/"m.json"),str(initsh)],capture_output=True).returncode!=0)
+
+for label,drop in [("missing-mount","evergo-tools/bin/mount"),("missing-switch_root","evergo-tools/bin/switch_root"),("missing-blkid","evergo-tools/bin/blkid"),("missing-resize2fs","usr/sbin/resize2fs")]:
+    with _tf.TemporaryDirectory() as dd:
+        dd=pathlib.Path(dd); initsh=dd/"hybrid-init.sh"; initsh.write_bytes(b"#!/bin/sh\n")
+        stock=cpio([("init",b"OEMINIT"),("system/bin/init",b"INIT"),("system/bin/sh",b"SH")])
+        ents=[e for e in [("init",b"#!/bin/sh\n"),("init.android",b"OEMINIT"),("system/bin/init",b"INIT"),("system/bin/sh",b"SH"),("evergo-tools/bin/busybox",b"B"),("evergo-tools/bin/mount",b"M"),("evergo-tools/bin/switch_root",b"S"),("evergo-tools/bin/blkid",b"K"),("usr/sbin/e2fsck",b"E"),("usr/sbin/resize2fs",b"R")] if e[0]!=drop]
+        hybrid=cpio(ents)
+        (dd/"stock.gz").write_bytes(stock); (dd/"hybrid.gz").write_bytes(hybrid)
+        (dd/"m.json").write_text(json.dumps({"output_size":len(hybrid),"output_sha256":hashlib.sha256(hybrid).hexdigest()}))
+        check(label+"-reject EXPECTED_REJECT",subprocess.run([sys.executable,"scripts/verify-hybrid-ramdisk-muse.py",str(dd/"stock.gz"),str(dd/"hybrid.gz"),str(dd/"m.json"),str(initsh)],capture_output=True).returncode!=0)
 print(f"TOTAL {passed+failed} PASS {passed} FAIL {failed}")
 sys.exit(1 if failed else 0)

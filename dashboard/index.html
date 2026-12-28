@@ -46,6 +46,15 @@
     .connection.live .dot { background: var(--green); box-shadow: 0 0 0 5px color-mix(in srgb, var(--green) 16%, transparent); }
     .connection.down .dot { background: var(--red); }
     .metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-bottom: 14px; }
+    .thread-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin-bottom: 14px; }
+    .thread-card { border: 1px solid var(--line); background: var(--panel); border-radius: 18px; box-shadow: var(--shadow); padding: 17px 18px; min-width: 0; }
+    .thread-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .thread-name { font-size: 15px; font-weight: 760; }
+    .thread-task { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .thread-current { margin-top: 12px; padding: 10px 11px; border-radius: 11px; background: var(--panel-strong); border: 1px solid var(--line); font-weight: 650; }
+    .thread-list { margin: 10px 0 0 18px; padding: 0; color: var(--muted); font-size: 12px; }
+    .thread-list li { margin: 4px 0; }
+    .thread-next { margin-top: 10px; color: var(--blue); font-size: 12px; }
     .metric, .card { border: 1px solid var(--line); background: var(--panel); border-radius: 18px; box-shadow: var(--shadow); }
     .metric { padding: 18px 19px; min-height: 126px; position: relative; overflow: hidden; }
     .metric::after { content: ""; position: absolute; right: -34px; bottom: -46px; width: 120px; height: 120px; border-radius: 50%; background: color-mix(in srgb, var(--blue) 8%, transparent); }
@@ -107,6 +116,7 @@
     .footer-note { color: var(--muted); font-size: 12px; margin-top: 14px; text-align: center; }
     .empty { color: var(--muted); padding: 16px; text-align: center; }
     @media (max-width: 1080px) { .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1080px) { .thread-grid { grid-template-columns: 1fr; } }
     @media (max-width: 680px) {
       .shell { width: min(100% - 18px, 1540px); padding-top: 14px; }
       header { align-items: flex-start; flex-direction: column; }
@@ -125,6 +135,7 @@
       <div id="connection" class="connection"><span class="dot"></span><span id="connectionText">正在连接…</span></div>
     </header>
     <section id="metrics" class="metrics"></section>
+    <section id="threadGrid" class="thread-grid"></section>
     <main class="grid">
       <div class="stack">
         <section class="card">
@@ -214,6 +225,23 @@
         return '<div class="metric"><div class="metric-label">' + esc(item[0]) + '</div><div class="metric-value">' + esc(item[1]) + '</div><div class="metric-note">' + esc(item[2]) + '</div></div>';
       }).join("");
     }
+    function threadTone(status) {
+      if (status === "android_online" || status === "success") return "success";
+      if (status === "review_pending" || status === "testing" || status === "ubuntu_testing") return "running";
+      if (status === "blocked" || status === "failed") return "failure";
+      return "warning";
+    }
+    function renderThreads(threads) {
+      var list = [threads && threads.android, threads && threads.muse].filter(Boolean);
+      byId("threadGrid").innerHTML = list.map(function (thread) {
+        var items = (thread.items || []).slice(0, 8).map(function (item) {
+          return '<li>' + esc(item) + '</li>';
+        }).join("");
+        var next = (thread.next || []).slice(0, 3).join("；");
+        var blockers = (thread.blockers || []).slice(0, 3).join("；");
+        return '<article class="thread-card"><div class="thread-head"><div><div class="thread-name">' + esc(thread.name || "并行线程") + '</div><div class="thread-task">' + esc(thread.task || "-") + '</div></div><span class="pill ' + threadTone(thread.status) + '">' + esc(thread.label || thread.status || "未知") + '</span></div><div class="thread-current">' + esc(thread.current || "-") + '</div>' + (items ? '<ul class="thread-list">' + items + '</ul>' : '') + (next ? '<div class="thread-next">下一步：' + esc(next) + '</div>' : '') + (blockers ? '<div class="thread-next">阻塞：' + esc(blockers) + '</div>' : '') + '</article>';
+      }).join("");
+    }
     function renderFacts(state) {
       var d = state.device, g = state.git;
       var facts = [
@@ -242,6 +270,7 @@
     }
     function render(state) {
       renderMetrics(state); renderWorkflows(state.ci); renderPhases(state.progress);
+      renderThreads(state.threads || {});
       renderFacts(state); renderBlockers(state); renderArtifacts(state);
       byId("footer").textContent = "最后更新：" + new Date(state.generated_at).toLocaleString() + " · " + state.repo + " · " + state.computer_status;
     }

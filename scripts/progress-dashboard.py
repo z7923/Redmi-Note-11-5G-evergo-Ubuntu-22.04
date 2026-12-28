@@ -635,6 +635,29 @@ class DashboardState:
             "formula": "每个阶段按明确列出的工作单元计数；没有按时间猜测百分比",
         }
 
+    def thread_state(self, name: str) -> dict:
+        path = self.delivery_root / "dashboard" / f"{name}-thread.json"
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                data["available"] = True
+                data["source"] = str(path)
+                return data
+        except (OSError, json.JSONDecodeError):
+            pass
+        return {
+            "available": False,
+            "name": "安卓真机线程" if name == "android" else "Muse 云端线程",
+            "status": "unknown",
+            "label": "状态文件不可用",
+            "task": "-",
+            "current": "-",
+            "items": [],
+            "next": [],
+            "blockers": ["未找到状态文件"],
+            "updated_at": None,
+        }
+
     def blockers(self, files: dict, device: dict) -> list[dict]:
         blockers = []
         if not files.get("release_boot") or not files.get("release_userdata"):
@@ -709,6 +732,10 @@ class DashboardState:
             "device": device,
             "ci": ci,
             "progress": progress,
+            "threads": {
+                "android": self.thread_state("android"),
+                "muse": self.thread_state("muse"),
+            },
             "artifacts": artifacts,
             "blockers": self.blockers(files, device),
             "sources": {

@@ -9,6 +9,8 @@ def parse(data):
         namesize=int(h[94:102],16); filesize=int(h[54:62],16)
         name=data[i+110:i+110+namesize-1].decode()
         start=i+110+namesize; start=(start+3)&~3
+        
+        if ".." in name.split("/"): raise ValueError("dotdot")
         name="/".join(x for x in name.split("/") if x not in ("","."));
         if name in out: raise ValueError("duplicate "+name)
         out[name]=data[start:start+filesize]

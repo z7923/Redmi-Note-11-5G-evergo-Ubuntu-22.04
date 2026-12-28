@@ -1,17 +1,17 @@
 {
   "name": "DSH 当前会话",
-  "status": "idle",
-  "label": "已连接·等待输入",
+  "status": "running",
+  "label": "实时监控中",
   "task": "session-4c67f934-5d61-4c74-8f1b-b50d0b3c40b3 · ✨ 功能｜数值输入为 1 的处理",
-  "current": "DSH：明白。等 Codex 把设备 root 好，你回一句「root 好了」，我就执行第 2 步：运行截图里那段只采集哈希/大小/元数据的脚本，取回 `report.txt` 和 `md1img_a/b`、`boot_a/b` 的 SHA256，不导出敏感分区原文。",
-  "updated_at": "2026-12-28T17:43:40+00:00",
+  "current": "工具：pwsh：查找本地官方 boot.img/md1img.img 并核对哈希",
+  "updated_at": "2026-12-28T17:44:19+00:00",
   "items": [
-    "工具：pwsh：只读探测 evergo 手机 adb 状态",
-    "工具：pwsh：查找本机 adb 可执行文件",
-    "工具：pwsh：用 C:\\platform-tools\\adb 探测设备状态",
-    "DSH：第 1 步只读探测完成，结论： | 项 | 值 | |---|---| | 设备 | SERIAL_REDACTED，21091116AC（evergo，Redmi Note 11 5G） | | Android | 13，当前槽位 `_a` | | BL 锁 | `ro.boot.flash.locked=0` → **已解锁** | | 当前 shell | `uid=2000(shell)`，**无 su** | | debuggable / secure | 0 /…",
-    "用户：等codex把设备root",
-    "DSH：明白。等 Codex 把设备 root 好，你回一句「root 好了」，我就执行第 2 步：运行截图里那段只采集哈希/大小/元数据的脚本，取回 `report.txt` 和 `md1img_a/b`、`boot_a/b` 的 SHA256，不导出敏感分区原文。"
+    "用户：已经root了",
+    "工具：pwsh：确认设备 root 权限与 su 可用性",
+    "工具：write",
+    "工具：pwsh：推送并执行只读采集脚本，拉回报告",
+    "工具：read",
+    "工具：pwsh：查找本地官方 boot.img/md1img.img 并核对哈希"
   ],
   "next": "只读监控中；等待 DSH 下一条可见输出",
   "blockers": [],

@@ -1,24 +1,19 @@
 {
   "name": "Muse 云端线程",
-  "status": "failed",
-  "label": "辅助任务·代码通过证据待补",
-  "task": "TASK-0015 · b9e33988 Ubuntu 22.04 独立验证工具",
-  "current": "19/19 自测与真实 fixture 通过；仅差完整 CPIO 矩阵、双目录与逐用例完整证据；不阻塞 22.04 主线",
-  "updated_at": "2026-12-28T18:30:00Z",
+  "status": "idle",
+  "label": "已要求同步，待命",
+  "task": "等待 Codex 新指令",
+  "current": "Muse 已暂停 26.04 旧任务和 TASK-0015，等待拉取最新 main 后同步实时状态；主线内核编译由 Codex/GitHub Actions 执行。",
+  "updated_at": "2026-12-29T05:57:36Z",
   "items": [
-    "真实修改门禁通过：相对 78e850ad 修改 3 个文件",
-    "manifest 行为逻辑与 CPIO 已有行为通过；无需继续改解析代码",
-    "真实 run 52339966993 fixture 返回 OK",
-    "自测 19 PASS / 0 FAIL，真实 fixture OK",
-    "新增 3 个 CPIO 用例，但 REPORT 未更新，仍无双目录和逐用例完整输出"
+    "同步 GitHub main 最新 CURRENT_STATUS_FOR_MUSE.md",
+    "不参与当前 4.14 Clang 内核编译与真机刷写"
   ],
   "next": [
-    "只补 CPIO 失败矩阵、双目录运行与逐用例完整证据，不再改解析逻辑",
-    "保存每例命令、退出码、stdout、stderr 和 SHA256",
-    "更新 REPORT 后推原 muse/TASK-0015-ubuntu2204 分支"
+    "先 fetch main 并回报 HEAD",
+    "等待 Codex 给新的辅助任务"
   ],
   "blockers": [
-    "TASK-0015 完成标准仍未满足",
-    "真机验收 0%"
+    "GitHub Actions Clang 编译 run 52460095280 仍在排队或执行，真机验收 0%"
   ]
 }

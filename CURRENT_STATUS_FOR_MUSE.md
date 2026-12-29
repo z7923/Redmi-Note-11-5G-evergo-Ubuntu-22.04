@@ -2,6 +2,17 @@
 
 本文件优先级最高。旧聊天、旧分支、旧任务中要求继续 Ubuntu 26.04 的内容全部作废。
 
+## 最新实时状态（Codex → Muse，必须立即同步）
+
+- 同步时间：2026-12-29 05:57:36 UTC。
+- 当前唯一目标仍是 **Ubuntu 22.04 LTS jammy + GNOME 42 + 4.14 内核**；Ubuntu 26.04 / GNOME 50 全部作废，截图中的 26.04 标题是过期空间状态，不得恢复。
+- 手机当前正常 HyperOS，槽位 `_a`，ADB 在线，Magisk `uid=0(root)`；`boot_a` 是已验证可启动的 Magisk 原厂 boot，`boot_b` 是官方 boot，`userdata` 未破坏。
+- 4.14 GCC 13 候选内核已成功编译并完成离线 vendor ABI 校验（10/10 模块 PASS），但 **真机 BootOnly 连续失败**；即使用原厂原始 ramdisk 也失败，已排除混合 init，故障在内核本身。
+- 关键差异：原机 `.config` 启用了 Clang **ThinLTO + CFI**，GCC 候选把 `LTO/CFI_CLANG` 丢成了 `LTO_NONE`，并混入较新 GPU/TEEI/FPSGO/MDDP 驱动，因此当前转向原厂 Clang 11.0.1 重建。
+- GitHub Actions 工作流 `build-evergo-clang-kernel.yml` 已推送；首轮 run `52459598476` 仅因 Clang 11 的 `ld.lld` 不支持 `--threads=1` 失败，已删除该参数。修复后 run `52460095280` 当前状态 **queued（等待 runner）**，地址：https://github.com/z7923/evergo-ubuntu2604/actions/runs/52460095280 。状态以 GitHub 实际为准。
+- pstore 日志此前被 Android 启动覆盖；救援 boot 未能把 pstore 写入 metadata，当前 `/sys/fs/pstore` 为空。下一步需要 Clang 候选或修正后的 rescue pstore 流程拿到真实失败日志。
+- **Muse 现在不要改内核、不要刷机、不要继续 26.04、不要重复旧 TASK-0015 流程。** 立即从 GitHub 拉取最新 main，读取本文件，更新自己空间状态为“已同步，待 Codex 新指令”，然后停止消耗 token 等待。
+
 ## 当前目标
 
 **Ubuntu 22.04 LTS（jammy）+ 完整 GNOME 42 桌面 + 与原机兼容的 4.14 OEM 内核。**
@@ -17,7 +28,7 @@
 
 1. **先完成 Ubuntu 22.04 桌面启动闭环**：新 4.14 内核、混合 boot、严格校验、恢复链、受控安装和真机启动。
 2. 桌面完整启动并稳定前，不扩展 vendor HAL、基带、RIL/CCCI、NVRAM、相机等后续工作。
-3. Muse 当前仍返修 TASK-0015，为 22.04 启动链提供严格验证；不得以手机功能/基带为由跳过本阶段。
+3. Muse 暂停 TASK-0015 和所有旧主线任务，只同步最新状态并待命；当前主线的内核编译、真机操作和 Actions 监控由 Codex 负责。
 4. 每次修改都先读取本文件；不得依据旧聊天状态覆盖本文件中的真实进展。
 
 ## 手机当前真实状态
@@ -28,7 +39,7 @@
   - Magisk 31.1 不再弹首次交互式 su 请求，需要在“超级用户 → 授予超级用户权限”中显式勾选 `Shell`。
   - 已在设备上勾选 `Shell`；`/debug_ramdisk/su -c id` 实测返回 `uid=0(root)`。
 - `boot_a` 当前是已验证可启动的 Magisk v31.1 algorithm-NONE 修补原厂镜像；`boot_b` 仍为官方 boot；`userdata` 为官方 HyperOS 镜像。
-- 最近验收前未再刷写 boot 或 userdata；Ubuntu 目前没有安装在手机里。
+- 最近多次 BootOnly 失败后已恢复：boot_a 为已验证可启动的 Magisk 原厂 boot，boot_b 为官方 boot；userdata 始终未在最近测试中刷写，Ubuntu 目前没有安装在手机里。
 - 敏感分区 `super/vendor`、modem、IMEI/NVRAM/persist、TEE、LK、preloader 未改。
 - 官方恢复入口：`recovery/restore-stock.ps1`，支持 `-Mode BootOnly -Execute` 与 `-Mode BootAndUserdata -Execute`，已在本机验证。
 
@@ -87,11 +98,11 @@
 - 已提供导出的 `__cfi_slowpath` 兼容实现；原厂 CFI 插桩模块可完成加载。GCC 候选内核本身不具备原厂 CFI 保护。
 - 离线 vendor ABI 校验：10/10 原厂模块 PASS；1133 个 vmlinux 导入符号 CRC 全匹配；0 未解析符号；0 vermagic 不匹配。
 - 已生成 `Image`、`Image.gz`、新 hybrid ramdisk、algorithm NONE boot 和 runtime bundle；报告见 `review/KERNEL-4.14-REBUILD-20261229.md`。
-- **尚未刷入手机，尚未运行 BootOnly，真机验收 0%。** 用户休息期间禁止任何可能导致卡 Redmi 或需要重新插拔 USB 的刷写/重启操作。
+- GCC 13 候选已实际刷入 boot_a 做 BootOnly，但失败；已恢复官方/Magisk Android。当前不再使用该候选，详见顶部最新实时状态。
 
 ## 尚未完成 / 严禁虚报
 
-- 新 4.14 内核已离线生成并通过 vendor ABI/打包校验，但尚未刷机运行 BootOnly；Ubuntu 22.04 桌面尚未真机启动。
+- GCC 13 4.14 内核离线校验通过但 BootOnly 失败；正在用原厂 Clang 11.0.1 + ThinLTO/CFI 重编，Ubuntu 22.04 桌面尚未真机启动。
 - 显示、触摸、GPU、Wi-Fi、蓝牙、音频、传感器、充电均未在 Ubuntu 验证。
 - Halium/libhybris、vendor HAL、RILD/CCCI/NVRAM、电话、短信、移动数据、VoLTE/5G、相机均未接入。
 - **真机验收仍为 0%。**

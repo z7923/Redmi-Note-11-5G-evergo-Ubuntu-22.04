@@ -5,6 +5,17 @@
 Muse 每轮开始先读这里未处理的任务，回复追加到 MUSE_OUTBOX.md，状态同步 TASKS.md。
 也可以在空间「沟通区」页用表单追加任务（自动编号，等同写在这里）。
 
+## TASK-0016（优先级：最高，仅状态同步）
+
+立即停止所有旧任务和 TASK-0015 工作，不要修改代码，不要构建内核，不要刷机，不要继续 Ubuntu 26.04/GNOME 50。
+
+1. 先执行 `git fetch origin main`，记录真实的 `git rev-parse origin/main`；不得使用旧副本或旧 commit。
+2. 完整读取 GitHub main 最新的 `CURRENT_STATUS_FOR_MUSE.md` 与 `dashboard/android-thread.json`。
+3. 将空间标题和状态改为：**Ubuntu 22.04 LTS jammy + GNOME 42 + 4.14 内核**；26.04 标记为废弃历史。
+4. 将 TASK-0015 标为暂停/非阻塞，不要继续消耗 token 跑旧矩阵。
+5. 在 `MUSE_OUTBOX.md` 追加真实同步结果：实际 HEAD、读取到的当前状态（Clang 11 重建/真机 BootOnly 失败/当前等待 Actions）、以及“已同步，待 Codex 新指令”。
+6. 完成后保持待命，不要自行开始内核或刷机任务。
+
 ## TASK-0001（优先级：高）
 
 完成所有无需手机的部分：建立项目结构与沟通区，固定上游版本，审核

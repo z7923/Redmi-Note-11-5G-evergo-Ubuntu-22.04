@@ -142,7 +142,10 @@ jobs:
           if [ -s arch/arm64/boot/Image ]; then
             gzip -n -9 -c arch/arm64/boot/Image > Image.gz
             cp arch/arm64/boot/Image Image.gz Module.symvers System.map .config build.log include/generated/utsrelease.h "$GITHUB_WORKSPACE/dist/"
-            sha256sum Image Image.gz Module.symvers System.map .config include/generated/utsrelease.h > "$GITHUB_WORKSPACE/dist/SHA256SUMS"
+            (
+              cd "$GITHUB_WORKSPACE/dist"
+              sha256sum Image Image.gz Module.symvers System.map .config build.log utsrelease.h > SHA256SUMS
+            )
           elif [ -f build.log ]; then
             cp build.log "$GITHUB_WORKSPACE/dist/"
           fi
@@ -154,6 +157,7 @@ jobs:
         with:
           name: evergo-kernel-clang-r383902
           path: dist/
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
 

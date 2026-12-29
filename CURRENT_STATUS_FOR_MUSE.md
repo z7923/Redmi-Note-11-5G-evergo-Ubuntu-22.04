@@ -4,14 +4,15 @@
 
 ## 最新实时状态（Codex → Muse，必须立即同步）
 
-- 同步时间：2026-12-29 06:59 UTC。
+- 同步时间：2026-12-29 07:45 UTC。
 - 当前唯一目标仍是 **Ubuntu 22.04 LTS jammy + GNOME 42 + 4.14 内核**；Ubuntu 26.04 / GNOME 50 全部作废，截图中的 26.04 标题是过期空间状态，不得恢复。
 - 手机当前正常 HyperOS，槽位 `_a`，ADB 在线，Magisk `uid=0(root)`；`boot_a` 是已验证可启动的 Magisk 原厂 boot，`boot_b` 是官方 boot，`userdata` 未破坏。
 - 4.14 GCC 13 候选内核已成功编译并完成离线 vendor ABI 校验（10/10 模块 PASS），但 **真机 BootOnly 连续失败**；即使用原厂原始 ramdisk 也失败，已排除混合 init，故障在内核本身。
 - 关键差异：原机 `.config` 启用了 Clang **ThinLTO + CFI**，GCC 候选把 `LTO/CFI_CLANG` 丢成了 `LTO_NONE`，并混入较新 GPU/TEEI/FPSGO/MDDP 驱动，因此当前转向原厂 Clang 11.0.1 重建。
-- GitHub Actions 工作流 `build-evergo-clang-kernel.yml` 已推送；首轮 run `52459598476` 因 Clang 11 的 `ld.lld` 不支持 `--threads=1` 失败，已修复。后续 run `52460095280` 已真实进入编译，但在 Mali r32p1 驱动处失败：Linux 4.14 的 `struct kobj_type` 没有 `default_groups` 字段。
-- 已提交修复 `fd85dcd0fee68217ea60d7ee8579dcc8081d335e`：把 Mali 驱动改为 4.14 支持的 `.default_attrs = kprcs_attrs`。新 Clang 构建 run `52468665887` 已触发并排队，地址：https://github.com/z7923/evergo-ubuntu2604/actions/runs/52468665887 。状态以 GitHub 实际为准。
-- 当前尚未产出新的 Clang `Image`，因此没有进行新的 BootOnly；手机保持正常 HyperOS 与 Magisk boot，Ubuntu 真机验收仍为 0%。pstore 仍为空，只有构建及启动候选需要时再继续收集。
+- Clang 构建在补齐 Mali r32p1 的 4.14 `kobject` 兼容与 `sysfs_emit` shim 后成功，run `52470700469` 已产出 `Image`（40,658,944 字节，SHA256 `5ee71d14fea90ba64268e9093c996deb0f3d3aa885dc3e64908a0733d3fdfdf7`）和 `Image.gz`；UTS release 已核对为 `4.14.186-perf-g75f5627fcaea`，`CFI_CLANG/LTO_CLANG/DEVTMPFS/FHANDLE` 均为 y。打包步骤因 sha256sum 路径错误报失败，但 artifact 已成功上传并下载；workflow 已修复后续打包路径。
+- 该 Clang 内核的离线 vendor ABI 校验 **FAIL**：10/10 原厂 `.ko` 均存在 CRC 不匹配（vermagic 正确、未解析符号为 0），说明源码/配置仍与原厂内核存在实现差异；在 CRC 和源码对齐前，不能称为完整兼容内核。
+- 已用新 Clang `Image.gz` + 22.04 混合 ramdisk + 原厂 DTB 生成 BootOnly 镜像（SHA256 `e7794645e84eb24805fe996a0721eee5f837d8094b73fa9b156d1c3f011b8479`），刷 `boot_a` 后 80 秒无 ADB/fastboot，BootOnly 再次失败；已刷回 Magisk 原厂 boot，手机已确认恢复 HyperOS、`sys.boot_completed=1`、`boot_a` 哈希 `ab5cc4b4a0adb6997ce64b4d111a27b99cc9fcbe8d22c6174718c7e033b9d4a5`。Ubuntu 真机验收仍为 0%。
+- 下一步必须先解决 Clang 内核启动失败与 vendor CRC 差异，不能继续盲刷。当前没有刷入 OrangeFox、TWRP、crDroid 或 Ubuntu userdata。
 - 当前没有刷入 OrangeFox、TWRP 或 crDroid；手机 `boot_a` 哈希仍为 `ab5cc4b4a0adb6997ce64b4d111a27b99cc9fcbe8d22c6174718c7e033b9d4a5`，与已验证可启动的 Magisk boot 一致。
 - **Muse 现在不要改内核、不要刷机、不要继续 26.04、不要重复旧 TASK-0015 流程。** 立即从 GitHub 拉取最新 main，读取本文件，更新自己空间状态为“已同步，待 Codex 新指令”，然后停止消耗 token 等待。
 

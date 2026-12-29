@@ -1,65 +1,65 @@
 {
+  "ok": true,
   "checks": [
     {
-      "name": "target-22.04-jammy",
+      "detail": "",
       "ok": true,
-      "detail": ""
+      "name": "target-22.04-jammy"
     },
     {
-      "name": "official-sources",
+      "detail": "",
       "ok": true,
-      "detail": ""
+      "name": "official-sources"
     },
     {
-      "name": "26.04-active-removed",
+      "detail": "",
       "ok": true,
-      "detail": ""
+      "name": "26.04-active-removed"
     },
     {
-      "name": "hybrid-ramdisk-builder",
+      "detail": "",
       "ok": true,
-      "detail": ""
+      "name": "hybrid-ramdisk-builder"
     },
     {
-      "name": "test-2204.py",
+      "detail": "exit=0",
       "ok": true,
-      "detail": "exit=0"
+      "name": "test-2204.py"
     },
     {
-      "name": "test-hybrid-tools.py",
+      "detail": "exit=0",
       "ok": true,
-      "detail": "exit=0"
+      "name": "test-hybrid-tools.py"
     },
     {
-      "name": "test-device.py",
+      "detail": "exit=0",
       "ok": true,
-      "detail": "exit=0"
+      "name": "test-device.py"
     },
     {
-      "name": "test-presence.py",
+      "detail": "exit=0",
       "ok": true,
-      "detail": "exit=0"
+      "name": "test-presence.py"
     },
     {
-      "name": "test-progress.py",
+      "detail": "exit=0",
       "ok": true,
-      "detail": "exit=0"
+      "name": "test-progress.py"
     },
     {
-      "name": "test-progress-notify.py",
+      "detail": "exit=0",
       "ok": true,
-      "detail": "exit=0"
+      "name": "test-progress-notify.py"
     },
     {
-      "name": "test-report-progress.py",
+      "detail": "exit=0",
       "ok": true,
-      "detail": "exit=0"
+      "name": "test-report-progress.py"
     },
     {
-      "name": "manifest-complete",
+      "detail": "",
       "ok": true,
-      "detail": ""
+      "name": "manifest-complete"
     }
-  ],
-  "ok": true
+  ]
 }

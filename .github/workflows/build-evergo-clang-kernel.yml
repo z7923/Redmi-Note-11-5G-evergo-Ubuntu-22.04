@@ -74,7 +74,7 @@ jobs:
           scripts/config --disable DEBUG_INFO
           scripts/config --disable CFI_PERMISSIVE
           make -j2 ARCH=arm64 CC=clang \
-            LD="ld.lld --thinlto-jobs=1 --threads=1" NM=llvm-nm OBJCOPY=llvm-objcopy \
+            LD="ld.lld --thinlto-jobs=1" NM=llvm-nm OBJCOPY=llvm-objcopy \
             CROSS_COMPILE=aarch64-linux-androidkernel- \
             CLANG_TRIPLE=aarch64-linux-gnu- \
             olddefconfig
@@ -91,7 +91,7 @@ jobs:
           export LD_LIBRARY_PATH=/tmp/clang/lib64:${LD_LIBRARY_PATH:-}
           export LOCALVERSION=
           make -j2 ARCH=arm64 CC=clang \
-            LD="ld.lld --thinlto-jobs=1 --threads=1" NM=llvm-nm OBJCOPY=llvm-objcopy \
+            LD="ld.lld --thinlto-jobs=1" NM=llvm-nm OBJCOPY=llvm-objcopy \
             CROSS_COMPILE=aarch64-linux-androidkernel- \
             CLANG_TRIPLE=aarch64-linux-gnu- \
             Image 2>&1 | tee build.log

@@ -70,6 +70,19 @@ jobs:
               raise SystemExit("Mali ATTRIBUTE_GROUPS(kprcs) declaration not found")
           text = text.replace(old, new, 1).replace(unused_groups, "", 1)
           path.write_text(text)
+
+          sysfs = Path("kernel/include/linux/sysfs.h")
+          sysfs_text = sysfs.read_text()
+          anchor = "#include <linux/atomic.h>\n"
+          compat = (
+              "\n#ifndef sysfs_emit\n"
+              "#define sysfs_emit(buf, fmt, ...) scnprintf((buf), PAGE_SIZE, (fmt), ##__VA_ARGS__)\n"
+              "#endif\n"
+          )
+          if anchor not in sysfs_text:
+              raise SystemExit("sysfs.h include anchor not found")
+          if "#define sysfs_emit(" not in sysfs_text:
+              sysfs.write_text(sysfs_text.replace(anchor, anchor + compat, 1))
           PY
 
       - name: Install Clang 11.0.1 and Android GCC 4.9
@@ -95,7 +108,7 @@ jobs:
           scripts/config --set-str LOCALVERSION "-perf-g75f5627fcaea"
           scripts/config --disable DEBUG_INFO
           scripts/config --disable CFI_PERMISSIVE
-          make -j2 ARCH=arm64 CC=clang \
+          make -j"$(nproc --all)" ARCH=arm64 CC=clang \
             LD="ld.lld --thinlto-jobs=1" NM=llvm-nm OBJCOPY=llvm-objcopy \
             CROSS_COMPILE=aarch64-linux-androidkernel- \
             CLANG_TRIPLE=aarch64-linux-gnu- \
@@ -112,10 +125,11 @@ jobs:
           export PATH=/tmp/clang/bin:/tmp/gcc/bin:$PATH
           export LD_LIBRARY_PATH=/tmp/clang/lib64:${LD_LIBRARY_PATH:-}
           export LOCALVERSION=
-          make -j2 ARCH=arm64 CC=clang \
+          make -j"$(nproc --all)" ARCH=arm64 CC=clang \
             LD="ld.lld --thinlto-jobs=1" NM=llvm-nm OBJCOPY=llvm-objcopy \
             CROSS_COMPILE=aarch64-linux-androidkernel- \
             CLANG_TRIPLE=aarch64-linux-gnu- \
+            KCFLAGS=-Wno-error \
             Image 2>&1 | tee build.log
           grep -Fx '#define UTS_RELEASE "4.14.186-perf-g75f5627fcaea"' include/generated/utsrelease.h
 

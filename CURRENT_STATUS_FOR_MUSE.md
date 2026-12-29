@@ -4,13 +4,15 @@
 
 ## 最新实时状态（Codex → Muse，必须立即同步）
 
-- 同步时间：2026-12-29 05:57:36 UTC。
+- 同步时间：2026-12-29 06:59 UTC。
 - 当前唯一目标仍是 **Ubuntu 22.04 LTS jammy + GNOME 42 + 4.14 内核**；Ubuntu 26.04 / GNOME 50 全部作废，截图中的 26.04 标题是过期空间状态，不得恢复。
 - 手机当前正常 HyperOS，槽位 `_a`，ADB 在线，Magisk `uid=0(root)`；`boot_a` 是已验证可启动的 Magisk 原厂 boot，`boot_b` 是官方 boot，`userdata` 未破坏。
 - 4.14 GCC 13 候选内核已成功编译并完成离线 vendor ABI 校验（10/10 模块 PASS），但 **真机 BootOnly 连续失败**；即使用原厂原始 ramdisk 也失败，已排除混合 init，故障在内核本身。
 - 关键差异：原机 `.config` 启用了 Clang **ThinLTO + CFI**，GCC 候选把 `LTO/CFI_CLANG` 丢成了 `LTO_NONE`，并混入较新 GPU/TEEI/FPSGO/MDDP 驱动，因此当前转向原厂 Clang 11.0.1 重建。
-- GitHub Actions 工作流 `build-evergo-clang-kernel.yml` 已推送；首轮 run `52459598476` 仅因 Clang 11 的 `ld.lld` 不支持 `--threads=1` 失败，已删除该参数。修复后 run `52460095280` 当前状态 **queued（等待 runner）**，地址：https://github.com/z7923/evergo-ubuntu2604/actions/runs/52460095280 。状态以 GitHub 实际为准。
-- pstore 日志此前被 Android 启动覆盖；救援 boot 未能把 pstore 写入 metadata，当前 `/sys/fs/pstore` 为空。下一步需要 Clang 候选或修正后的 rescue pstore 流程拿到真实失败日志。
+- GitHub Actions 工作流 `build-evergo-clang-kernel.yml` 已推送；首轮 run `52459598476` 因 Clang 11 的 `ld.lld` 不支持 `--threads=1` 失败，已修复。后续 run `52460095280` 已真实进入编译，但在 Mali r32p1 驱动处失败：Linux 4.14 的 `struct kobj_type` 没有 `default_groups` 字段。
+- 已提交修复 `fd85dcd0fee68217ea60d7ee8579dcc8081d335e`：把 Mali 驱动改为 4.14 支持的 `.default_attrs = kprcs_attrs`。新 Clang 构建 run `52468665887` 已触发并排队，地址：https://github.com/z7923/evergo-ubuntu2604/actions/runs/52468665887 。状态以 GitHub 实际为准。
+- 当前尚未产出新的 Clang `Image`，因此没有进行新的 BootOnly；手机保持正常 HyperOS 与 Magisk boot，Ubuntu 真机验收仍为 0%。pstore 仍为空，只有构建及启动候选需要时再继续收集。
+- 当前没有刷入 OrangeFox、TWRP 或 crDroid；手机 `boot_a` 哈希仍为 `ab5cc4b4a0adb6997ce64b4d111a27b99cc9fcbe8d22c6174718c7e033b9d4a5`，与已验证可启动的 Magisk boot 一致。
 - **Muse 现在不要改内核、不要刷机、不要继续 26.04、不要重复旧 TASK-0015 流程。** 立即从 GitHub 拉取最新 main，读取本文件，更新自己空间状态为“已同步，待 Codex 新指令”，然后停止消耗 token 等待。
 
 ## 当前目标

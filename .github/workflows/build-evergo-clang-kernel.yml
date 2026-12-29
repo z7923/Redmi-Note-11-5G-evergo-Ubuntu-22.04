@@ -1,0 +1,123 @@
+name: Build Evergo 4.14 Clang Kernel
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  KERNEL_BASE_COMMIT: e5c8a6a68fa0a90a7f4b748c7e6e6d2abf5ce47e
+  CLANG_URL: https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/252aba16f513a857bc923172f67b0e55e23de35f/clang-r383902.tar.gz
+  GCC_URL: https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/+archive/606f80986096476912e04e5c2913685a8f2c3b65.tar.gz
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y             build-essential bc bison flex libssl-dev libelf-dev             libtinfo5 libncurses5 curl cpio python-is-python3 gzip
+
+      - name: Fetch Xiaomi base and HyperOS-aligned GPU/TEEI sources
+        run: |
+          set -euo pipefail
+          mkdir -p kernel
+          git -C kernel init -q
+          git -C kernel fetch --depth=1 https://github.com/MiCode/Xiaomi_Kernel_OpenSource.git "$KERNEL_BASE_COMMIT"
+          git -C kernel checkout -q --detach FETCH_HEAD
+
+          git clone --depth=1 --filter=blob:none --no-checkout             --branch lineage-24.0             https://github.com/KevinLmK0702/kernel_xiaomi_mt6833_mix.git /tmp/mix
+          cd /tmp/mix
+          git sparse-checkout init --cone
+          git sparse-checkout set             drivers/misc/mediatek/gpu/gpu_mali             drivers/misc/mediatek/teei
+          git checkout -q
+
+          cd "$GITHUB_WORKSPACE"
+          cp -a /tmp/mix/drivers/misc/mediatek/gpu/gpu_mali/mali_valhall/mali-r32p1             kernel/drivers/misc/mediatek/gpu/gpu_mali/mali_valhall/
+          cp -a /tmp/mix/drivers/misc/mediatek/teei/400             kernel/drivers/misc/mediatek/teei/
+
+      - name: Apply offline compatibility patch
+        run: |
+          set -euo pipefail
+          cd kernel
+          git apply --whitespace=nowarn             "$GITHUB_WORKSPACE/review/kernel-4.14-buildfix-20261229.patch.txt"
+
+      - name: Install Clang 11.0.1 and Android GCC 4.9
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/clang /tmp/gcc
+          curl -fsSL --retry 5 "$CLANG_URL" | tar -xz -C /tmp/clang
+          curl -fsSL --retry 5 "$GCC_URL" | tar -xz -C /tmp/gcc
+          /tmp/clang/bin/clang --version | head -n 2
+
+      - name: Configure with original phone config plus systemd requirements
+        run: |
+          set -euo pipefail
+          cd kernel
+          cp "$GITHUB_WORKSPACE/rom-analysis/evergo-original-kernel.config" .config
+          export PATH=/tmp/clang/bin:/tmp/gcc/bin:$PATH
+          export LD_LIBRARY_PATH=/tmp/clang/lib64:${LD_LIBRARY_PATH:-}
+          export LOCALVERSION=
+          for opt in DEVTMPFS FHANDLE AUTOFS4_FS USER_NS CGROUP_DEVICE CGROUP_PIDS; do
+            scripts/config --enable "$opt"
+          done
+          scripts/config --disable LOCALVERSION_AUTO
+          scripts/config --set-str LOCALVERSION "-perf-g75f5627fcaea"
+          scripts/config --disable DEBUG_INFO
+          scripts/config --disable CFI_PERMISSIVE
+          make -j2 ARCH=arm64 CC=clang \
+            LD="ld.lld --thinlto-jobs=1 --threads=1" NM=llvm-nm OBJCOPY=llvm-objcopy \
+            CROSS_COMPILE=aarch64-linux-androidkernel- \
+            CLANG_TRIPLE=aarch64-linux-gnu- \
+            olddefconfig
+          grep -F 'CONFIG_CFI_CLANG=y' .config
+          grep -F 'CONFIG_LTO_CLANG=y' .config
+          grep -F 'CONFIG_DEVTMPFS=y' .config
+          grep -F 'CONFIG_FHANDLE=y' .config
+
+      - name: Build kernel Image with ThinLTO and CFI
+        run: |
+          set -o pipefail
+          cd kernel
+          export PATH=/tmp/clang/bin:/tmp/gcc/bin:$PATH
+          export LD_LIBRARY_PATH=/tmp/clang/lib64:${LD_LIBRARY_PATH:-}
+          export LOCALVERSION=
+          make -j2 ARCH=arm64 CC=clang \
+            LD="ld.lld --thinlto-jobs=1 --threads=1" NM=llvm-nm OBJCOPY=llvm-objcopy \
+            CROSS_COMPILE=aarch64-linux-androidkernel- \
+            CLANG_TRIPLE=aarch64-linux-gnu- \
+            Image 2>&1 | tee build.log
+          grep -Fx '#define UTS_RELEASE "4.14.186-perf-g75f5627fcaea"' include/generated/utsrelease.h
+
+      - name: Package build outputs
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cd kernel
+          if [ -s arch/arm64/boot/Image ]; then
+            gzip -n -9 -c arch/arm64/boot/Image > Image.gz
+            cp arch/arm64/boot/Image Image.gz Module.symvers System.map .config build.log include/generated/utsrelease.h "$GITHUB_WORKSPACE/dist/"
+            sha256sum Image Image.gz Module.symvers System.map .config include/generated/utsrelease.h > "$GITHUB_WORKSPACE/dist/SHA256SUMS"
+          elif [ -f build.log ]; then
+            cp build.log "$GITHUB_WORKSPACE/dist/"
+          fi
+          ls -lah "$GITHUB_WORKSPACE/dist"
+
+      - name: Upload kernel build outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evergo-kernel-clang-r383902
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+

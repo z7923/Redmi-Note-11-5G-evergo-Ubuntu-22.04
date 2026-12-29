@@ -33,9 +33,7 @@ prepare_dev_nodes() {
     /system/bin/mount -t sysfs sysfs /sys 2>/dev/null || true
     # Use kernel devtmpfs when supported; otherwise populate tmpfs explicitly
     # explicitly from sysfs, as Android's ueventd normally would.
-    if ! /system/bin/mount -t devtmpfs -o mode=755,nosuid devtmpfs /dev 2>/dev/null; then
-        /system/bin/mount -t tmpfs -o mode=755,nosuid tmpfs /dev 2>/dev/null || true
-    fi
+    /system/bin/mount -t tmpfs -o mode=755,nosuid tmpfs /dev 2>/dev/null || true
     /system/bin/mkdir -p /dev/pts /dev/shm /dev/block /tmp /newroot /run
     /system/bin/mount -t devpts devpts /dev/pts 2>/dev/null || true
     make_node /dev/console c 5 1

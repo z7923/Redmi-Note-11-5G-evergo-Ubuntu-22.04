@@ -4,7 +4,7 @@
   "label": "已连接·等待输入",
   "task": "session-4c67f934-5d61-4c74-8f1b-b50d0b3c40b3 · ✨ 功能｜数值输入为 1 的处理",
   "current": "DSH：本轮写入 3 条记忆： - **fact（云服务器挂机）**：初号机资源现状（4C4G、可用内存 2846M、磁盘剩 15G、Java 17）与全部服务清单，以及 ForgeCDN、Modrinth、Forge Maven 均可直连。 - **fact（云服务器挂机）**：`D:\\modpack.mrpack` 的身份（「通天之路」1.20.1 + Forge 47.4.18、180 mod）以及今天已中止、服务器目录已清干净的结果。 - **lesson（全局）**：paramiko `exec_command` 里 `nohup ... &` 会 PipeTimeout，后台进程其实已启动的坑与正确做法。",
-  "updated_at": "2026-12-29T05:58:07+00:00",
+  "updated_at": "2026-12-29T05:58:40+00:00",
   "items": [
     "DSH：已经停止开服：服务器上的 `download_files.py` 已终止，`/home/ubuntu/mc-server`（整合包、overrides、已下载的 mods）已整个删除，磁盘恢复到剩余 15G。原有的 OCS、nginx 等服务都没动，本地 `D:\\modpack.mrpack` 也没动。 以后要开服再说。",
     "工具：memory_remember",

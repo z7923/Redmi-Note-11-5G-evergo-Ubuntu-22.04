@@ -1,29 +1,28 @@
 {
   "name": "安卓真机线程",
   "status": "waiting",
-  "label": "新内核已构建，等待 BootOnly 真机验证",
-  "task": "Ubuntu 22.04 桌面启动链 + OEM 内核/基带运行环境侦查",
-  "current": "新 4.14.186 内核、hybrid ramdisk 和 AVB NONE boot 已离线生成；10/10 原厂 vendor 模块 ABI 校验 PASS，CRC 0 冲突、未解析符号 0。手机保持正常 HyperOS 未刷动，等用户醒来后执行 BootOnly。",
-  "updated_at": "2026-12-28T20:37:31Z",
+  "label": "Clang 11 ThinLTO/CFI 内核重建",
+  "task": "Ubuntu 22.04 桌面启动链 + OEM 4.14 内核重建",
+  "current": "GCC 13 4.14 候选已成功编译且 vendor ABI 通过，但真机 BootOnly 连续失败；即使搭配原厂原始 ramdisk 也失败，故障已收敛到内核本身。正在 GitHub Actions 用原厂 Clang 11.0.1 + ThinLTO/CFI 重编，run 52460095280 当前 queued。",
+  "updated_at": "2026-12-29T05:58:27Z",
   "items": [
-    "手机当前为正常 HyperOS，槽位 _a，ADB 在线，Magisk Shell Root=uid=0",
-    "原厂缺 DEVTMPFS/FHANDLE 导致 Ubuntu 循环的根因已确认并保留证据",
-    "新内核 release=4.14.186-perf-g75f5627fcaea，已启用 DEVTMPFS/FHANDLE/AUTOFS4_FS/USER_NS/CGROUP_DEVICE/CGROUP_PIDS",
-    "已移植 HyperOS 对齐的 Mali r32p1、TEEI 400、新版 FPSGO/perf_ioctl、真实 MDDP 实现",
-    "GCC 13 导出 CRC 已按 10 个原厂模块期望值对齐：606 个符号，259 个调整，冲突 0",
-    "__cfi_slowpath 兼容符号已导出；测试 10/10 原厂 vendor 模块 PASS，1133 个导入符号全匹配，0 未解析",
-    "boot SHA256=5cc11fb0842a39b40651d213fd494ab87d033586f969750420074883960535b0，大小 128MiB",
-    "用户休息期间未重启或刷写手机，避免要求物理重插或进入 fastboot"
+    "手机当前正常 HyperOS，槽位 _a，ADB 在线，Magisk Shell Root=uid=0",
+    "原厂内核要求 Clang ThinLTO + CFI；GCC 候选 olddefconfig 后丢失 LTO/CFI_CLANG",
+    "已移植 Mali r32p1、TEEI 400、FPSGO/perf_ioctl 与真实 MDDP",
+    "GCC 候选 vendor ABI 校验 10/10 PASS、1133 导入符号匹配、0 未解析、0 CRC 冲突，但真机仍失败",
+    "stock-ramdisk 隔离实验同样失败，已排除混合 init；pstore 被 Android 启动覆盖，当前为空",
+    "GitHub Actions 首轮 52459598476 仅因 ld.lld 不支持 --threads=1 失败，已删除该参数",
+    "修复后 Actions run 52460095280 使用原机完整配置 + Clang 11 r383902 重建，当前等待 runner"
   ],
   "next": [
-    "用户醒来且手机可操作时，先用 recovery/flash-ubuntu2204.ps1 -BundleDir 新 bundle -BootOnly -Execute",
-    "确认新内核能回 Android 并检查 dmesg/vendor 模块加载；失败立即恢复官方 boot_a",
-    "BootOnly 通过后再做 Ubuntu userdata 桌面启动，并在失败时第一时间读 pstore",
-    "真机通过后再继续处理基带/HAL/显示/触控/相机完整功能"
+    "等待 Actions run 52460095280 完成并下载 Clang 内核 Image/Module.symvers",
+    "在需要时重新做离线 vendor ABI 与 boot 打包验证",
+    "BootOnly 仍失败时必须先用修正后的 rescue pstore 流程保存日志",
+    "真机验收 0%"
   ],
   "blockers": [
-    "用户休息中，按约束禁止进行可能导致卡 Redmi/需要重插 USB 的刷写与重启",
-    "新 boot 尚未真机验证，Ubuntu 桌面尚未启动",
-    "真机验收 0%"
+    "GitHub Actions run 52460095280 仍在队列或执行中",
+    "4.14 内核尚未通过真机 BootOnly",
+    "Ubuntu 22.04 桌面尚未启动"
   ]
 }

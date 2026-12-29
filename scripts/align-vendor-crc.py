@@ -131,18 +131,36 @@ def align_vmlinux(
 ) -> dict:
     data = bytearray(vmlinux_path.read_bytes())
     elf = Elf64(bytes(data))
-    pairs = [
-        ("__ksymtab", "__kcrctab"),
-        ("__ksymtab_gpl", "__kcrctab_gpl"),
-        ("__ksymtab_gpl_future", "__kcrctab_gpl_future"),
-    ]
+    lines = symvers_path.read_text(encoding="utf-8").splitlines()
+    exports: dict[str, list[tuple[str, str]]] = {}
+    output_lines: list[str] = []
+    for line in lines:
+        fields = line.split("\t")
+        if len(fields) >= 4 and fields[2] == "vmlinux":
+            export_type = fields[3].strip()
+            exports.setdefault(export_type, []).append((fields[1].strip(), line))
+        output_lines.append(line)
+
+    section_map = {
+        "EXPORT_SYMBOL": ("__ksymtab", "__kcrctab"),
+        "EXPORT_SYMBOL_GPL": ("__ksymtab_gpl", "__kcrctab_gpl"),
+        "EXPORT_SYMBOL_GPL_FUTURE": ("__ksymtab_gpl_future", "__kcrctab_gpl_future"),
+        "EXPORT_UNUSED_SYMBOL": ("__ksymtab_unused", "__kcrctab_unused"),
+        "EXPORT_UNUSED_SYMBOL_GPL": ("__ksymtab_unused_gpl", "__kcrctab_unused_gpl"),
+    }
     found: set[str] = set()
     changed = 0
     already_matching = 0
     entries: list[dict] = []
+    seen_names: set[str] = set()
 
-    for ksymtab_name, kcrctab_name in pairs:
-        if ksymtab_name not in elf.sections and kcrctab_name not in elf.sections:
+    for export_type, (ksymtab_name, kcrctab_name) in section_map.items():
+        exported = exports.get(export_type, [])
+        # Module.symvers is the authoritative sorted input: the linker order is
+        # SORT(___ksymtab+<symbol>) and SORT(___kcrctab+<symbol>), so sorting the
+        # exported names here reproduces the exact table index.
+        exported_sorted = sorted(exported, key=lambda item: item[0].encode("ascii"))
+        if ksymtab_name not in elf.sections and not exported_sorted:
             continue
         require(ksymtab_name in elf.sections, f"missing section {ksymtab_name}")
         require(kcrctab_name in elf.sections, f"missing section {kcrctab_name}")
@@ -151,14 +169,18 @@ def align_vmlinux(
         require(ksymtab["size"] % 16 == 0, f"{ksymtab_name} size is not a multiple of 16")
         count = ksymtab["size"] // 16
         require(
-            kcrctab["size"] == count * 4,
-            f"{kcrctab_name} size {kcrctab['size']} does not match {count} exports",
+            kcrctab["size"] % 4 == 0,
+            f"{kcrctab_name} size {kcrctab['size']} is not a multiple of 4",
+        )
+        crc_count = kcrctab["size"] // 4
+        require(
+            crc_count == count == len(exported_sorted),
+            f"{export_type}: ksymtab={count} kcrctab={crc_count} symvers={len(exported_sorted)}",
         )
         print(f"section {ksymtab_name}: {count} symbols; {kcrctab_name}: {kcrctab['size']} bytes")
-        for index in range(count):
-            entry_off = ksymtab["offset"] + index * 16
-            name_pointer = struct.unpack_from("<Q", data, entry_off + 8)[0]
-            symbol = elf.cstring_at_vaddr(name_pointer)
+        for index, (symbol, _original_line) in enumerate(exported_sorted):
+            require(symbol not in seen_names, f"duplicate vmlinux export {symbol}")
+            seen_names.add(symbol)
             if symbol not in crc_table:
                 continue
             require(symbol not in found, f"duplicate exported symbol {symbol}")
@@ -188,9 +210,8 @@ def align_vmlinux(
     symvers_updated = 0
     symvers_already_ok = 0
     symvers_found: set[str] = set()
-    lines = symvers_path.read_text(encoding="utf-8").splitlines()
     output_lines = []
-    for line in lines:
+    for line in symvers_path.read_text(encoding="utf-8").splitlines():
         fields = line.split("\t")
         if len(fields) >= 3 and fields[2] == "vmlinux" and fields[1] in crc_table:
             symbol = fields[1]

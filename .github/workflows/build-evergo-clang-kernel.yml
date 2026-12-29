@@ -50,6 +50,24 @@ jobs:
           cd kernel
           git apply --whitespace=nowarn             "$GITHUB_WORKSPACE/review/kernel-4.14-buildfix-20261229.patch.txt"
 
+      - name: Adapt Mali kobject groups for Linux 4.14
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path(
+              "kernel/drivers/misc/mediatek/gpu/gpu_mali/mali_valhall/"
+              "mali-r32p1/drivers/gpu/arm/midgard/context/mali_kbase_context.c"
+          )
+          text = path.read_text()
+          old = "\t.default_groups = kprcs_groups,\n"
+          new = "\t.default_attrs = kprcs_attrs,\n"
+          if old not in text:
+              raise SystemExit("Mali kobj_type.default_groups assignment not found")
+          path.write_text(text.replace(old, new, 1))
+          PY
+
       - name: Install Clang 11.0.1 and Android GCC 4.9
         run: |
           set -euo pipefail

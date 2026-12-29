@@ -118,7 +118,10 @@ jobs:
           grep -F 'CONFIG_DEVTMPFS=y' .config
           grep -F 'CONFIG_FHANDLE=y' .config
 
-      - name: Build kernel Image with ThinLTO and CFI
+      - name: Test vendor CRC aligner
+        run: python3 "$GITHUB_WORKSPACE/scripts/test-align-vendor-crc.py"
+
+      - name: Build kernel vmlinux with ThinLTO and CFI
         run: |
           set -o pipefail
           cd kernel
@@ -130,8 +133,32 @@ jobs:
             CROSS_COMPILE=aarch64-linux-androidkernel- \
             CLANG_TRIPLE=aarch64-linux-gnu- \
             KCFLAGS=-Wno-error \
-            Image 2>&1 | tee build.log
+            vmlinux 2>&1 | tee build.log
           grep -Fx '#define UTS_RELEASE "4.14.186-perf-g75f5627fcaea"' include/generated/utsrelease.h
+
+      - name: Align OEM vendor symbol CRCs and build Image
+        run: |
+          set -euo pipefail
+          python3 "$GITHUB_WORKSPACE/scripts/align-vendor-crc.py" \
+            --vmlinux kernel/vmlinux \
+            --symvers kernel/Module.symvers \
+            --crc-table "$GITHUB_WORKSPACE/config/vendor-crc-align.tsv" \
+            --report "$GITHUB_WORKSPACE/dist/crc-align-report.json"
+          cd kernel
+          export PATH=/tmp/clang/bin:/tmp/gcc/bin:$PATH
+          export LD_LIBRARY_PATH=/tmp/clang/lib64:${LD_LIBRARY_PATH:-}
+          export LOCALVERSION=
+          make -j"$(nproc --all)" ARCH=arm64 CC=clang \
+            LD="ld.lld --thinlto-jobs=1" NM=llvm-nm OBJCOPY=llvm-objcopy \
+            CROSS_COMPILE=aarch64-linux-androidkernel- \
+            CLANG_TRIPLE=aarch64-linux-gnu- \
+            KCFLAGS=-Wno-error \
+            Image 2>&1 | tee -a build.log
+          python3 "$GITHUB_WORKSPACE/scripts/align-vendor-crc.py" \
+            --vmlinux vmlinux \
+            --symvers Module.symvers \
+            --crc-table "$GITHUB_WORKSPACE/config/vendor-crc-align.tsv" \
+            --verify-only
 
       - name: Package build outputs
         if: always()
@@ -145,6 +172,9 @@ jobs:
             (
               cd "$GITHUB_WORKSPACE/dist"
               sha256sum Image Image.gz Module.symvers System.map .config build.log utsrelease.h > SHA256SUMS
+              if [ -f crc-align-report.json ]; then
+                sha256sum crc-align-report.json >> SHA256SUMS
+              fi
             )
           elif [ -f build.log ]; then
             cp build.log "$GITHUB_WORKSPACE/dist/"

@@ -128,4 +128,8 @@ assert data[576:608] == h.digest() + b"\0" * 12
 PY
 ok "mkbootimg_v2 uses exact AOSP v2 ID inputs"
 
+# 7. vendor CRC alignment: patch vmlinux kcrctab and Module.symvers
+python3 "$here/test-align-vendor-crc.py" >/dev/null
+ok "align-vendor-crc patches vmlinux CRC table and Module.symvers"
+
 echo "ALL SELFTESTS PASSED ($pass)"

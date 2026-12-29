@@ -65,7 +65,11 @@ jobs:
           new = "\t.default_attrs = kprcs_attrs,\n"
           if old not in text:
               raise SystemExit("Mali kobj_type.default_groups assignment not found")
-          path.write_text(text.replace(old, new, 1))
+          unused_groups = "ATTRIBUTE_GROUPS(kprcs);\n"
+          if unused_groups not in text:
+              raise SystemExit("Mali ATTRIBUTE_GROUPS(kprcs) declaration not found")
+          text = text.replace(old, new, 1).replace(unused_groups, "", 1)
+          path.write_text(text)
           PY
 
       - name: Install Clang 11.0.1 and Android GCC 4.9

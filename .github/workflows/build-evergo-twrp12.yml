@@ -1,0 +1,252 @@
+name: Build TWRP 3.7.0-12 Evergo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: twrp-evergo-12.1-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  MANIFEST_URL: https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git
+  MANIFEST_BRANCH: twrp-12.1
+  DEVICE_TREE_URL: https://github.com/mmtrt/android_device_xiaomi_evergreen.git
+  DEVICE_TREE_BRANCH: twrp-12.1
+  DEVICE_TREE_COMMIT: bad753578f7a2eff4853be1ea9e4100341e1122e
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - name: Free runner disk space
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h
+          sudo rm -rf \
+            /usr/local/lib/android \
+            /usr/share/dotnet \
+            /opt/ghc \
+            /opt/hostedtoolcache/CodeQL \
+            /usr/local/share/boost \
+            /usr/share/swift \
+            /opt/microsoft || true
+          sudo docker image prune -af || true
+          sudo apt-get clean
+          df -h
+
+      - name: Install Java 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "8"
+
+      - name: Install build dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          candidates=(
+            ca-certificates curl git git-lfs gnupg flex bison build-essential
+            gperf zip unzip gcc-multilib gcc-10-multilib g++-multilib
+            g++-10-multilib libc6-dev lib32ncurses5-dev lib32ncurses-dev
+            x11proto-core-dev libx11-dev tree lib32z-dev lib32z1-dev
+            libgl1-mesa-dev libxml2-utils xsltproc bc rsync lib32readline-dev
+            libncurses5-dev libncurses-dev libsdl1.2-dev libwxgtk3.0-dev
+            libwxgtk3.0-gtk3-dev libwxgtk3.2-dev libxml2 libssl-dev libelf-dev
+            lz4 liblz4-tool lzop pngcrush schedtool squashfs-tools imagemagick
+            libbz2-dev lzma ncftp fontconfig python3-dev python-is-python3
+            libstdc++-10-dev
+          )
+          install=()
+          for pkg in "${candidates[@]}"; do
+            if apt-cache show "$pkg" >/dev/null 2>&1; then
+              install+=("$pkg")
+            fi
+          done
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "${install[@]}"
+          java -version
+          python3 --version
+
+      - name: Install repo
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/bin"
+          if curl -fsSL --retry 5 --retry-delay 3 \
+            https://storage.googleapis.com/git-repo-downloads/repo \
+            -o "$HOME/bin/repo"; then
+            chmod +x "$HOME/bin/repo"
+            sudo ln -sf "$HOME/bin/repo" /usr/local/bin/repo
+          else
+            sudo apt-get install -y repo
+          fi
+          command -v repo
+          repo launcher version 2>/dev/null || true
+
+      - name: Sync TWRP 12.1 minimal manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/twrp-evergo"
+          mkdir -p "$WORK"
+          cd "$WORK"
+          git config --global user.name "evergo builder"
+          git config --global user.email "evergo@localhost"
+          git config --global http.lowSpeedLimit 0
+          git config --global http.lowSpeedTime 600
+          repo init --depth=1 -u "$MANIFEST_URL" -b "$MANIFEST_BRANCH"
+          for attempt in 1 2 3; do
+            echo "repo sync attempt $attempt"
+            if [ "$attempt" -eq 1 ]; then
+              if repo sync -j4 -c --force-sync --no-clone-bundle; then
+                break
+              fi
+            else
+              if repo sync -j2 -c --force-sync --no-clone-bundle; then
+                break
+              fi
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep 20
+          done
+          df -h
+
+      - name: Configure device tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/twrp-evergo"
+          cd "$WORK"
+          mkdir -p device/xiaomi
+          rm -rf device/xiaomi/evergreen
+          git clone "$DEVICE_TREE_URL" -b "$DEVICE_TREE_BRANCH" device/xiaomi/evergreen
+          git -C device/xiaomi/evergreen checkout "$DEVICE_TREE_COMMIT"
+          test -f build/envsetup.sh
+          test -f vendor/twrp/config/common.mk
+          test -f device/xiaomi/evergreen/BoardConfig.mk
+          test -s device/xiaomi/evergreen/prebuilt/Image.gz
+          test -s device/xiaomi/evergreen/prebuilt/dtb.img
+          grep -F 'evergo' device/xiaomi/evergreen/BoardConfig.mk
+          git -C device/xiaomi/evergreen rev-parse HEAD
+
+      - name: Build boot image
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/twrp-evergo"
+          cd "$WORK"
+          export ALLOW_MISSING_DEPENDENCIES=true
+          set +eu
+          source build/envsetup.sh
+          lunch twrp_evergreen-eng
+          set -eu
+          test "$TARGET_PRODUCT" = "twrp_evergreen"
+          test "$TARGET_DEVICE" = "evergreen"
+          make bootimage -j"$(nproc)" 2>&1 | tee "$RUNNER_TEMP/twrp-build.log"
+
+      - name: Verify and package boot image
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/twrp-evergo"
+          DIST="$GITHUB_WORKSPACE/dist"
+          BOOT="$WORK/out/target/product/evergreen/boot.img"
+          mkdir -p "$DIST"
+          test -s "$BOOT"
+          cp "$BOOT" "$DIST/boot.img"
+          cp "$RUNNER_TEMP/twrp-build.log" "$DIST/build.log"
+          cd "$WORK"
+          repo manifest -r -o "$DIST/manifest-resolved.xml" || true
+          DEVICE_COMMIT=$(git -C device/xiaomi/evergreen rev-parse HEAD)
+          MANIFEST_REV=$(git -C .repo/manifests rev-parse HEAD 2>/dev/null || echo unknown)
+          python3 - "$DIST/boot.img" "$DIST/boot-verify.json" <<'PY'
+          import hashlib
+          import json
+          import struct
+          import sys
+          from pathlib import Path
+
+          image = Path(sys.argv[1])
+          out = Path(sys.argv[2])
+          data = image.read_bytes()
+          errors = []
+          limit = 134_217_728
+          if len(data) < 1660:
+              errors.append("shorter than boot header v2")
+          if data[:8] != b"ANDROID!":
+              errors.append("bad ANDROID! magic")
+          kernel_size = struct.unpack_from("<I", data, 8)[0] if len(data) >= 12 else -1
+          ramdisk_size = struct.unpack_from("<I", data, 16)[0] if len(data) >= 20 else -1
+          page_size = struct.unpack_from("<I", data, 36)[0] if len(data) >= 40 else -1
+          header_version = struct.unpack_from("<I", data, 40)[0] if len(data) >= 44 else -1
+          header_size = struct.unpack_from("<I", data, 1644)[0] if len(data) >= 1648 else -1
+          dtb_size = struct.unpack_from("<I", data, 1648)[0] if len(data) >= 1652 else -1
+          if page_size != 2048:
+              errors.append(f"bad page_size={page_size}")
+          if header_version != 2:
+              errors.append(f"bad header_version={header_version}")
+          if kernel_size <= 0 or ramdisk_size <= 0 or dtb_size <= 0:
+              errors.append("missing kernel/ramdisk/dtb")
+          if len(data) > limit:
+              errors.append(f"image exceeds partition limit: {len(data)}")
+          result = {
+              "size": len(data),
+              "partition_limit": limit,
+              "sha256": hashlib.sha256(data).hexdigest(),
+              "magic": data[:8].decode("ascii", "replace"),
+              "header_version": header_version,
+              "header_size": header_size,
+              "page_size": page_size,
+              "kernel_size": kernel_size,
+              "ramdisk_size": ramdisk_size,
+              "dtb_size": dtb_size,
+              "valid": not errors,
+              "errors": errors,
+          }
+          out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(result, indent=2))
+          if errors:
+              raise SystemExit(1)
+          PY
+          cat > "$DIST/BUILD-INFO.txt" <<EOF
+          device=Redmi Note 11 5G (evergo / evergreen)
+          target=twrp_12.1 / twrp_evergreen-eng
+          artifact=boot.img
+          device_tree_commit=$DEVICE_COMMIT
+          manifest_commit=$MANIFEST_REV
+          runner_image=ubuntu-22.04
+          build_command=make bootimage -j$(nproc)
+          BOARD_BOOTIMAGE_PARTITION_SIZE=134217728
+          not_flashed=true
+          EOF
+          (cd "$DIST" && sha256sum boot.img boot-verify.json build.log > SHA256SUMS)
+          ls -lh "$DIST"
+          {
+            echo "### TWRP evergo boot image"
+            cat "$DIST/boot-verify.json"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload verified boot image
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: twrp-evergo-3.7.0-12-boot-${{ github.run_number }}
+          path: ${{ github.workspace }}/dist/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload failure log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: twrp-evergo-failure-log-${{ github.run_number }}
+          path: ${{ runner.temp }}/twrp-build.log
+          if-no-files-found: ignore
+          retention-days: 7

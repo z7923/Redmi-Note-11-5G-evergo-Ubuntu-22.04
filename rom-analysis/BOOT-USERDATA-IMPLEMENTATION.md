@@ -8,7 +8,7 @@
 
 - commit：`478138b Add Ubuntu userdata and initramfs build chain`
 - 分支：`main`
-- 仓库：`https://github.com/z7923/evergo-ubuntu2604`
+- 仓库：`https://github.com/z7923/Redmi-Note-11-5G-evergo-Ubuntu-22.04`
 - 推送状态：**尚未推送**。HTTPS push 被连接重置，SSH 无可用公钥；`gh auth status` 显示本地 keyring token 已失效（401）
 
 本轮没有刷机、写入分区、root、remount 或修改手机。

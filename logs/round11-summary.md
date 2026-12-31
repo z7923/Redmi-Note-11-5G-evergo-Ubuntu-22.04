@@ -4,7 +4,7 @@
   真实进度/心跳（无新结果明示）、完成/失败/阻塞/待审查立即
   通知并停止周期、无活动任务不发送；next_progress_due_at/
   last_progress_sent_at/scheduler_generation 持久化，幂等键
-  防重启/多 worker 重复；标题固定 [evergo-ubuntu2604 · Muse]，
+  防重启/多 worker 重复；标题固定 [Redmi-Note-11-5G-evergo-Ubuntu-22.04 · Muse]，
   每条含最新结果与截图段。
 - 截图：用户已授权脱敏截图上传 Muse 文件存储生成 HTTPS
   链接嵌入钉钉（记录 id/时间/主题/URL/过期/脱敏/实际渲染）；

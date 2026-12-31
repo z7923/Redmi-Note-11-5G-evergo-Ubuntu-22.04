@@ -26,9 +26,9 @@
 
 输入文件：
 
-- `D:\AndroidUbuntu26ReBuild\rom-analysis\super-layout.json`
-- `D:\AndroidUbuntu26ReBuild\rom-analysis\super-metadata.json`
-- `D:\AndroidUbuntu26ReBuild\rom-analysis\lpunpack_sparse.py`
+- `D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\rom-analysis\super-layout.json`
+- `D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\rom-analysis\super-metadata.json`
+- `D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\rom-analysis\lpunpack_sparse.py`
 
 输出：
 
@@ -80,7 +80,7 @@
 
 ## 交付
 
-- 将完整文件与测试结果写入 `D:\AndroidUbuntu26ReBuild`
+- 将完整文件与测试结果写入 `D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04`
 - 钉钉通知状态写：
   - 项目：`VENDOR-DM-001`
   - 状态：`review_ready`

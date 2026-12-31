@@ -10,7 +10,7 @@ def check(name, cond):
 
 snap = {"task_id": "TASK-0011", "summary": "模拟长任务", "state": "running",
         "phase": "阶段1", "subtask": "构建", "step": "编译",
-        "repo": "evergo-ubuntu2604", "file_path": "scripts/build-ubuntu2604.sh",
+        "repo": "Redmi-Note-11-5G-evergo-Ubuntu-22.04", "file_path": "scripts/build-ubuntu2604.sh",
         "symbol": "main", "lines": "L1-60", "operation": "compile",
         "step_progress": "1/3", "stage_execution": "94%",
         "task_execution": "50%", "project_execution": "20%",
@@ -20,7 +20,7 @@ snap = {"task_id": "TASK-0011", "summary": "模拟长任务", "state": "running"
 state = {"tasks": {}, "sent_keys": []}
 t0 = 1_700_000_000
 m0 = pn.due_messages(state, snap, t0, "已开始")
-check("t0-started", len(m0) == 1 and "evergo-ubuntu2604 · Muse" in m0[0][1])
+check("t0-started", len(m0) == 1 and "Redmi-Note-11-5G-evergo-Ubuntu-22.04 · Muse" in m0[0][1])
 check("t5-none", pn.due_messages(state, snap, t0 + 300) == [])
 m10 = pn.due_messages(state, snap, t0 + 600, "")
 check("t10-heartbeat", len(m10) == 1 and "本周期暂无新结果" in m10[0][1]

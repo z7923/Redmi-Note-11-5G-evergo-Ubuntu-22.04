@@ -14,7 +14,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-DEFAULT_REPO = "z7923/evergo-ubuntu2604"
+DEFAULT_REPO = "z7923/Redmi-Note-11-5G-evergo-Ubuntu-22.04"
 
 
 def run(command: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess[str]:

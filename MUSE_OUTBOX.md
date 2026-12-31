@@ -331,7 +331,7 @@ rootfs 待构建机。无新镜像产物。
 
 状态：待审查（执行 8/8，验收 0/8，尚未验收）
 
-改名结果：展示名 evergo-ubuntu2604（space.json name、界面标题、
+改名结果：展示名 Redmi-Note-11-5G-evergo-Ubuntu-22.04（space.json name、界面标题、
 README、文档、产物）；平台 slug evergo-ubuntu2204 为标识保留，
 入口与任务历史不变。DECISIONS 已记录变更原因（26.04 当前 LTS、
 GNOME 50、维护到 2031、8GB 完整桌面、builder 主目标）。
@@ -368,11 +368,11 @@ adb shell gnome-shell --version（期望 50.x）。真机项待真机验证。
 状态：待审查（执行 6/6，验收 0/6，尚未验收）
 
 路径检测：Muse 运行在远程 Linux 沙箱，实测 /mnt/d 不存在，
-无法写入用户真实 D:\AndroidUbuntu26ReBuild，也未误写拼错目录。
+无法写入用户真实 D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04，也未误写拼错目录。
 Codex 目前无法从目标目录审查，等待用户把审查包同步到
-D:\AndroidUbuntu26ReBuild。
+D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04。
 
-已生成同结构完整审查包（空间 codex-package/AndroidUbuntu26ReBuild
+已生成同结构完整审查包（空间 codex-package/Redmi-Note-11-5G-evergo-Ubuntu-22.04
 及 .zip）：85 个文件、1583124 bytes，zip
 1060909 bytes，SHA256 27a187542158a78aafe75ea66b6006e6e466cf506ed4cadf5830d2fe260ef36d。含根
 CODEX_REVIEW.md 与 review/CODEX_REVIEW.md 相对链接、source/
@@ -393,7 +393,7 @@ review/*、MANIFEST.sha256、run-codex-review.*、sync-to-d.*。
 截图为审计浅色图并注明；深色需 ?theme-test=dark 模拟或真实
 Muse 人工确认，未伪造。模拟设备快照明确标注 simulated。
 Muse 自测不代替 Codex 审查通过；是否通过由 Codex 读取
-D:\AndroidUbuntu26ReBuild、核对证据并运行复验脚本后决定。
+D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04、核对证据并运行复验脚本后决定。
 
 ## TASK-0010 报告（待审查）
 
@@ -417,7 +417,7 @@ errcode。本沙箱未设置环境变量，脚本实跑明确报告未发送。
 审查包已更新（含钉钉文件）：95 文件、1602137 bytes，
 zip SHA256 d279cafd662ef80b1f2d358de215207ff268a6b492ae841c8e008252113af659，MANIFEST 93 项。远程沙箱仍
 无法写 D 盘：Codex 目前无法从目标目录审查，等待用户同步到
-D:\AndroidUbuntu26ReBuild；同步+MANIFEST 校验成功前不发送
+D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04；同步+MANIFEST 校验成功前不发送
 “等待 Codex 审查”通知。Muse 自测不代表 Codex 审查通过。
 总览下一步任务标题计数与列表已同源，TASK-0001 待办行修正
 为已交付，任务状态以权威注册表为准。
@@ -430,7 +430,7 @@ D:\AndroidUbuntu26ReBuild；同步+MANIFEST 校验成功前不发送
 （开始立即、执行中每 10 分钟、完成/失败/阻塞/待审查立即
 并停止、无活动任务不发；状态持久化 next_progress_due_at/
 last_progress_sent_at/scheduler_generation，幂等键防重复；
-标题 [evergo-ubuntu2604 · Muse]，每条含最新结果与截图段，
+标题 [Redmi-Note-11-5G-evergo-Ubuntu-22.04 · Muse]，每条含最新结果与截图段，
 无新结果写暂无新结果/心跳，无截图或无 HTTPS 明示原因）。
 加速时钟模拟 30 分钟 test-progress-notify.py 11/11。
 
@@ -447,7 +447,7 @@ pending、USB 等待手机连接；钉钉凭据未入云端环境变量前
 
 审查包更新：101 文件、1624492 bytes，zip SHA256
 3070abbf3d5da82ccda83279f196a4178d2d1fe53c0385e0650a8000773dde99，MANIFEST 99 项；仍待同步
-D:\AndroidUbuntu26ReBuild。Muse 自测不代表 Codex 通过。
+D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04。Muse 自测不代表 Codex 通过。
 
 ## TASK-0012 报告（待审查）
 
@@ -466,7 +466,7 @@ local_sync_status、pending_sync_count、device_status；
 离线完成写云端完成等待同步，同步+SHA256 后才通知审查包
 就绪。关机持续运行与离线检测待真机实测，未假称完成。
 审查包 107 文件、1634970 bytes，zip SHA256
-67ed645057ad795ff41153d63b4851227ac793f3c38b4874f72a385042dc979f；仍待同步 D:\AndroidUbuntu26ReBuild。
+67ed645057ad795ff41153d63b4851227ac793f3c38b4874f72a385042dc979f；仍待同步 D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04。
 
 ## TASK-0013 报告（待审查）
 
@@ -477,7 +477,7 @@ stop/status/uninstall.ps1、heartbeat.ps1（30 秒只读心跳）、
 config.example.json、README，打包 evergo-companion.zip
 （SHA256 d51bf0810f7e085a18392786163c9fa2fbc8e3750fc223d6aa6a51672dee2d08）
 直接发用户解压到
-D:\AndroidUbuntu26ReBuild\deliverables\tools\evergo-companion。
+D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\deliverables\tools\evergo-companion。
 空间已同步 docs/companion.md 与状态记录。
 
 如实限制：companion 未在用户电脑实际运行；云端 watchdog
@@ -515,5 +515,5 @@ review_ready/completed 均 HTTP 200 ok=true。网络失败持久
 
 旧直发脚本与旧凭据引用已从源码、配置示例、日志和审查包
 移除。审查包 pending_sync，等待用户同步到
-D:\AndroidUbuntu26ReBuild，未声称已写入 D 盘。review_ready
+D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04，未声称已写入 D 盘。review_ready
 只表示审查材料就绪，Muse 自测不代表 Codex 审查通过。

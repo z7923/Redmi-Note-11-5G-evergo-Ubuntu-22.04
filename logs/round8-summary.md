@@ -1,7 +1,7 @@
 # 第 8 轮摘要（TASK-0008，2026-12-27）
 
 - 目标变更：Ubuntu 22.04 Jammy -> 26.04 LTS resolute / GNOME 50；
-  展示名 evergo-ubuntu2604，slug 保留；DECISIONS 记录原因。
+  展示名 Redmi-Note-11-5G-evergo-Ubuntu-22.04，slug 保留；DECISIONS 记录原因。
 - 官方核实：Base 26.04.1 arm64 真实下载 35,092,106 bytes，
   SHA256 5a190679...219fd 与官方一致；resolute 包 gnome-shell
   50.1、gdm3 50.0、ubuntu-desktop 1.570 等实测。

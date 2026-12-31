@@ -16,7 +16,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
-ACTUAL_REPO_SLUG = "z7923/evergo-ubuntu2604"
+ACTUAL_REPO_SLUG = "z7923/Redmi-Note-11-5G-evergo-Ubuntu-22.04"
 ROM_NAME = "evergo_images_OS1.0.1.0.TGBCNXM_20240206.0000.00_13.0_cn_869f7220f4.tgz"
 ROM_SIZE = 5_225_251_879
 ROM_SHA256 = "FE52A0BEB196C97F4DB19E66FCDFCBA78FD8B09CAFCEE2ED6ACCA595C893D915"
@@ -819,7 +819,7 @@ def main() -> None:
     parser.add_argument(
         "--delivery-root",
         type=Path,
-        default=Path(os.environ.get("EVERGO_DELIVERY_ROOT", r"D:\AndroidUbuntu26ReBuild")),
+        default=Path(os.environ.get("EVERGO_DELIVERY_ROOT", r"D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04")),
     )
     parser.add_argument(
         "--git-root",

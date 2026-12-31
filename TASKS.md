@@ -12,7 +12,7 @@
 | TASK-0006 | 进度面板代码级细化（项目/文件/符号/代码片段）与残留文案清理 | 高 | 待审查 | Muse | 2026-12-27 | — | MUSE_OUTBOX.md TASK-0006 报告 | — |
 | TASK-0007 | 十个模块全部可用 + 设备自动发现/只读采集/命令规划与安全闸门 | 高 | 待审查 | Muse | 2026-12-27 | — | MUSE_OUTBOX.md TASK-0007 报告 | — |
 | TASK-0008 | 目标变更 Ubuntu 26.04 LTS/GNOME 50 全项目迁移 | 最高 | 待审查 | Muse | 2026-12-27 | — | MUSE_OUTBOX.md TASK-0008 报告 | — |
-| TASK-0009 | Codex 审查交接包（D:\\AndroidUbuntu26ReBuild 结构） | 高 | 待审查 | Muse | 2026-12-27 | — | MUSE_OUTBOX.md TASK-0009 报告 | D 盘不可达，待用户同步 |
+| TASK-0009 | Codex 审查交接包（D:\\Redmi-Note-11-5G-evergo-Ubuntu-22.04 结构） | 高 | 待审查 | Muse | 2026-12-27 | — | MUSE_OUTBOX.md TASK-0009 报告 | D 盘不可达，待用户同步 |
 | TASK-0010 | 钉钉通知 + 审查包更新 | 高 | 待审查 | Muse | 2026-12-27 | — | MUSE_OUTBOX.md TASK-0010 报告 | D 盘不可达，待同步 |
 | TASK-0011 | 10 分钟进度通知 + 运行连续性 | 高 | 待审查 | Muse | 2026-12-27 | — | MUSE_OUTBOX.md TASK-0011 报告 | 关机持续运行待实测 |
 | TASK-0012 | 电脑在线状态 presence | 高 | 待审查 | Muse | 2026-12-27 | — | MUSE_OUTBOX.md TASK-0012 报告 | 离线检测待真机实测 |

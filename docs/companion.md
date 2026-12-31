@@ -4,8 +4,8 @@
 evergo-companion.zip，SHA256
 d51bf0810f7e085a18392786163c9fa2fbc8e3750fc223d6aa6a51672dee2d08。
 用户解压到：
-D:\AndroidUbuntu26ReBuild\deliverables\tools\evergo-companion
-（用户 D:\AndroidUbuntu26ReBuild 此前仍为空，审查包同步
+D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\deliverables\tools\evergo-companion
+（用户 D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04 此前仍为空，审查包同步
 仍 pending。）
 
 文件：install.ps1 / start.ps1 / stop.ps1 / status.ps1 /

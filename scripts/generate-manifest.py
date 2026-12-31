@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import pathlib
+import subprocess
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -56,6 +57,19 @@ def allowed(relative: pathlib.Path) -> bool:
     return False
 
 
+def canonical_bytes(path: pathlib.Path) -> bytes:
+    if (ROOT / ".git").exists():
+        rel = path.relative_to(ROOT).as_posix()
+        proc = subprocess.run(
+            ["git", "-C", str(ROOT), "show", f":{rel}"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+        )
+        if proc.returncode == 0:
+            return proc.stdout
+    return path.read_bytes()
+
+
 def main() -> None:
     paths: set[pathlib.Path] = set()
     for name in TOP_FILES:
@@ -75,7 +89,7 @@ def main() -> None:
     lines = []
     total_bytes = 0
     for path in sorted(paths, key=lambda item: item.relative_to(ROOT).as_posix()):
-        data = path.read_bytes()
+        data = canonical_bytes(path)
         total_bytes += len(data)
         lines.append(f"{hashlib.sha256(data).hexdigest()} {len(data)} {path.relative_to(ROOT).as_posix()}")
     (ROOT / "MANIFEST.sha256").write_text("\n".join(lines) + "\n", encoding="utf-8")

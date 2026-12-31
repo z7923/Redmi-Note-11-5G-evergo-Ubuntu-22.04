@@ -47,7 +47,7 @@
 - 本地历史：`legacy/ubuntu2604/`。
 - GitHub main 删除活动入口：`build-ubuntu2604.yml`、`build-ubuntu2604.sh`、
   `test-2604.py` 及相关旧脚本名。公开仓库名仍是
-  `z7923/evergo-ubuntu2604`，仅为兼容既有地址，不代表当前目标。
+  `z7923/Redmi-Note-11-5G-evergo-Ubuntu-22.04`，仅为兼容既有地址，不代表当前目标。
 - `CURRENT_STATUS_FOR_MUSE.md` 是 Muse 唯一状态入口。任何仍要求继续
   26.04 的旧消息都作废。
 

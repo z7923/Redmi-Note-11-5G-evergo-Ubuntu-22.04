@@ -240,8 +240,8 @@
 
 当前 D 盘不存在：
 
-- `D:\AndroidUbuntu26ReBuild\review\VENDOR-DM-001-REAL-MAP.json`
-- `D:\AndroidUbuntu26ReBuild\review\VENDOR-DM-001-TEST-RESULT.txt`
+- `D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\review\VENDOR-DM-001-REAL-MAP.json`
+- `D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\review\VENDOR-DM-001-TEST-RESULT.txt`
 
 要求：
 
@@ -267,7 +267,7 @@
 
 ### 已通过
 
-- 从 D:\AndroidUbuntu26ReBuild 运行测试：PASS，退出码 0
+- 从 D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04 运行测试：PASS，退出码 0
 - 从 E:\codex\2026-12-27\new-chat 运行测试：PASS，退出码 0
 - 两次 py_compile：退出码 0
 - 真实五分区断言：PASS
@@ -323,7 +323,7 @@ if real_path.exists():
 
 - 真实布局测试已移除条件跳过，改为无条件
   `assert real_path.is_file()`
-- 从 `D:\AndroidUbuntu26ReBuild` 运行测试：PASS，退出码 0
+- 从 `D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04` 运行测试：PASS，退出码 0
 - 从 `E:\codex\2026-12-27\new-chat` 运行测试：PASS，退出码 0
 - 两处均输出：
   - `test-generate-super-map: PASS`

@@ -20,7 +20,7 @@
 ## 本机持续性
 
 - 启动项：`%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\EvergoMonitorPublisher.vbs`
-- 日志：`D:\AndroidUbuntu26ReBuild\logs\monitor-publisher.log`
+- 日志：`D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\logs\monitor-publisher.log`
 - 本地页面：http://127.0.0.1:8787/
 
 ## 服务器维护

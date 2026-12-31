@@ -18,5 +18,5 @@
   screenshot_url；相同 event_id duplicate=true；错误令牌 401
   未泄漏；started/progress/review_ready/completed 均 200。
   网络失败队列补发为模拟测试 22/22（mock，非真实断网）。
-- 审查包 pending_sync：仍待用户同步到 D:\AndroidUbuntu26ReBuild，
+- 审查包 pending_sync：仍待用户同步到 D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04，
   未声称已写入 D 盘。Muse 自测不代表 Codex 审查通过。

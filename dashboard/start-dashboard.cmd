@@ -1,6 +1,6 @@
 @echo off
 setlocal
-set "ROOT=D:\AndroidUbuntu26ReBuild"
+set "ROOT=D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04"
 set "REPO=E:\codex\2026-12-27\new-chat\work\evergo-repo-stage-20261227\evergo-delivery"
 set "WORK=E:\codex\2026-12-27\new-chat\work"
 set "ADB=%WORK%\platform-tools\adb.exe"

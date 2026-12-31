@@ -1,4 +1,6 @@
-# evergo-ubuntu2604
+# Redmi Note 11 5G evergo Ubuntu 22.04
+
+GitHub 仓库：`https://github.com/z7923/Redmi-Note-11-5G-evergo-Ubuntu-22.04`
 
 ## 当前状态快照（2026-12-28）
 - **当前目标已切回 Ubuntu 22.04 LTS jammy + GNOME 42 + 原机 4.14 内核。**
@@ -10,7 +12,7 @@
 
 ---
 以下为历史轮次附录；凡写 26.04 的段落均为已撤回历史，不代表当前目标。
-# evergo-ubuntu2204
+# 项目说明
 
 把 Redmi Note 11 5G（evergo，MT6833 / 天玑 810，8 GB + 128 GB，HyperOS 1，
 Bootloader 已解锁）做成原生 Ubuntu 22.04 LTS 完整 GNOME 桌面，并尽可能恢复
@@ -109,7 +111,7 @@ Muse 读/改/打补丁/编译/测试时经 reportCodeActivity（空间内）或
 
 ## 已撤回历史：Ubuntu 26.04 LTS（第 8 轮，2026-12-27）
 
-项目展示名 evergo-ubuntu2604（平台 slug 保留原标识，入口不变）。
+项目展示名 Redmi-Note-11-5G-evergo-Ubuntu-22.04（平台 slug 保留原标识，入口不变）。
 该轮曾改为 Ubuntu 26.04 LTS / resolute / 完整 GNOME 50 desktop，
 RAM_GIB=8、PANEL 显式双面板。构建：
 `UBUNTU_VERSION=26.04 CODENAME=resolute EDITION=desktop RAM_GIB=8
@@ -123,9 +125,9 @@ PANEL=<面板标识> bash scripts/build-ubuntu2604.sh`。
 审查入口 CODEX_REVIEW.md（文档页），矩阵/验证/风险/清单在
 review/，复验脚本 scripts/run-codex-review.sh/.ps1，MANIFEST.sha256
 逐文件校验。完整包 85 文件/1583124 bytes，压缩包
-AndroidUbuntu26ReBuild.zip SHA256 27a187542158a78aafe75ea66b6006e6e466cf506ed4cadf5830d2fe260ef36d。
+Redmi-Note-11-5G-evergo-Ubuntu-22.04.zip SHA256 27a187542158a78aafe75ea66b6006e6e466cf506ed4cadf5830d2fe260ef36d。
 Muse 在远程沙箱无法写入用户 D 盘：Codex 目前无法从目标目录
-审查，等待用户把审查包同步到 D:\AndroidUbuntu26ReBuild
+审查，等待用户把审查包同步到 D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04
 （scripts/sync-to-d.ps1 合并同步，不删除无关内容）。
 
 ## 钉钉通知（第 10 轮）
@@ -134,7 +136,7 @@ scripts/旧直发脚本（已移除） 只从环境变量 旧直发凭据（已�
 旧直发凭据（已停用） 读取凭据，绝不写入文件；.env.example 为空
 占位。连接测试已由主代理发送成功（errcode=0，重试 1，脱敏
 记录 logs/notify-delivery.md）。同步审查包到
-D:\AndroidUbuntu26ReBuild 并校验 MANIFEST 后，才发送
+D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04 并校验 MANIFEST 后，才发送
 “等待 Codex 审查”通知。
 
 ## 10 分钟进度通知（第 11 轮）
@@ -153,7 +155,7 @@ Muse 文件存储生成 HTTPS 链接嵌入钉钉（先脱敏、记过期时间�
 ## Windows companion（第 13 轮）
 
 evergo-companion.zip 已发用户，解压到
-D:\AndroidUbuntu26ReBuild\deliverables\tools\evergo-companion
+D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\deliverables\tools\evergo-companion
 后运行 install/start；未运行前电脑状态保持未知。见
 docs/companion.md。
 

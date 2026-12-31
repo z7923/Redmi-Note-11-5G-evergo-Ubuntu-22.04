@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""10-minute fallback progress reports for evergo-ubuntu2604.
+"""10-minute fallback progress reports for Redmi-Note-11-5G-evergo-Ubuntu-22.04.
 
 Primary channel is immediate server reporting (report-progress.py):
 every meaningful new result is POSTed at once and the cloud server
@@ -15,7 +15,7 @@ Rules implemented:
   scheduler_generation persisted in a state file (not memory only),
   idempotency key task_id+cycle+status prevents duplicate sends
   across restarts/workers. Throttled well below 20/min.
-- Every message title contains [evergo-ubuntu2604 · Muse] and
+- Every message title contains [Redmi-Note-11-5G-evergo-Ubuntu-22.04 · Muse] and
   always has 最新结果 and 截图 sections. Screenshots embed only via
   HTTPS URLs reachable by DingTalk; without authorized hosting the
   message states the screenshot is saved in the review package and
@@ -56,7 +56,7 @@ def screenshot_section(shot):
 
 def format_progress(snap, latest_result, shot, heartbeat=False):
     lines = [
-        "[evergo-ubuntu2604 · Muse]",
+        "[Redmi-Note-11-5G-evergo-Ubuntu-22.04 · Muse]",
         f"任务：{snap['task_id']} {snap.get('summary','')}（{snap.get('state','')}）",
         f"阶段/子任务/步骤：{snap.get('phase','')} / {snap.get('subtask','')} / {snap.get('step','')}",
         f"代码：{snap.get('repo','')} {snap.get('file_path','')} "

@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 DEFAULT_URL = (
-    "https://api.github.com/repos/z7923/evergo-ubuntu2604/"
+    "https://api.github.com/repos/z7923/Redmi-Note-11-5G-evergo-Ubuntu-22.04/"
     "actions/artifacts/18069286840/zip"
 )
 

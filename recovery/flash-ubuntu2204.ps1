@@ -1,5 +1,5 @@
 param(
-    [string]$BundleDir = "D:\AndroidUbuntu26ReBuild\artifacts\ubuntu2204-runtime-bundle-52339966993",
+    [string]$BundleDir = "D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\artifacts\ubuntu2204-runtime-bundle-52339966993",
     [string]$Fastboot = "E:\codex\2026-12-27\new-chat\work\platform-tools\fastboot.exe",
     [switch]$BootOnly,
     [switch]$Execute

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Authoritative task-progress state for evergo-ubuntu2604.
+"""Authoritative task-progress state for Redmi-Note-11-5G-evergo-Ubuntu-22.04.
 
 Single source of truth: PROGRESS.json (atomic tmp+rename under flock) plus
 events.ndjson (rotated, last 500). The space mirrors the same model in its
@@ -69,7 +69,7 @@ import time
 from datetime import datetime, timezone
 
 SCHEMA_VERSION = 3
-PROJECT = "evergo-ubuntu2604"
+PROJECT = "Redmi-Note-11-5G-evergo-Ubuntu-22.04"
 STAGE_WEIGHTS = [10, 20, 20, 20, 15, 15]
 EVENT_CAP = 500
 HEARTBEAT_STALE_SECONDS = 90

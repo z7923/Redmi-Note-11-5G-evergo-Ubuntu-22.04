@@ -3,7 +3,7 @@
 任何 Muse 分支审查前必须执行，不能用聊天里报告的 commit 代替远端核对：
 
 ```powershell
-python D:\AndroidUbuntu26ReBuild\scripts\check-muse-latest.py `
+python D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\scripts\check-muse-latest.py `
   --branch muse/BRANCH `
   --since <上次已审 commit> `
   --expected <待审 commit> `

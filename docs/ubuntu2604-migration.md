@@ -8,7 +8,7 @@
 
 - 当前目标：Ubuntu 26.04 LTS / resolute / 完整 GNOME 50 desktop，
   EDITION=desktop、RAM_GIB=8、PANEL 显式 Tianma/CSOT。
-  项目展示名 evergo-ubuntu2604（平台 slug evergo-ubuntu2204 为
+  项目展示名 Redmi-Note-11-5G-evergo-Ubuntu-22.04（平台 slug evergo-ubuntu2204 为
   标识保留，入口与任务历史不变）。
 - 历史实验：Ubuntu 22.04 Jammy（第 1–7 轮）。旧构建脚本、补丁、
   workflow 与产物保留为 legacy，标记「已废弃，不是当前目标」，

@@ -25,7 +25,7 @@ import argparse, base64, hashlib, json, os, pathlib, re, sys, time
 import urllib.error, urllib.request
 
 ENDPOINT = "https://ubuntuservice.site/evergo-agent/api/muse/progress"
-PROJECT = "evergo-ubuntu2604"
+PROJECT = "Redmi-Note-11-5G-evergo-Ubuntu-22.04"
 STATUSES = {"started", "progress", "review_ready", "completed",
             "blocked", "failed"}
 BACKOFF = [2, 5, 10, 30, 60]

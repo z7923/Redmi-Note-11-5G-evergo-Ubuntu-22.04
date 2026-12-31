@@ -1,4 +1,4 @@
-# 服务器钉钉通知通道（evergo-ubuntu2604）
+# 服务器钉钉通知通道（Redmi-Note-11-5G-evergo-Ubuntu-22.04）
 
 云端服务器负责钉钉加签、限流、去重和发送；Muse 不再直连钉钉，
 旧直发脚本与旧凭据引用已移除，避免重复通知。
@@ -28,7 +28,7 @@
 ## 请求 JSON
 
 必需：event_id（task_id+内容版本+状态+内容哈希，全局唯一可幂等）、
-project（固定 evergo-ubuntu2604）、task_id、status（started /
+project（固定 Redmi-Note-11-5G-evergo-Ubuntu-22.04）、task_id、status（started /
 progress / review_ready / completed / blocked / failed）、title。
 推荐：progress {overall_percent, current_percent, current}、message、
 result、tests {passed, failed, unverified}、blocker、next_step、

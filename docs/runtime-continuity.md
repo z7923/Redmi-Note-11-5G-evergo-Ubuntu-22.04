@@ -2,7 +2,7 @@
 
 实测环境：Muse 运行在远程 Linux 沙箱（uname Linux x86_64，
 工作区 ~/workspace），不是用户本机 Windows 进程；无 /mnt/d，
-无法访问 D:\AndroidUbuntu26ReBuild 或 USB 手机。
+无法访问 D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04 或 USB 手机。
 
 - 执行位置：云端远程沙箱 worker；权威工作区与进度状态在
   Muse 空间 DB 与云端工作区，不依赖用户电脑开机。

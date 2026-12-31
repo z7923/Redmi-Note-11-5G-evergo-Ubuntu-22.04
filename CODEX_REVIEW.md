@@ -1,4 +1,4 @@
-# CODEX_REVIEW — evergo-ubuntu2604 审查入口
+# CODEX_REVIEW — Redmi-Note-11-5G-evergo-Ubuntu-22.04 审查入口
 
 ## 当前状态快照（2026-12-29）
 - 当前目标：Ubuntu 22.04 LTS jammy + GNOME 42；26.04 因 systemd 259.9 与 OEM 4.14 硬性不兼容而撤回，归档在 `legacy/ubuntu2604`。
@@ -8,10 +8,10 @@
 - 已离线生成 128 MiB boot 候选，SHA256 `5cc11fb0842a39b40651d213fd494ab87d033586f969750420074883960535b0`；尚未刷机，BootOnly 与 Ubuntu 启动未验证。
 - 手机保持正常 HyperOS + ADB Root，用户休息期间未重启/刷写；真机验收 0%，不得把离线校验写成可刷或功能正常。
 ---
-# CODEX_REVIEW — evergo-ubuntu2604 审查入口
+# CODEX_REVIEW — Redmi-Note-11-5G-evergo-Ubuntu-22.04 审查入口
 
 > 本文件是唯一权威审查入口。review/CODEX_REVIEW.md 指向本文件。
-> 目标目录 D:\AndroidUbuntu26ReBuild（WSL /mnt/d/AndroidUbuntu26ReBuild）。
+> 目标目录 D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04（WSL /mnt/d/Redmi-Note-11-5G-evergo-Ubuntu-22.04）。
 > Muse 运行在远程 Linux 沙箱，实测无 /mnt/d，无法直接写入用户 D 盘；
 > 本包在空间内生成同结构目录与压缩包，等待用户同步到目标目录后
 > Codex 才能从该目录审查。不得把沙箱目录误认为已写入真实 D 盘。

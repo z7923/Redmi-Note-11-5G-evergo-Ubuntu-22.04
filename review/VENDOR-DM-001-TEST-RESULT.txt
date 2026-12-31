@@ -3,7 +3,7 @@ date: 2026-12-28
 reviewer_regenerated: true
 
 [D test]
-workdir: D:\AndroidUbuntu26ReBuild
+workdir: D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04
 command: python scripts\test-generate-super-map.py
 exit_code: 0
 output:
@@ -14,7 +14,7 @@ real-layout: PASS
 ast-check: PASS
 
 [D py_compile]
-workdir: D:\AndroidUbuntu26ReBuild
+workdir: D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04
 command: python -m py_compile scripts\generate-super-map.py scripts\test-generate-super-map.py
 exit_code: 0
 output:
@@ -22,7 +22,7 @@ output:
 
 [E test]
 workdir: E:\codex\2026-12-27\new-chat
-command: python D:\AndroidUbuntu26ReBuild\scripts\test-generate-super-map.py
+command: python D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\scripts\test-generate-super-map.py
 exit_code: 0
 output:
 refusing overwrite without --force
@@ -33,7 +33,7 @@ ast-check: PASS
 
 [E py_compile]
 workdir: E:\codex\2026-12-27\new-chat
-command: python -m py_compile D:\AndroidUbuntu26ReBuild\scripts\generate-super-map.py D:\AndroidUbuntu26ReBuild\scripts\test-generate-super-map.py
+command: python -m py_compile D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\scripts\generate-super-map.py D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\scripts\test-generate-super-map.py
 exit_code: 0
 output:
 

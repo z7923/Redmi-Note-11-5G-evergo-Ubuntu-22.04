@@ -10,7 +10,7 @@
   在线/离线变化且有执行中云端任务时立即通知。
 - 所有钉钉消息固定含项目/任务/Muse 状态/电脑状态/设备
   状态；离线完成写“云端完成，尚未同步到
-  D:\AndroidUbuntu26ReBuild”，同步+SHA256 校验后才通知
+  D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04”，同步+SHA256 校验后才通知
   “等待 Codex 审查/审查包就绪”。
 - 快照字段：computer_status、last_heartbeat_at、
   local_sync_status、pending_sync_count、device_status。

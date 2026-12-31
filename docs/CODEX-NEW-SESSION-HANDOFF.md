@@ -2,7 +2,7 @@
 
 本文件用于让新会话不依赖旧聊天历史即可继续。开始前先执行：
 
-1. 读取 GitHub z7923/evergo-ubuntu2604 最新 main。
+1. 读取 GitHub z7923/Redmi-Note-11-5G-evergo-Ubuntu-22.04 最新 main。
 2. 完整读取本文件、CURRENT_STATUS_FOR_MUSE.md、review/KERNEL-4.14-REBUILD-20261229.md。
 3. 查看当前 GitHub Actions build-evergo-clang-kernel.yml 的最新 run。
 
@@ -20,11 +20,11 @@
 - 正常 HyperOS，sys.boot_completed=1，槽位 _a。
 - ADB 在线；/debug_ramdisk/su -c id 返回 uid=0(root)（Magisk 31.1）。
 - boot_a：已验证可启动的 Magisk v31.1 algorithm-NONE 原厂 boot。
-  - 文件：D:\AndroidUbuntu26ReBuild\tools\magisk-v31.1\magisk_patched_v31.1_alg0.img
+  - 文件：D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\tools\magisk-v31.1\magisk_patched_v31.1_alg0.img
   - SHA256：ab5cc4b4a0adb6997ce64b4d111a27b99cc9fcbe8d22c6174718c7e033b9d4a5
 - boot_b：官方原厂 boot。
 - userdata：官方 HyperOS userdata，最近测试没有破坏。
-- 官方恢复：D:\AndroidUbuntu26ReBuild\recovery\restore-stock.ps1
+- 官方恢复：D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\recovery\restore-stock.ps1
   - -Mode BootOnly -Execute
   - -Mode BootAndUserdata -Execute
 - 工具目录已永久加入用户 PATH：
@@ -37,7 +37,7 @@
   - systemd 249.11-0ubuntu3.23
   - GNOME Shell 42.9-0ubuntu2.5
 - Tianma userdata：
-  - D:\AndroidUbuntu26ReBuild\artifacts\ubuntu2204-runtime-bundle-52339966993\userdata-ubuntu2204-desktop-8gib-tianma.simg
+  - D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\artifacts\ubuntu2204-runtime-bundle-52339966993\userdata-ubuntu2204-desktop-8gib-tianma.simg
   - 3,249,823,732 字节
   - SHA256 4ed670c2f83d2a22ad0f56586610583cf4ec31a27dae3a1434d31e30f17f7a65
 - 混合 boot 打包、AVB NONE、分段校验工具与恢复链已具备。
@@ -58,7 +58,7 @@
   - 从较新 4.14.357 移植了 Mali/TEEI/FPSGO/MDDP，并加了 GCC 兼容层。
   - 用 CRC 对齐和 __cfi_slowpath 空实现只是兼容措施，不是原厂 CFI 内核。
 - 当前 GCC 产物目录：
-  - D:\AndroidUbuntu26ReBuild\artifacts\ubuntu2204-kernel-4.14.186-rebuild-20261229\
+  - D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\artifacts\ubuntu2204-kernel-4.14.186-rebuild-20261229\
   - 当前其中的 runtime bundle 只用于审查，不是可用刷机包。
 
 ## pstore 证据现状
@@ -76,7 +76,7 @@
 - 已删除 --threads=1 并同步 main。
 - 修复后 run：52460095280
   - 交接时状态：**queued（等待 GitHub runner）**
-  - 地址：https://github.com/z7923/evergo-ubuntu2604/actions/runs/52460095280
+  - 地址：https://github.com/z7923/Redmi-Note-11-5G-evergo-Ubuntu-22.04/actions/runs/52460095280
 - 如果长时间仍 queued，可以取消后重跑；不要改回 GCC。
 - 工具链 URL 在 workflow env 中，GitHub Actions 可以正常下载，本机腾讯云直连 googlesource 失败。
 
@@ -106,14 +106,14 @@
 4. 失败且无枚举：让用户长按电源+音量下进入普通 FASTBOOT。
 5. 立即刷回：
 
-    fastboot flash boot_a D:\AndroidUbuntu26ReBuild\tools\magisk-v31.1\magisk_patched_v31.1_alg0.img
+    fastboot flash boot_a D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\tools\magisk-v31.1\magisk_patched_v31.1_alg0.img
     fastboot reboot
 
 6. Android 启动并取得 Root 后，第一时间执行：
 
     adb shell "/debug_ramdisk/su -c 'ls -la /proc/last_kmsg /sys/fs/pstore'"
     adb shell "/debug_ramdisk/su -c 'cat /proc/last_kmsg > /data/local/tmp/last_kmsg'"
-    adb pull /data/local/tmp/last_kmsg D:\AndroidUbuntu26ReBuild\private\last_kmsg
+    adb pull /data/local/tmp/last_kmsg D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\private\last_kmsg
 
 7. 如果 BootOnly 成功，再做 Ubuntu userdata 完整启动；任何失败先保存日志再重启。
 

@@ -141,7 +141,7 @@ vendor-mount-bundle.md 仅 3 行，需补充：
 
 当前 D 盘不存在：
 
-`D:\AndroidUbuntu26ReBuild\review\VENDOR-MOUNT-002\`
+`D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\review\VENDOR-MOUNT-002\`
 
 必须生成：
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Computer presence heartbeat evaluation (evergo-ubuntu2604).
+"""Computer presence heartbeat evaluation (Redmi-Note-11-5G-evergo-Ubuntu-22.04).
 
 The local bridge sends a heartbeat every 30s to the cloud endpoint
 (server action reportPresence). Cloud side decides status:

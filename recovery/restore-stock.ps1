@@ -3,7 +3,7 @@ param(
     [string]$Mode = "BootOnly",
     [switch]$Execute,
     [string]$Fastboot = "E:\codex\2026-12-27\new-chat\work\platform-tools\fastboot.exe",
-    [string]$RecoveryRoot = "D:\AndroidUbuntu26ReBuild\recovery\stock-OS1.0.1.0"
+    [string]$RecoveryRoot = "D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\recovery\stock-OS1.0.1.0"
 )
 
 $ErrorActionPreference = "Stop"

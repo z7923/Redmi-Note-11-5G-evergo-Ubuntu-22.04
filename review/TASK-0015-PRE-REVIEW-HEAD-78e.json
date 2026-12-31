@@ -1,6 +1,6 @@
 {
   "ok": false,
-  "repo": "z7923/evergo-ubuntu2604",
+  "repo": "z7923/Redmi-Note-11-5G-evergo-Ubuntu-22.04",
   "branch": "muse/TASK-0015-ubuntu2204",
   "since": "13acf7609baa50b93f7a01f17a538d4adf6bb97d",
   "since_head": null,
@@ -11,5 +11,5 @@
   "local_head_before": "78e850ad64394def7ff3e710e65d5b0cea7c798c",
   "local_head_after": null,
   "dirty": false,
-  "error": "cannot fetch remote branch: fatal: unable to access 'https://github.com/z7923/evergo-ubuntu2604.git/': Failed to connect to github.com:443 after 21092 ms: Could not connect to server"
+  "error": "cannot fetch remote branch: fatal: unable to access 'https://github.com/z7923/Redmi-Note-11-5G-evergo-Ubuntu-22.04.git/': Failed to connect to github.com:443 after 21092 ms: Could not connect to server"
 }

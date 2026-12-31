@@ -143,7 +143,7 @@ SHA256；同时按 scripts/collect-device-info.sh 在真机 HyperOS 上做
 
 ## 第 8 轮（TASK-0008，2026-12-27）目标变更 26.04
 
-- 展示名 evergo-ubuntu2604；目标 Ubuntu 26.04 LTS resolute /
+- 展示名 Redmi-Note-11-5G-evergo-Ubuntu-22.04；目标 Ubuntu 26.04 LTS resolute /
   GNOME 50，硬件/Halium/基带策略不变，不宣称基带相机已解决。
 - 官方 Base 26.04.1 arm64 真实下载校验一致；resolute 包版本
   实测（gnome-shell 50.1 等）。构建脚本/CI/命令规划器/产物命名
@@ -155,7 +155,7 @@ SHA256；同时按 scripts/collect-device-info.sh 在真机 HyperOS 上做
 
 ## 第 9 轮（TASK-0009，2026-12-27）Codex 审查包
 
-- 实测无 /mnt/d，无法直接写 D:\AndroidUbuntu26ReBuild，未假称同步。
+- 实测无 /mnt/d，无法直接写 D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04，未假称同步。
 - 同结构审查包已生成：85 文件、1583124 bytes，zip
   SHA256 27a187542158a78aafe75ea66b6006e6e466cf506ed4cadf5830d2fe260ef36d；复验脚本 rc=0。
 - TASK-0009 执行 6/6、验收 0/6，待审查；阶段1 执行 40/43≈93%，
@@ -211,7 +211,7 @@ SHA256；同时按 scripts/collect-device-info.sh 在真机 HyperOS 上做
   notify_queue 持久队列等待补发，不假称已发送。
 - 旧直发通道已停用：旧脚本、配置示例、日志与审查包中的旧
   凭据引用已移除，避免重复通知。
-- 审查包 pending_sync，仍待同步 D:\AndroidUbuntu26ReBuild；
+- 审查包 pending_sync，仍待同步 D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04；
   未声称已写入 D 盘。TASK-0014 执行 6/6、验收 0/6 待审查。
 
 - source/ UI/server 源码未交付，相关 TASK 降级为未交付/未完成，不列为待审查通过材料。

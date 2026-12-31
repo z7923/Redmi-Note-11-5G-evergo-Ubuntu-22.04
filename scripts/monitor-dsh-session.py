@@ -22,7 +22,7 @@ from pathlib import Path
 import zstandard as zstd
 
 DEFAULT_HOME = Path(os.environ.get("DSH_HOME", r"D:\dsh-next-home"))
-DEFAULT_DELIVERY = Path(os.environ.get("EVERGO_DELIVERY_ROOT", r"D:\AndroidUbuntu26ReBuild"))
+DEFAULT_DELIVERY = Path(os.environ.get("EVERGO_DELIVERY_ROOT", r"D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04"))
 
 SECRET_PATTERNS = [
     re.compile(r"sk-[A-Za-z0-9_-]{16,}"),

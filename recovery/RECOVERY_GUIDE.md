@@ -36,19 +36,19 @@ fastboot getvar unlocked
 仅恢复官方 boot，默认只打印命令：
 
 ```powershell
-& D:\AndroidUbuntu26ReBuild\recovery\restore-stock.ps1 -Mode BootOnly
+& D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\recovery\restore-stock.ps1 -Mode BootOnly
 ```
 
 确认后执行：
 
 ```powershell
-& D:\AndroidUbuntu26ReBuild\recovery\restore-stock.ps1 -Mode BootOnly -Execute
+& D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\recovery\restore-stock.ps1 -Mode BootOnly -Execute
 ```
 
 如果已经刷过实验 userdata，需要恢复 Android 初始 userdata：
 
 ```powershell
-& D:\AndroidUbuntu26ReBuild\recovery\restore-stock.ps1 -Mode BootAndUserdata -Execute
+& D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\recovery\restore-stock.ps1 -Mode BootAndUserdata -Execute
 ```
 
 注意：`BootAndUserdata` 会清空 Android 内部存储数据，但不会触碰
@@ -58,7 +58,7 @@ fastboot getvar unlocked
 
 恢复目录：
 
-`D:\AndroidUbuntu26ReBuild\recovery\stock-OS1.0.1.0`
+`D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\recovery\stock-OS1.0.1.0`
 
 包含：
 

@@ -36,7 +36,7 @@ def opener_http_error(code, body):
 ev = rp.make_event("TASK-0014", "progress", "完成服务器通知迁移", "1",
                    message="队列与退避已实现",
                    tests={"passed": 9, "failed": 0, "unverified": 1})
-check("event-shape", ev["project"] == "evergo-ubuntu2604"
+check("event-shape", ev["project"] == "Redmi-Note-11-5G-evergo-Ubuntu-22.04"
       and ev["event_id"].startswith("TASK-0014-progress-1-"))
 ev2 = rp.make_event("TASK-0014", "progress", "完成服务器通知迁移", "1",
                     message="队列与退避已实现",

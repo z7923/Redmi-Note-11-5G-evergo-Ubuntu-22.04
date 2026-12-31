@@ -4,10 +4,10 @@
 Scanning the drive for archives:
 1 file, 777711616 bytes (742 MiB)
 
-Listing archive: D:\AndroidUbuntu26ReBuild\rom-analysis\extracted\vendor_a.img
+Listing archive: D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\rom-analysis\extracted\vendor_a.img
 
 --
-Path = D:\AndroidUbuntu26ReBuild\rom-analysis\extracted\vendor_a.img
+Path = D:\Redmi-Note-11-5G-evergo-Ubuntu-22.04\rom-analysis\extracted\vendor_a.img
 Type = Ext
 WARNINGS:
 There are data after the end of archive

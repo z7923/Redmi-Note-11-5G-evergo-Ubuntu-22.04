@@ -28,6 +28,7 @@ DIR_RULES = {
     "artifacts": {".md"},
     "config": {".conf", ".json", ".sh"},
     "dashboard": {".cmd", ".css", ".html", ".js", ".json"},
+    "diagnostics": {".c", ".md"},
     "deliverables/tools/remote-monitor": {".py", ".service", ".vbs"},
     "docs": {".md"},
     "legacy": {".json", ".md", ".patch", ".py", ".sh", ".txt", ".yaml", ".yml"},

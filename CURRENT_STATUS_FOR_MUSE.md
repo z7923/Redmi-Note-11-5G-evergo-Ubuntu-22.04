@@ -2,7 +2,26 @@
 
 本文件优先级最高。旧聊天、旧分支、旧任务中要求继续 Ubuntu 26.04 的内容全部作废。
 
-## 最新实时状态（Codex → Muse，必须立即同步）
+## 最新实时状态（Codex → Muse，2027-01-02，最高优先级）
+
+- 同步时间：2027-01-02。以下 P 系列状态覆盖本文件中 2026-12-29 的历史描述。
+- 当前目标不变：Redmi Note 11 5G `evergo` / MT6833P 天玑 810，Ubuntu 22.04 jammy + GNOME 42 + 原厂 4.14.186 内核；真机验收仍为 **0%**。
+- 已完成并被真机/离线证据证实的启动链进展：
+  - P0 修复早期 `mtk_pll_prepare` Systracker/DEVMPU 崩溃。
+  - P2 使用 `initcall_blacklist=mtk_spk_get_type.cfi_jt` 绕过音频/SCP 初始化卡死。
+  - P6 证实 `/init` 存在且静态 wrapper 能运行；P16 用静态 `wait-udev` 忙等 sdc58，避开 sleep/nanosleep 不醒。
+  - P26 立即 sysrq crash 证明重建 ramdisk 确实执行 `/init.sh`。
+  - P29 发现 `/evergo-tools/bin/mknod` 软链缺失并改为 `busybox mknod`；同时 DTB 关闭 UFS `auto-hibern8 10ms`、`rpm-enable` 和 2s autosuspend 后，`countrycode` 检查点可成功写入。
+  - P37 首次捕获安卓 init kmsg，证实 first-stage 最初因 `/proc`、`/sys` 已挂载导致 `Device or resource busy` 中止。
+  - P38/P40 证明卸载 `/proc`、`/sys` 是必要条件；P40 用 PID namespace 让安卓 init 看到自己是 PID 1，同时保留外部监督器。
+  - P41 补齐 `first_stage_ramdisk/dev/pts`、`proc`、`sys` 后，安卓 first-stage 已成功 `SwitchRoot`、挂载 `metadata`，并创建 `product_a` 逻辑分区；之后仍会停住，具体尾部日志未完整取得。
+- 当前正在处理：USB ACM 实时 kmsg 通道，用于捕获安卓 first-stage 在创建 `product_a` 之后停住的尾部日志，避免与 UFS 挂载并发写块设备导致卡死。
+- P45 已定位 gadget 失败步骤为 `step=link_acm`（configfs 使用了相对 symlink）；P46 已改为绝对 configfs 路径，但手机当前离线，P46 的 `countrycode` 轨迹尚未读取。
+- 手机当前真实状态（离线）：`boot_a` 和 `boot_b` 均为 P46 诊断镜像（`boot-p46-acm-link.img`，SHA256 `69b1c8adccae985b13624e5f01c6128c640f9f9f8c2ff2c36fba47d165a11cc4`）；需长按音量下+电源键进入 Fastboot 后恢复 TWRP。原厂 `boot_a/boot_b` 备份、基带、NVRAM、TEE 和 userdata 未改。
+- 当前诊断改动仍属于测试链，不能当作最终 Ubuntu 镜像；`userdata` 尚未写入 Ubuntu rootfs，systemd/GNOME、显示、触摸、音频、Wi-Fi/BT、基带 5G、相机、传感器、充电均未做真机验收。
+- **Muse 现在不要改内核、不要改 `config/hybrid-init.sh`、不要操作手机或刷机。** 先拉取最新 main，阅读 `CURRENT_STATUS_FOR_MUSE.md`、`review/P-SERIES-PROGRESS-20270102.md` 和 `review/P-SERIES-VERIFICATION-PROTOCOL.md`，更新自己空间状态为“已同步 P 系列进度，等待 Codex 下一条任务”，然后等待。
+
+## 历史状态（2026-12-29，已被上方 2027-01-02 状态覆盖）
 
 - 同步时间：2026-12-29 07:45 UTC。
 - 当前唯一目标仍是 **Ubuntu 22.04 LTS jammy + GNOME 42 + 4.14 内核**；Ubuntu 26.04 / GNOME 50 全部作废，截图中的 26.04 标题是过期空间状态，不得恢复。

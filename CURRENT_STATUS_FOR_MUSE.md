@@ -149,6 +149,7 @@
 
 ## 给 Muse 的硬规则
 
+0. 每个任务开始前必须执行 `git fetch origin main && git checkout main && git pull --ff-only origin main`，记录 `git rev-parse HEAD`、`git status --short` 和 `git log -1 --oneline`；拉取失败或工作区不干净时停止，不得基于旧副本开工。
 1. 先公开仓库 `git fetch` 最新 main；记录 `git status --short` 与 `git rev-parse HEAD` 后才允许修改。
 2. 不得恢复、编辑或建议活动 26.04 文件；只可阅读历史并明确标注已撤回。
 3. 不得覆盖 Codex 主线程文件：`scripts/build-ubuntu2204.sh`、`scripts/verify-rootfs.sh`、`scripts/build-initramfs.sh`、`scripts/build-hybrid-ramdisk.py`、`scripts/build-hybrid-boot.sh`、`scripts/apply-avb-unsigned.py`、`scripts/mkbootimg_v2.py`、`config/*.sh`、`recovery/*`、`.github/workflows/build-ubuntu2204.yml`。
@@ -156,4 +157,5 @@
 5. 所有 PASS 必须是当前 checkout 真实运行所得，动态计数，附命令、退出码、SHA256、日志；任何未运行项写“未运行”。
 6. 不得宣称可刷、Ubuntu 已启动、电话/5G/相机正常或真机验收通过。
 7. 不得读取、输出、提交任何 token、钉钉密签、IMEI、序列号或私有恢复文件。
+8. 每个任务完成后必须提交到 `muse/<TASK-ID>-<name>` 分支并推送，或把 `expanded.patch`、`branch.bundle`、`REPORT.md`、完整命令/退出码/stdout/stderr/SHA256 写回 `D:\AndroidUbuntu26ReBuild\review\<TASK-ID>\` 等 Codex 复审；不得直接推 main，不得只口头宣称完成。详细流程见 `docs/muse-sync-and-review-workflow.md`。
 
